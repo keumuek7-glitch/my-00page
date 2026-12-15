@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://api.open-meteo.com; img-src data:; base-uri 'none'; form-action 'none'">
+<title>오늘 한눈에</title>
+<style>
+:root{--ground:#1757AC;--box:#124486;--ink:#fff;--soft:#C4DCFF;--accent:#C4DCFF;--on-accent:#11305A;--line:rgba(196,220,255,.35);--paper:#F4F8FF;--sun:#FFD870;--moon:#EFEBD9;--rain:#9CC6FF;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--ground:#11305A;--box:#26436A;--line:rgba(196,220,255,.3);color-scheme:dark}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--ground);color:var(--ink);min-height:100vh;font:16px/1.4 "Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.app{max-width:1180px;margin:0 auto;padding:32px 28px 40px;display:grid;gap:24px 40px;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-areas:"time tasks" "wx tasks";align-items:start;align-content:center;min-height:100vh}
+.time{grid-area:time}.wx{grid-area:wx}.tasks{grid-area:tasks}
+.clock{display:flex;align-items:baseline;gap:14px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+#hm{font-size:clamp(76px,12vw,156px);letter-spacing:-2px}
+#ap{font-size:24px;font-weight:600;color:var(--soft)}
+.date{margin-top:12px;font-size:20px;color:var(--soft)}
+.box{background:var(--box);border-radius:20px;padding:22px}
+.wxmain{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+#sym svg{display:block;width:96px;height:96px}
+.temp{font-size:56px;font-weight:700;line-height:1.05;border-radius:10px;min-height:44px;padding:0 4px;margin-left:-4px}
+.desc{font-size:17px;color:var(--soft)}
+.facts{margin:0 0 0 auto;display:grid;gap:2px;text-align:right;font-size:17px}
+.facts b{font-weight:700}.facts span{color:var(--soft)}
+.hours{list-style:none;margin:20px 0 0;padding:16px 0 0;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(6,1fr);gap:8px;text-align:center}
+.hours svg{width:32px;height:32px;display:block;margin:4px auto}
+.hours small{display:block;font-size:14px;color:var(--soft)}
+.hours b{font-size:17px}
+.wxfoot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;min-height:44px;font-size:14px;color:var(--soft)}
+.pill{min-height:44px;padding:0 18px;border-radius:22px;background:var(--accent);color:var(--on-accent);font-weight:700}
+.pill:disabled{opacity:.45;cursor:default}
+.ghost{min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);color:var(--ink)}
+.tasks h2{margin:0;font-size:22px}
+.tasks header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;min-height:44px}
+#f{display:flex;gap:10px;margin-bottom:16px}
+#in{flex:1;min-width:0;min-height:48px;padding:0 16px;border-radius:24px;border:1px solid var(--line);background:var(--box);font-size:17px}
+#in::placeholder{color:var(--soft);opacity:.8}
+#in:disabled{opacity:.55}
+#list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.row,.slot{display:flex;align-items:center;gap:12px;min-height:72px;padding:0 10px 0 14px;border-radius:18px}
+.row{background:var(--box)}
+.slot{border:2px dashed var(--line);color:var(--soft);padding-left:18px;font-size:16px}
+.chk{flex:none;width:44px;height:44px;display:grid;place-items:center;border-radius:50%}
+.chk i{display:block;width:28px;height:28px;border-radius:50%;border:3px solid var(--accent);position:relative}
+.chk[aria-pressed=true] i{background:var(--accent)}
+.chk[aria-pressed=true] i::after{content:"";position:absolute;left:8px;top:3px;width:6px;height:12px;border:solid var(--on-accent);border-width:0 3px 3px 0;transform:rotate(45deg)}
+.txt{flex:1;min-width:0;font-size:20px;overflow-wrap:anywhere}
+.row.done .txt{text-decoration:line-through;color:var(--soft)}
+.del{flex:none;width:44px;height:44px;border-radius:50%;font-size:26px;line-height:1;color:var(--soft)}
+@media (max-width:760px){
+.app{grid-template-columns:minmax(0,1fr);grid-template-areas:"time" "wx" "tasks";padding:20px 16px 32px;gap:20px;align-content:start;min-height:0}
+#hm{font-size:clamp(72px,24vw,120px)}#ap{font-size:20px}
+.temp{font-size:48px}#sym svg{width:80px;height:80px}
+.facts{margin:0;text-align:left;width:100%;grid-template-columns:repeat(3,auto);justify-content:space-between;font-size:15px}
+.hours{gap:2px}.hours b{font-size:15px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="app">
+<section class="time" aria-label="현재 시각"><div class="clock"><span id="hm">--:--</span><span id="ap"></span></div><div id="date" class="date"></div></section>
+<section class="wx box" aria-label="서울 날씨">
+<div class="wxmain"><div id="sym" aria-hidden="true"></div><div><button id="unit" class="temp" type="button">--</button><div id="desc" class="desc">날씨 불러오는 중</div></div><div id="facts" class="facts"></div></div>
+<ol id="hours" class="hours"></ol>
+<div class="wxfoot"><span id="wnote"></span><button id="refresh" class="ghost" type="button">새로고침</button></div>
+</section>
+<section class="tasks" aria-label="오늘 할 일">
+<header><h2 id="th">오늘 할 일 · 최대 3개</h2><button id="clean" class="ghost" type="button">완료한 것 지우기</button></header>
+<form id="f" autocomplete="off"><input id="in" type="text" maxlength="60" placeholder="오늘 할 일 입력" aria-label="오늘 할 일 입력"><button id="add" class="pill" type="submit">추가</button></form>
+<ul id="list"></ul>
+</section>
+</main>
+<script>
+(function(){
+"use strict";
+var KEY="oneul-hanune-v1",CITY="서울",API="https://api.open-meteo.com/v1/forecast?latitude=37.57&longitude=126.98&current=temperature_2m,weather_code,is_day&hourly=temperature_2m,weather_code,is_day&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&forecast_days=2&timezone=auto&timeformat=unixtime";
+var $=function(id){return document.getElementById(id)};
+var S=load();
+function load(){try{var s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.todos))return s}catch(e){}return{day:"",todos:[],next:1,unit:"c",w:null,err:false}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function dayKey(d){return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
+function newDay(){var k=dayKey(new Date());if(S.day!==k){S.day=k;S.todos=[];save()}}
+/* 하늘 그림 */
+var CLOUD='<path d="M18 46h30a10 10 0 0 0 0-20 14 14 0 0 0-27-3A11 11 0 0 0 18 46z" fill="var(--paper)"/>';
+var MOON='<path d="M31.33 6.01A26 26 0 1 0 55.75 42.59A22 22 0 0 1 31.33 6.01Z" fill="var(--moon)"/>';
+function sky(c,day){
+var k=c<=1?"clear":c===2?"part":(c===3||c===45||c===48)?"cloud":(c>=71&&c<=77)||c===85||c===86?"snow":"rain";
+var body=day?'<circle cx="32" cy="32" r="15" fill="var(--sun)"/>':MOON,g="";
+if(k==="clear")g=body;
+else if(k==="part")g=(day?'<circle cx="24" cy="22" r="12" fill="var(--sun)"/>':'<g transform="translate(-2 -6) scale(.62)">'+MOON+'</g>')+'<g transform="translate(2 8)">'+CLOUD+'</g>';
+else if(k==="cloud")g='<g transform="translate(0 6)">'+CLOUD+'</g>';
+else if(k==="rain")g='<g transform="translate(0 -4)">'+CLOUD+'</g><g stroke="var(--rain)" stroke-width="3.5" stroke-linecap="round"><path d="M22 50l-2 7M34 50l-2 7M46 50l-2 7"/></g>';
+else g='<g transform="translate(0 -4)">'+CLOUD+'</g><g fill="var(--paper)"><circle cx="22" cy="53" r="2.6"/><circle cx="34" cy="55" r="2.6"/><circle cx="46" cy="53" r="2.6"/></g>';
+return '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">'+g+'</svg>'}
+function word(c){
+if(c===0)return"맑음";if(c===1)return"대체로 맑음";if(c===2)return"구름 조금";if(c===3)return"흐림";
+if(c===45||c===48)return"안개";if(c>=51&&c<=57)return"이슬비";if(c>=61&&c<=67)return"비";
+if((c>=71&&c<=77)||c===85||c===86)return"눈";if(c>=80&&c<=82)return"소나기";if(c>=95)return"천둥번개";return"흐림"}
+function deg(v){var n=Math.round(S.unit==="f"?v*9/5+32:v);return(n<0?"−"+(-n):""+n)+"°"}
+/* 시계 */
+var hmF=new Intl.DateTimeFormat("ko-KR",{hour:"numeric",minute:"2-digit",hour12:true});
+var dtF=new Intl.DateTimeFormat("ko-KR",{year:"numeric",month:"long",day:"numeric",weekday:"long"});
+function clock(){var d=new Date(),h="",m="",a="";
+hmF.formatToParts(d).forEach(function(p){if(p.type==="hour")h=p.value;else if(p.type==="minute")m=p.value;else if(p.type==="dayPeriod")a=p.value});
+var t=h+":"+m;if($("hm").textContent!==t)$("hm").textContent=t;$("ap").textContent=a;
+var ds=dtF.format(d);if($("date").textContent!==ds)$("date").textContent=ds;
+var k=dayKey(d);if(S.day!==k){newDay();tasks()}}
+/* 날씨 */
+function weather(){var w=S.w;
+$("unit").textContent=w?deg(w.t)+(S.unit==="f"?"F":"C"):"--";
+$("unit").setAttribute("aria-label",w?"현재 "+deg(w.t)+(S.unit==="f"?" 화씨":" 섭씨")+". 누르면 단위가 바뀝니다":"온도 단위 바꾸기");
+if(!w){$("sym").innerHTML="";$("facts").innerHTML="";$("hours").innerHTML="";$("desc").textContent=S.err?CITY+" 날씨를 불러오지 못했어요":"날씨 불러오는 중";$("wnote").textContent=S.err?"인터넷 연결을 확인한 뒤 새로고침을 눌러요":"";return}
+$("sym").innerHTML=sky(w.c,w.d);$("desc").textContent=CITY+" "+word(w.c);
+$("facts").innerHTML="<div><span>최고 </span><b>"+deg(w.hi)+"</b></div><div><span>최저 </span><b>"+deg(w.lo)+"</b></div><div><span>강수 </span><b>"+Math.round(w.pp)+"%</b></div>";
+var now=Date.now(),i=0;while(i<w.hr.length&&w.hr[i].t+3600000<=now)i++;
+var hf=new Intl.DateTimeFormat("ko-KR",{hour:"numeric",hour12:false,timeZone:w.tz||"Asia/Seoul"}),out="";
+w.hr.slice(i,i+6).forEach(function(h){out+="<li><small>"+hf.format(new Date(h.t))+"</small>"+sky(h.c,h.d)+"<b>"+deg(h.v)+"</b></li>"});
+$("hours").innerHTML=out;
+$("wnote").textContent=S.err?"불러오기에 실패해 "+new Date(w.at).toLocaleTimeString("ko-KR",{hour:"numeric",minute:"2-digit"})+" 기준 값을 보여요":""}
+function fetchW(){var ctl=typeof AbortController==="function"?new AbortController():null,tm=ctl?setTimeout(function(){ctl.abort()},15000):0;
+return fetch(API,ctl?{signal:ctl.signal}:{}).then(function(r){if(!r.ok)throw new Error("status");return r.json()}).then(function(j){
+var hr=[],i;for(i=0;i<j.hourly.time.length&&i<48;i++)hr.push({t:j.hourly.time[i]*1000,v:j.hourly.temperature_2m[i],c:j.hourly.weather_code[i],d:j.hourly.is_day[i]});
+S.w={at:Date.now(),tz:j.timezone,t:j.current.temperature_2m,c:j.current.weather_code,d:j.current.is_day,hi:j.daily.temperature_2m_max[0],lo:j.daily.temperature_2m_min[0],pp:j.daily.precipitation_probability_max[0]||0,hr:hr};S.err=false})
+.catch(function(){S.err=true}).then(function(){clearTimeout(tm);save();weather()})}
+/* 할 일 */
+function tasks(){var L=$("list"),n=S.todos.length,left=S.todos.filter(function(t){return!t.done}).length;
+$("th").textContent=n===0?"오늘 할 일 · 최대 3개":left>0?"오늘 할 일 · "+left+"개 남음":"오늘 할 일 · 모두 완료";
+$("in").disabled=n>=3;$("add").disabled=n>=3;$("in").placeholder=n>=3?"3개가 가득 찼어요":"오늘 할 일 입력";
+$("clean").disabled=!S.todos.some(function(t){return t.done});$("clean").style.opacity=$("clean").disabled?".45":"1";
+L.textContent="";
+for(var i=0;i<3;i++){var t=S.todos[i],li=document.createElement("li");
+if(!t){li.className="slot";li.textContent=n===0&&i===0?"할 일 없음":"빈 칸";L.appendChild(li);continue}
+li.className="row"+(t.done?" done":"");
+var c=document.createElement("button");c.type="button";c.className="chk";c.setAttribute("aria-pressed",t.done?"true":"false");c.setAttribute("aria-label",(i+1)+"번 "+t.text+(t.done?" 완료됨":" 미완료"));c.dataset.id=t.id;c.dataset.a="done";c.appendChild(document.createElement("i"));
+var s=document.createElement("span");s.className="txt";s.textContent=t.text;
+var x=document.createElement("button");x.type="button";x.className="del";x.textContent="×";x.setAttribute("aria-label",(i+1)+"번 삭제: "+t.text);x.dataset.id=t.id;x.dataset.a="del";
+li.appendChild(c);li.appendChild(s);li.appendChild(x);L.appendChild(li)}}
+$("f").addEventListener("submit",function(e){e.preventDefault();var v=$("in").value.trim().slice(0,60);if(!v||S.todos.length>=3)return;
+S.todos.push({id:S.next++,text:v,done:false});$("in").value="";save();tasks();if(S.todos.length<3)$("in").focus()});
+$("list").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var id=+b.dataset.id;
+if(b.dataset.a==="done")S.todos.forEach(function(t){if(t.id===id)t.done=!t.done});
+else S.todos=S.todos.filter(function(t){return t.id!==id});save();tasks()});
+$("clean").addEventListener("click",function(){S.todos=S.todos.filter(function(t){return!t.done});save();tasks()});
+$("unit").addEventListener("click",function(){S.unit=S.unit==="f"?"c":"f";save();weather()});
+$("refresh").addEventListener("click",function(){$("refresh").disabled=true;fetchW().then(function(){$("refresh").disabled=false})});
+document.addEventListener("visibilitychange",function(){if(!document.hidden&&(!S.w||Date.now()-S.w.at>1800000))fetchW()});
+newDay();clock();tasks();weather();fetchW();
+setInterval(clock,1000);
+setInterval(function(){fetchW()},1800000);
+})();
+</script>
+</body>
+</html>
