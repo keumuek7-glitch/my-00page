@@ -1,0 +1,2481 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>源氏物語 第一部 アーキファイ10+1</title>
+<meta name="claude:search" content="『源氏物語』第一部（桐壺〜藤裏葉の33帖）を、構成図・ワークフロー・シーケンスなど10種の図と、人物の吉凶・喜怒哀楽グラフで見せる縦長の図解ページ。日本語と韓国語を切り替え、全体・1人・2人比較で見られる。出典と、確かめられず図に入れなかったことの一覧つき。文学作品の図解、人物相関図、物語の構造図。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600&family=Noto+Sans+KR:wght@400;600&family=Shippori+Mincho:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f1ea,#1b1622);--ink:light-dark(#241d2b,#eee8f2);--sub:light-dark(#5b5162,#b9afc2);--acc:#7a3b8f;--line:light-dark(#d9cfe0,#3b3245);--card:light-dark(#fff,#262030)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans JP","Noto Sans KR",sans-serif;overflow-x:clip}
+header{background:#4a2559;color:#f7eefa;padding:22px 16px 18px}
+header .in,main{max-width:760px;margin:0 auto}
+h1{font:600 30px/1.15 "Shippori Mincho",serif;margin:0 0 6px}
+header p{margin:4px 0 0;color:#e3d3ea;font-size:15px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+button,select{font:inherit;font-size:16px;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 12px}
+header button{background:transparent;color:#f7eefa;border-color:#9b73ab}
+header button[aria-pressed=true]{background:#f7eefa;color:#4a2559;font-weight:600}
+button:focus-visible,select:focus-visible{outline:3px solid #e0892b;outline-offset:2px}
+main{padding:0 16px 40px}
+.views{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 8px;align-items:center}
+.views button[aria-pressed=true]{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:600}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:6px 0 10px;scroll-snap-type:x mandatory;position:sticky;top:0;background:var(--bg);z-index:2}
+.tabs button{flex:none;scroll-snap-align:start;font-size:15px}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:600}
+#fig{background:#fff;border-radius:10px;border:1px solid var(--line);overflow:hidden;max-width:520px;margin:0 auto}
+#fig svg{display:block}
+h2{font:600 20px/1.3 "Shippori Mincho",serif;margin:28px 0 8px}
+ul{padding-left:1.2em;margin:0}li{margin:6px 0}
+a{color:var(--acc)}:root[data-theme=dark] a{color:#d6a8e8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) a{color:#d6a8e8}}
+.small{font-size:14px;color:var(--sub)}
+details{margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
+textarea{width:100%;min-height:160px;font:14px/1.4 ui-monospace,monospace;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px}
+#msg{min-height:1.5em}
+</style>
+</head>
+<body>
+<header><div class="in">
+<h1 id="ttl">源氏物語 第一部</h1>
+<p id="sub"></p>
+<div class="bar">
+<button id="l-ja" aria-pressed="true">日本語</button><button id="l-ko" aria-pressed="false">한국어</button>
+</div>
+</div></header>
+<main>
+<div class="views">
+<button id="v-all" aria-pressed="true"></button><button id="v-one" aria-pressed="false"></button><button id="v-cmp" aria-pressed="false"></button>
+<select id="p1" aria-label="1"></select><select id="p2" aria-label="2"></select>
+</div>
+<nav class="tabs" id="tabs"></nav>
+<div id="fig"></div>
+<h2 id="h-unv"></h2>
+<ul id="unv"></ul>
+<h2 id="h-note"></h2>
+<ul id="notes"></ul>
+<h2 id="h-src"></h2>
+<ul id="src"></ul>
+<details>
+<summary id="h-data"></summary>
+<p class="small" id="d-help"></p>
+<textarea id="json" spellcheck="false" aria-label="JSON"></textarea>
+<div class="bar"><button id="b-draw"></button><button id="b-copy"></button></div>
+<p class="small" id="msg"></p>
+</details>
+</main>
+<script id="data" type="application/json">{
+ "title": {
+  "ja": "源氏物語 第一部（桐壺〜藤裏葉・33帖）",
+  "ko": "겐지 이야기 제1부 (기리쓰보~후지노우라바, 33첩)"
+ },
+ "author": {
+  "ja": "紫式部",
+  "ko": "무라사키 시키부"
+ },
+ "note": {
+  "ja": "第一部＝「桐壺」から「藤裏葉」までの33帖（池田亀鑑の三部構成説。いまの定説）。光源氏の生まれから、准太上天皇という最高の位までを描く。",
+  "ko": "제1부 = 「기리쓰보」부터 「후지노우라바」까지 33첩(이케다 기칸의 3부 구성설, 현재 정설). 히카루 겐지의 탄생부터 준태상천황이라는 최고의 지위까지를 그린다."
+ },
+ "source": [
+  {
+   "label": "コトバンク『日本大百科全書』源氏物語／おもな登場人物",
+   "url": "https://kotobank.jp/word/%E6%BA%90%E6%B0%8F%E7%89%A9%E8%AA%9E%E3%81%8A%E3%82%82%E3%81%AA%E7%99%BB%E5%A0%B4%E4%BA%BA%E7%89%A9-1614475"
+  },
+  {
+   "label": "Wikipedia「源氏物語各帖のあらすじ」",
+   "url": "https://ja.wikipedia.org/wiki/%E6%BA%90%E6%B0%8F%E7%89%A9%E8%AA%9E%E5%90%84%E5%B8%96%E3%81%AE%E3%81%82%E3%82%89%E3%81%99%E3%81%98"
+  },
+  {
+   "label": "Wikipedia「源氏物語」（三部構成説）",
+   "url": "https://ja.wikipedia.org/wiki/%E6%BA%90%E6%B0%8F%E7%89%A9%E8%AA%9E"
+  },
+  {
+   "label": "Wikipedia「澪標（源氏物語）」",
+   "url": "https://ja.wikipedia.org/wiki/%E6%BE%AA%E6%A8%99_(%E6%BA%90%E6%B0%8F%E7%89%A9%E8%AA%9E)"
+  }
+ ],
+ "stages": [
+  {
+   "id": "s1",
+   "name": {
+    "ja": "生い立ちと恋",
+    "ko": "성장과 사랑"
+   },
+   "summary": {
+    "ja": "1桐壺〜8花宴。源氏1〜20歳。母を亡くし、たくさんの恋をする。",
+    "ko": "1 기리쓰보~8 하나노엔. 겐지 1~20세. 어머니를 잃고 많은 사랑을 한다."
+   }
+  },
+  {
+   "id": "s2",
+   "name": {
+    "ja": "失う時",
+    "ko": "잃는 때"
+   },
+   "summary": {
+    "ja": "9葵〜11花散里。源氏22〜25歳。妻と父を亡くし、敵がふえる。",
+    "ko": "9 아오이~11 하나치루사토. 겐지 22~25세. 아내와 아버지를 잃고 적이 늘어난다."
+   }
+  },
+  {
+   "id": "s3",
+   "name": {
+    "ja": "須磨・明石",
+    "ko": "스마·아카시"
+   },
+   "summary": {
+    "ja": "12須磨〜13明石。源氏26〜28歳。都をはなれて海辺でくらす。",
+    "ko": "12 스마~13 아카시. 겐지 26~28세. 도읍을 떠나 바닷가에서 지낸다."
+   }
+  },
+  {
+   "id": "s4",
+   "name": {
+    "ja": "都に戻る",
+    "ko": "도읍 복귀"
+   },
+   "summary": {
+    "ja": "14澪標〜20朝顔。源氏28〜32歳。都に戻り、ふたたび力をもつ。",
+    "ko": "14 미오쓰쿠시~20 아사가오. 겐지 28~32세. 도읍으로 돌아와 다시 힘을 얻는다."
+   }
+  },
+  {
+   "id": "s5",
+   "name": {
+    "ja": "六条院の栄華",
+    "ko": "로쿠조인의 영화"
+   },
+   "summary": {
+    "ja": "21少女〜33藤裏葉。源氏33〜39歳。大きな屋敷・六条院をつくり、最高の位につく。",
+    "ko": "21 오토메~33 후지노우라바. 겐지 33~39세. 큰 저택 로쿠조인을 짓고 최고의 지위에 오른다."
+   }
+  }
+ ],
+ "groups": [
+  {
+   "id": "g_court",
+   "name": {
+    "ja": "帝の家（宮中）",
+    "ko": "천황가(궁중)"
+   }
+  },
+  {
+   "id": "g_sadaijin",
+   "name": {
+    "ja": "左大臣の家",
+    "ko": "좌대신 가문"
+   }
+  },
+  {
+   "id": "g_udaijin",
+   "name": {
+    "ja": "右大臣の家",
+    "ko": "우대신 가문"
+   }
+  },
+  {
+   "id": "g_women",
+   "name": {
+    "ja": "源氏が愛した女性たち",
+    "ko": "겐지가 사랑한 여인들"
+   }
+  },
+  {
+   "id": "g_next",
+   "name": {
+    "ja": "次の世代",
+    "ko": "다음 세대"
+   }
+  }
+ ],
+ "characters": [
+  {
+   "id": "genji",
+   "name": {
+    "ja": "光源氏",
+    "ko": "히카루 겐지"
+   },
+   "short": {
+    "ja": "主人公",
+    "ko": "주인공"
+   },
+   "role": "main",
+   "group": "g_court",
+   "type": "hero",
+   "ending": "up",
+   "lifecycle": [
+    {
+     "ja": "皇子",
+     "ko": "황자"
+    },
+    {
+     "ja": "臣下（源）",
+     "ko": "신하(겐 성)"
+    },
+    {
+     "ja": "須磨へ",
+     "ko": "스마로"
+    },
+    {
+     "ja": "内大臣",
+     "ko": "내대신"
+    },
+    {
+     "ja": "准太上天皇",
+     "ko": "준태상천황"
+    }
+   ]
+  },
+  {
+   "id": "kiritsubo_tei",
+   "name": {
+    "ja": "桐壺帝",
+    "ko": "기리쓰보 천황"
+   },
+   "short": {
+    "ja": "源氏の父",
+    "ko": "겐지의 아버지"
+   },
+   "role": "main",
+   "group": "g_court",
+   "type": "other",
+   "ending": "down",
+   "lifecycle": [
+    {
+     "ja": "帝",
+     "ko": "천황"
+    },
+    {
+     "ja": "院（位をおりる）",
+     "ko": "상황(퇴위)"
+    },
+    {
+     "ja": "亡くなる",
+     "ko": "세상을 떠남"
+    }
+   ]
+  },
+  {
+   "id": "koui",
+   "name": {
+    "ja": "桐壺更衣",
+    "ko": "기리쓰보 고이"
+   },
+   "short": {
+    "ja": "源氏の母",
+    "ko": "겐지의 어머니"
+   },
+   "role": "main",
+   "group": "g_court",
+   "type": "other",
+   "ending": "down",
+   "lifecycle": [
+    {
+     "ja": "帝に愛される",
+     "ko": "천황의 총애"
+    },
+    {
+     "ja": "皇子を産む",
+     "ko": "황자 출산"
+    },
+    {
+     "ja": "病で亡くなる",
+     "ko": "병으로 세상을 떠남"
+    }
+   ]
+  },
+  {
+   "id": "fujitsubo",
+   "name": {
+    "ja": "藤壺",
+    "ko": "후지쓰보"
+   },
+   "short": {
+    "ja": "帝の后",
+    "ko": "천황의 비"
+   },
+   "role": "main",
+   "group": "g_court",
+   "type": "partner",
+   "ending": "down",
+   "lifecycle": [
+    {
+     "ja": "后になる",
+     "ko": "후비가 됨"
+    },
+    {
+     "ja": "源氏の子を産む",
+     "ko": "겐지의 아이 출산"
+    },
+    {
+     "ja": "出家",
+     "ko": "출가"
+    },
+    {
+     "ja": "亡くなる",
+     "ko": "세상을 떠남"
+    }
+   ]
+  },
+  {
+   "id": "aoi",
+   "name": {
+    "ja": "葵の上",
+    "ko": "아오이노우에"
+   },
+   "short": {
+    "ja": "最初の正妻",
+    "ko": "첫 정실"
+   },
+   "role": "main",
+   "group": "g_sadaijin",
+   "type": "partner",
+   "ending": "down",
+   "lifecycle": [
+    {
+     "ja": "源氏と結婚",
+     "ko": "겐지와 결혼"
+    },
+    {
+     "ja": "夕霧を産む",
+     "ko": "유기리 출산"
+    },
+    {
+     "ja": "亡くなる",
+     "ko": "세상을 떠남"
+    }
+   ]
+  },
+  {
+   "id": "murasaki",
+   "name": {
+    "ja": "紫の上",
+    "ko": "무라사키노우에"
+   },
+   "short": {
+    "ja": "藤壺の姪",
+    "ko": "후지쓰보의 조카"
+   },
+   "role": "main",
+   "group": "g_women",
+   "type": "partner",
+   "ending": "up",
+   "lifecycle": [
+    {
+     "ja": "引き取られる",
+     "ko": "거두어짐"
+    },
+    {
+     "ja": "妻になる",
+     "ko": "아내가 됨"
+    },
+    {
+     "ja": "姫君の養母",
+     "ko": "아가씨의 양모"
+    },
+    {
+     "ja": "春の町の主",
+     "ko": "봄 구역의 안주인"
+    }
+   ]
+  },
+  {
+   "id": "rokujo",
+   "name": {
+    "ja": "六条御息所",
+    "ko": "로쿠조 미야스도코로"
+   },
+   "short": {
+    "ja": "誇り高い恋人",
+    "ko": "자존심 강한 연인"
+   },
+   "role": "main",
+   "group": "g_women",
+   "type": "partner",
+   "ending": "down",
+   "lifecycle": [
+    {
+     "ja": "恋人",
+     "ko": "연인"
+    },
+    {
+     "ja": "車争いで恥",
+     "ko": "수레 다툼의 굴욕"
+    },
+    {
+     "ja": "伊勢へ",
+     "ko": "이세로"
+    },
+    {
+     "ja": "亡くなる",
+     "ko": "세상을 떠남"
+    }
+   ]
+  },
+  {
+   "id": "yugao",
+   "name": {
+    "ja": "夕顔",
+    "ko": "유가오"
+   },
+   "short": {
+    "ja": "はかない恋人",
+    "ko": "덧없는 연인"
+   },
+   "role": "main",
+   "group": "g_women",
+   "type": "partner",
+   "ending": "down",
+   "lifecycle": [
+    {
+     "ja": "かくれて暮らす",
+     "ko": "숨어 지냄"
+    },
+    {
+     "ja": "源氏と出会う",
+     "ko": "겐지와 만남"
+    },
+    {
+     "ja": "急に亡くなる",
+     "ko": "갑자기 세상을 떠남"
+    }
+   ]
+  },
+  {
+   "id": "akashi",
+   "name": {
+    "ja": "明石の君",
+    "ko": "아카시노키미"
+   },
+   "short": {
+    "ja": "明石の娘",
+    "ko": "아카시의 딸"
+   },
+   "role": "main",
+   "group": "g_women",
+   "type": "partner",
+   "ending": "up",
+   "lifecycle": [
+    {
+     "ja": "源氏と結ばれる",
+     "ko": "겐지와 맺어짐"
+    },
+    {
+     "ja": "姫君を産む",
+     "ko": "딸 출산"
+    },
+    {
+     "ja": "娘を手放す",
+     "ko": "딸을 떠나보냄"
+    },
+    {
+     "ja": "入内で再会",
+     "ko": "입궐 때 재회"
+    }
+   ]
+  },
+  {
+   "id": "tono",
+   "name": {
+    "ja": "頭中将",
+    "ko": "도노추조"
+   },
+   "short": {
+    "ja": "友でありライバル",
+    "ko": "친구이자 라이벌"
+   },
+   "role": "main",
+   "group": "g_sadaijin",
+   "type": "other",
+   "ending": "up",
+   "lifecycle": [
+    {
+     "ja": "源氏の友",
+     "ko": "겐지의 친구"
+    },
+    {
+     "ja": "絵合で負ける",
+     "ko": "그림 겨루기 패배"
+    },
+    {
+     "ja": "内大臣",
+     "ko": "내대신"
+    },
+    {
+     "ja": "娘の結婚を許す",
+     "ko": "딸의 결혼 허락"
+    }
+   ]
+  },
+  {
+   "id": "kokiden",
+   "name": {
+    "ja": "弘徽殿女御",
+    "ko": "고키덴 뇨고"
+   },
+   "short": {
+    "ja": "のちの大后",
+    "ko": "훗날의 대후"
+   },
+   "role": "main",
+   "group": "g_udaijin",
+   "type": "other",
+   "ending": "unknown",
+   "lifecycle": [
+    {
+     "ja": "帝の女御",
+     "ko": "천황의 뇨고"
+    },
+    {
+     "ja": "朱雀帝の母",
+     "ko": "스자쿠 천황의 어머니"
+    },
+    {
+     "ja": "その後？",
+     "ko": "그 후?",
+     "uncertain": true
+    }
+   ]
+  },
+  {
+   "id": "reizei",
+   "name": {
+    "ja": "冷泉帝",
+    "ko": "레이제이 천황"
+   },
+   "short": {
+    "ja": "ひみつの子",
+    "ko": "비밀의 아들"
+   },
+   "role": "main",
+   "group": "g_court",
+   "type": "other",
+   "ending": "up",
+   "lifecycle": [
+    {
+     "ja": "生まれる",
+     "ko": "탄생"
+    },
+    {
+     "ja": "帝になる",
+     "ko": "즉위"
+    },
+    {
+     "ja": "ひみつを知る",
+     "ko": "비밀을 앎"
+    },
+    {
+     "ja": "源氏を最高位に",
+     "ko": "겐지를 최고위에"
+    }
+   ]
+  },
+  {
+   "id": "oboro",
+   "name": {
+    "ja": "朧月夜",
+    "ko": "오보로즈키요"
+   },
+   "short": {
+    "ja": "右大臣の娘",
+    "ko": "우대신의 딸"
+   },
+   "role": "main",
+   "group": "g_udaijin",
+   "type": "partner",
+   "ending": "unknown",
+   "lifecycle": [
+    {
+     "ja": "源氏と出会う",
+     "ko": "겐지와 만남"
+    },
+    {
+     "ja": "密会が見つかる",
+     "ko": "밀회 발각"
+    },
+    {
+     "ja": "その後？",
+     "ko": "그 후?",
+     "uncertain": true
+    }
+   ]
+  },
+  {
+   "id": "suetsumu",
+   "name": {
+    "ja": "末摘花",
+    "ko": "스에쓰무하나"
+   },
+   "short": {
+    "ja": "常陸宮の娘",
+    "ko": "히타치 친왕의 딸"
+   },
+   "role": "main",
+   "group": "g_women",
+   "type": "partner",
+   "ending": "up",
+   "lifecycle": [
+    {
+     "ja": "源氏と会う",
+     "ko": "겐지와 만남"
+    },
+    {
+     "ja": "貧しく待つ",
+     "ko": "가난 속에 기다림"
+    },
+    {
+     "ja": "守られる",
+     "ko": "보살핌을 받음"
+    }
+   ]
+  },
+  {
+   "id": "hanachiru",
+   "name": {
+    "ja": "花散里",
+    "ko": "하나치루사토"
+   },
+   "short": {
+    "ja": "やさしい人",
+    "ko": "온화한 사람"
+   },
+   "role": "main",
+   "group": "g_women",
+   "type": "partner",
+   "ending": "up",
+   "lifecycle": [
+    {
+     "ja": "昔話の相手",
+     "ko": "옛이야기 상대"
+    },
+    {
+     "ja": "夏の町の主",
+     "ko": "여름 구역의 안주인"
+    },
+    {
+     "ja": "夕霧の世話",
+     "ko": "유기리를 돌봄"
+    }
+   ]
+  },
+  {
+   "id": "yugiri",
+   "name": {
+    "ja": "夕霧",
+    "ko": "유기리"
+   },
+   "short": {
+    "ja": "源氏と葵の子",
+    "ko": "겐지와 아오이의 아들"
+   },
+   "role": "other",
+   "group": "g_next",
+   "type": "other",
+   "ending": "up",
+   "lifecycle": [
+    {
+     "ja": "生まれる",
+     "ko": "탄생"
+    },
+    {
+     "ja": "大学で学ぶ",
+     "ko": "대학에서 공부"
+    },
+    {
+     "ja": "雲居雁と結婚",
+     "ko": "구모이노카리와 결혼"
+    }
+   ]
+  },
+  {
+   "id": "akashi_hime",
+   "name": {
+    "ja": "明石の姫君",
+    "ko": "아카시 아가씨"
+   },
+   "short": {
+    "ja": "源氏と明石の娘",
+    "ko": "겐지와 아카시의 딸"
+   },
+   "role": "other",
+   "group": "g_next",
+   "type": "other",
+   "ending": "up",
+   "lifecycle": [
+    {
+     "ja": "生まれる",
+     "ko": "탄생"
+    },
+    {
+     "ja": "紫の上の養女",
+     "ko": "무라사키의 양녀"
+    },
+    {
+     "ja": "東宮に入内",
+     "ko": "동궁에 입궐"
+    }
+   ]
+  }
+ ],
+ "events": [
+  {
+   "id": "e01",
+   "stage": "s1",
+   "ch": {
+    "ja": "1 桐壺",
+    "ko": "1 기리쓰보"
+   },
+   "year": {
+    "ja": "源氏1歳〜",
+    "ko": "겐지 1세~"
+   },
+   "text": {
+    "ja": "桐壺更衣が皇子（源氏）を産むが、病で亡くなる",
+    "ko": "기리쓰보 고이가 황자(겐지)를 낳지만 병으로 세상을 떠난다"
+   },
+   "acts": {
+    "koui": {
+     "ja": "皇子を産み、亡くなる",
+     "ko": "황자를 낳고 세상을 떠남"
+    },
+    "kiritsubo_tei": {
+     "ja": "愛した更衣を失う",
+     "ko": "총애하던 고이를 잃음"
+    },
+    "genji": {
+     "ja": "母を失う",
+     "ko": "어머니를 잃음"
+    }
+   },
+   "f": {
+    "koui": -1,
+    "kiritsubo_tei": -0.4,
+    "genji": -0.3
+   }
+  },
+  {
+   "id": "e02",
+   "stage": "s1",
+   "ch": {
+    "ja": "1 桐壺",
+    "ko": "1 기리쓰보"
+   },
+   "year": {
+    "ja": "源氏12歳",
+    "ko": "겐지 12세"
+   },
+   "text": {
+    "ja": "元服して「源」の姓をもらい、左大臣の娘・葵の上と結婚する",
+    "ko": "성인식을 치르고 '겐(源)' 성을 받아 좌대신의 딸 아오이노우에와 결혼한다"
+   },
+   "acts": {
+    "genji": {
+     "ja": "臣下になり結婚",
+     "ko": "신하가 되어 결혼"
+    },
+    "aoi": {
+     "ja": "源氏の妻になる",
+     "ko": "겐지의 아내가 됨"
+    }
+   },
+   "f": {
+    "genji": 0.2,
+    "aoi": 0
+   }
+  },
+  {
+   "id": "e03",
+   "stage": "s1",
+   "ch": {
+    "ja": "4 夕顔",
+    "ko": "4 유가오"
+   },
+   "year": {
+    "ja": "源氏17歳",
+    "ko": "겐지 17세"
+   },
+   "text": {
+    "ja": "源氏は身分をかくして夕顔と会うが、夕顔は物の怪にとりつかれて亡くなる",
+    "ko": "겐지는 신분을 숨기고 유가오를 만나지만, 유가오는 원령에 씌어 세상을 떠난다"
+   },
+   "acts": {
+    "yugao": {
+     "ja": "急に亡くなる",
+     "ko": "갑자기 세상을 떠남"
+    },
+    "genji": {
+     "ja": "深く嘆く",
+     "ko": "깊이 슬퍼함"
+    }
+   },
+   "f": {
+    "yugao": -1,
+    "genji": -0.3
+   }
+  },
+  {
+   "id": "e04",
+   "stage": "s1",
+   "ch": {
+    "ja": "5 若紫",
+    "ko": "5 와카무라사키"
+   },
+   "year": {
+    "ja": "源氏18歳",
+    "ko": "겐지 18세"
+   },
+   "text": {
+    "ja": "北山で藤壺の姪（紫の上）を見つけ、引き取る。藤壺が源氏の子を身ごもる",
+    "ko": "기타야마에서 후지쓰보의 조카(무라사키노우에)를 발견해 데려온다. 후지쓰보가 겐지의 아이를 가진다"
+   },
+   "acts": {
+    "murasaki": {
+     "ja": "源氏に引き取られる",
+     "ko": "겐지에게 거두어짐"
+    },
+    "fujitsubo": {
+     "ja": "ひみつの子を身ごもる",
+     "ko": "비밀의 아이를 가짐"
+    },
+    "genji": {
+     "ja": "少女を引き取る",
+     "ko": "소녀를 데려옴"
+    }
+   },
+   "f": {
+    "murasaki": 0.3,
+    "fujitsubo": -0.4,
+    "genji": 0.1
+   }
+  },
+  {
+   "id": "e05",
+   "stage": "s1",
+   "ch": {
+    "ja": "6 末摘花",
+    "ko": "6 스에쓰무하나"
+   },
+   "year": {
+    "ja": "源氏18〜19歳",
+    "ko": "겐지 18~19세"
+   },
+   "text": {
+    "ja": "常陸宮の娘・末摘花と会うが、源氏はその顔に驚く",
+    "ko": "히타치 친왕의 딸 스에쓰무하나와 만나지만, 겐지는 그 얼굴에 놀란다"
+   },
+   "acts": {
+    "suetsumu": {
+     "ja": "源氏と会う",
+     "ko": "겐지와 만남"
+    },
+    "genji": {
+     "ja": "驚く",
+     "ko": "놀람"
+    }
+   },
+   "f": {
+    "suetsumu": 0
+   }
+  },
+  {
+   "id": "e06",
+   "stage": "s1",
+   "ch": {
+    "ja": "7 紅葉賀",
+    "ko": "7 모미지노가"
+   },
+   "year": {
+    "ja": "源氏19歳",
+    "ko": "겐지 19세"
+   },
+   "text": {
+    "ja": "藤壺が男の子（のちの冷泉帝）を産む。帝は自分の子と信じる",
+    "ko": "후지쓰보가 아들(훗날 레이제이 천황)을 낳는다. 천황은 자기 아이라고 믿는다"
+   },
+   "acts": {
+    "fujitsubo": {
+     "ja": "男の子を産む",
+     "ko": "아들을 낳음"
+    },
+    "kiritsubo_tei": {
+     "ja": "わが子と信じる",
+     "ko": "자기 아들로 믿음"
+    },
+    "reizei": {
+     "ja": "生まれる",
+     "ko": "태어남"
+    }
+   },
+   "f": {
+    "fujitsubo": -0.3,
+    "kiritsubo_tei": 0.3,
+    "reizei": 0.2
+   }
+  },
+  {
+   "id": "e07",
+   "stage": "s1",
+   "ch": {
+    "ja": "8 花宴",
+    "ko": "8 하나노엔"
+   },
+   "year": {
+    "ja": "源氏20歳",
+    "ko": "겐지 20세"
+   },
+   "text": {
+    "ja": "花の宴のあと、源氏は右大臣の娘・朧月夜と出会う",
+    "ko": "꽃놀이 연회 뒤 겐지는 우대신의 딸 오보로즈키요와 만난다"
+   },
+   "acts": {
+    "oboro": {
+     "ja": "源氏と出会う",
+     "ko": "겐지와 만남"
+    },
+    "genji": {
+     "ja": "朧月夜と出会う",
+     "ko": "오보로즈키요와 만남"
+    }
+   },
+   "f": {
+    "oboro": 0.3,
+    "genji": 0.3
+   }
+  },
+  {
+   "id": "e08",
+   "stage": "s2",
+   "ch": {
+    "ja": "9 葵",
+    "ko": "9 아오이"
+   },
+   "year": {
+    "ja": "源氏22歳",
+    "ko": "겐지 22세"
+   },
+   "text": {
+    "ja": "賀茂祭の車争いで、六条御息所が葵の上の側にはずかしめられる",
+    "ko": "가모 축제의 수레 다툼에서 로쿠조 미야스도코로가 아오이노우에 쪽에게 모욕을 당한다"
+   },
+   "acts": {
+    "rokujo": {
+     "ja": "はずかしめられ、うらむ",
+     "ko": "모욕을 당하고 원망함"
+    },
+    "aoi": {
+     "ja": "車争いに勝つ",
+     "ko": "수레 다툼에서 이김"
+    }
+   },
+   "f": {
+    "rokujo": -0.6,
+    "aoi": 0.2
+   }
+  },
+  {
+   "id": "e09",
+   "stage": "s2",
+   "ch": {
+    "ja": "9 葵",
+    "ko": "9 아오이"
+   },
+   "year": {
+    "ja": "源氏22歳",
+    "ko": "겐지 22세"
+   },
+   "text": {
+    "ja": "葵の上は御息所の生霊に苦しめられ、夕霧を産んだあと亡くなる。源氏は紫の上と夫婦になる",
+    "ko": "아오이노우에는 미야스도코로의 생령에 시달리다 유기리를 낳은 뒤 세상을 떠난다. 겐지는 무라사키노우에와 부부가 된다"
+   },
+   "acts": {
+    "aoi": {
+     "ja": "夕霧を産み、亡くなる",
+     "ko": "유기리를 낳고 세상을 떠남"
+    },
+    "rokujo": {
+     "ja": "生霊となって苦しめる",
+     "ko": "생령이 되어 괴롭힘"
+    },
+    "murasaki": {
+     "ja": "源氏の妻になる",
+     "ko": "겐지의 아내가 됨"
+    },
+    "yugiri": {
+     "ja": "生まれる",
+     "ko": "태어남"
+    },
+    "genji": {
+     "ja": "妻を失う",
+     "ko": "아내를 잃음"
+    }
+   },
+   "f": {
+    "aoi": -1,
+    "rokujo": -0.7,
+    "murasaki": 0.5,
+    "genji": -0.4
+   }
+  },
+  {
+   "id": "e10",
+   "stage": "s2",
+   "ch": {
+    "ja": "10 賢木",
+    "ko": "10 사카키"
+   },
+   "year": {
+    "ja": "源氏23〜25歳",
+    "ko": "겐지 23~25세"
+   },
+   "text": {
+    "ja": "御息所は伊勢へ行くと決める。桐壺院が亡くなり、藤壺は出家する",
+    "ko": "미야스도코로는 이세로 가기로 한다. 기리쓰보 상황이 세상을 떠나고, 후지쓰보는 출가한다"
+   },
+   "acts": {
+    "rokujo": {
+     "ja": "伊勢へ下る",
+     "ko": "이세로 내려감"
+    },
+    "kiritsubo_tei": {
+     "ja": "亡くなる",
+     "ko": "세상을 떠남"
+    },
+    "fujitsubo": {
+     "ja": "出家する",
+     "ko": "출가함"
+    },
+    "genji": {
+     "ja": "父を失う",
+     "ko": "아버지를 잃음"
+    }
+   },
+   "f": {
+    "rokujo": -0.6,
+    "kiritsubo_tei": -1,
+    "fujitsubo": -0.5,
+    "genji": -0.6
+   }
+  },
+  {
+   "id": "e11",
+   "stage": "s2",
+   "ch": {
+    "ja": "10 賢木",
+    "ko": "10 사카키"
+   },
+   "year": {
+    "ja": "源氏25歳",
+    "ko": "겐지 25세"
+   },
+   "text": {
+    "ja": "朧月夜との密会が右大臣に見つかり、右大臣の側は源氏をおとしいれようとする",
+    "ko": "오보로즈키요와의 밀회가 우대신에게 발각되고, 우대신 쪽은 겐지를 모함하려 한다"
+   },
+   "acts": {
+    "oboro": {
+     "ja": "密会が見つかる",
+     "ko": "밀회가 발각됨"
+    },
+    "genji": {
+     "ja": "敵にねらわれる",
+     "ko": "적의 표적이 됨"
+    },
+    "kokiden": {
+     "ja": "右大臣の側",
+     "ko": "우대신 쪽"
+    }
+   },
+   "f": {
+    "oboro": -0.4,
+    "genji": -0.7,
+    "kokiden": 0.4
+   },
+   "uncertainFor": [
+    "kokiden"
+   ]
+  },
+  {
+   "id": "e12",
+   "stage": "s2",
+   "ch": {
+    "ja": "11 花散里",
+    "ko": "11 하나치루사토"
+   },
+   "year": {
+    "ja": "源氏25歳",
+    "ko": "겐지 25세"
+   },
+   "text": {
+    "ja": "源氏は麗景殿女御をたずね、その妹・花散里と久しぶりに会う",
+    "ko": "겐지는 레이케이덴 뇨고를 찾아가 그 동생 하나치루사토와 오랜만에 만난다"
+   },
+   "acts": {
+    "hanachiru": {
+     "ja": "源氏と再会",
+     "ko": "겐지와 재회"
+    },
+    "genji": {
+     "ja": "昔話をする",
+     "ko": "옛이야기를 나눔"
+    }
+   },
+   "f": {
+    "hanachiru": 0.2
+   }
+  },
+  {
+   "id": "e13",
+   "stage": "s3",
+   "ch": {
+    "ja": "12 須磨",
+    "ko": "12 스마"
+   },
+   "year": {
+    "ja": "源氏26歳",
+    "ko": "겐지 26세"
+   },
+   "text": {
+    "ja": "罰を受けそうな気配を感じ、源氏は自分から須磨へ退く",
+    "ko": "벌을 받을 낌새를 느낀 겐지는 스스로 스마로 물러난다"
+   },
+   "acts": {
+    "genji": {
+     "ja": "都をはなれる",
+     "ko": "도읍을 떠남"
+    },
+    "kokiden": {
+     "ja": "右大臣の側が強い",
+     "ko": "우대신 쪽이 강함"
+    }
+   },
+   "f": {
+    "genji": -1,
+    "kokiden": 0.5
+   },
+   "uncertainFor": [
+    "kokiden"
+   ]
+  },
+  {
+   "id": "e14",
+   "stage": "s3",
+   "ch": {
+    "ja": "15 蓬生",
+    "ko": "15 요모기우"
+   },
+   "year": {
+    "ja": "源氏のいない間",
+    "ko": "겐지가 없는 동안"
+   },
+   "text": {
+    "ja": "源氏がいない間、末摘花は貧しさにたえて一途に待ち続ける",
+    "ko": "겐지가 없는 동안 스에쓰무하나는 가난을 견디며 한결같이 기다린다"
+   },
+   "acts": {
+    "suetsumu": {
+     "ja": "貧しく待つ",
+     "ko": "가난 속에 기다림"
+    }
+   },
+   "f": {
+    "suetsumu": -0.6
+   }
+  },
+  {
+   "id": "e15",
+   "stage": "s3",
+   "ch": {
+    "ja": "13 明石",
+    "ko": "13 아카시"
+   },
+   "year": {
+    "ja": "源氏27〜28歳",
+    "ko": "겐지 27~28세"
+   },
+   "text": {
+    "ja": "亡き父帝の夢のお告げで明石へ。明石の君と結ばれる。朱雀帝の夢にも桐壺院があらわれ、源氏は都に呼び戻される",
+    "ko": "돌아가신 아버지 천황의 꿈 계시로 아카시로 간다. 아카시노키미와 맺어진다. 스자쿠 천황의 꿈에도 기리쓰보 상황이 나타나 겐지는 도읍으로 다시 불려 간다"
+   },
+   "acts": {
+    "akashi": {
+     "ja": "源氏と結ばれる",
+     "ko": "겐지와 맺어짐"
+    },
+    "kiritsubo_tei": {
+     "ja": "夢にあらわれる",
+     "ko": "꿈에 나타남"
+    },
+    "genji": {
+     "ja": "都へ戻される",
+     "ko": "도읍으로 불려 감"
+    }
+   },
+   "f": {
+    "akashi": 0.4,
+    "genji": -0.2
+   }
+  },
+  {
+   "id": "e16",
+   "stage": "s4",
+   "ch": {
+    "ja": "14 澪標",
+    "ko": "14 미오쓰쿠시"
+   },
+   "year": {
+    "ja": "源氏28〜29歳",
+    "ko": "겐지 28~29세"
+   },
+   "text": {
+    "ja": "朱雀帝が位をゆずり、冷泉帝が即位。源氏は内大臣になる。藤壺は女院として栄える",
+    "ko": "스자쿠 천황이 양위하고 레이제이 천황이 즉위. 겐지는 내대신이 된다. 후지쓰보는 여원으로서 영화를 누린다"
+   },
+   "acts": {
+    "reizei": {
+     "ja": "帝になる",
+     "ko": "천황이 됨"
+    },
+    "genji": {
+     "ja": "内大臣になる",
+     "ko": "내대신이 됨"
+    },
+    "fujitsubo": {
+     "ja": "女院になる",
+     "ko": "여원이 됨"
+    }
+   },
+   "f": {
+    "reizei": 0.6,
+    "genji": 0.5,
+    "fujitsubo": 0.3
+   }
+  },
+  {
+   "id": "e17",
+   "stage": "s4",
+   "ch": {
+    "ja": "14 澪標",
+    "ko": "14 미오쓰쿠시"
+   },
+   "year": {
+    "ja": "源氏28〜29歳",
+    "ko": "겐지 28~29세"
+   },
+   "text": {
+    "ja": "明石の君が姫君を産む。子のない紫の上はひそかにやきもちをやく",
+    "ko": "아카시노키미가 딸을 낳는다. 아이가 없는 무라사키노우에는 남몰래 질투한다"
+   },
+   "acts": {
+    "akashi": {
+     "ja": "姫君を産む",
+     "ko": "딸을 낳음"
+    },
+    "murasaki": {
+     "ja": "やきもち",
+     "ko": "질투"
+    },
+    "akashi_hime": {
+     "ja": "生まれる",
+     "ko": "태어남"
+    }
+   },
+   "f": {
+    "akashi": 0.5,
+    "murasaki": 0.2
+   }
+  },
+  {
+   "id": "e18",
+   "stage": "s4",
+   "ch": {
+    "ja": "14 澪標",
+    "ko": "14 미오쓰쿠시"
+   },
+   "year": {
+    "ja": "源氏29歳",
+    "ko": "겐지 29세"
+   },
+   "text": {
+    "ja": "六条御息所が病で亡くなる。娘のことを源氏にたのむ",
+    "ko": "로쿠조 미야스도코로가 병으로 세상을 떠난다. 딸을 겐지에게 부탁한다"
+   },
+   "acts": {
+    "rokujo": {
+     "ja": "娘をたのんで亡くなる",
+     "ko": "딸을 부탁하고 세상을 떠남"
+    },
+    "genji": {
+     "ja": "娘を養女にする",
+     "ko": "딸을 양녀로 삼음"
+    }
+   },
+   "f": {
+    "rokujo": -1
+   }
+  },
+  {
+   "id": "e19",
+   "stage": "s4",
+   "ch": {
+    "ja": "15 蓬生",
+    "ko": "15 요모기우"
+   },
+   "year": {
+    "ja": "源氏29歳",
+    "ko": "겐지 29세"
+   },
+   "text": {
+    "ja": "都に戻った源氏は、待ち続けた末摘花の心に動かされ、その後も守り続ける",
+    "ko": "도읍에 돌아온 겐지는 기다려 온 스에쓰무하나의 마음에 감동하여 그 뒤로도 계속 보살핀다"
+   },
+   "acts": {
+    "suetsumu": {
+     "ja": "守られる",
+     "ko": "보살핌을 받음"
+    },
+    "genji": {
+     "ja": "末摘花を守る",
+     "ko": "스에쓰무하나를 보살핌"
+    }
+   },
+   "f": {
+    "suetsumu": 0.4
+   }
+  },
+  {
+   "id": "e20",
+   "stage": "s4",
+   "ch": {
+    "ja": "17 絵合",
+    "ko": "17 에아와세"
+   },
+   "year": {
+    "ja": "源氏31歳",
+    "ko": "겐지 31세"
+   },
+   "text": {
+    "ja": "絵合で、源氏が須磨でかいた絵がほめられ、源氏の側が勝つ。頭中将の娘（弘徽殿女御）の側は負ける",
+    "ko": "그림 겨루기에서 겐지가 스마에서 그린 그림이 칭찬받아 겐지 쪽이 이긴다. 도노추조의 딸(고키덴 뇨고) 쪽은 진다"
+   },
+   "acts": {
+    "genji": {
+     "ja": "絵合に勝つ",
+     "ko": "그림 겨루기에 이김"
+    },
+    "tono": {
+     "ja": "絵合に負ける",
+     "ko": "그림 겨루기에 짐"
+    }
+   },
+   "f": {
+    "genji": 0.6,
+    "tono": -0.3
+   }
+  },
+  {
+   "id": "e21",
+   "stage": "s4",
+   "ch": {
+    "ja": "18 松風・19 薄雲",
+    "ko": "18 마쓰카제·19 우스구모"
+   },
+   "year": {
+    "ja": "源氏31歳",
+    "ko": "겐지 31세"
+   },
+   "text": {
+    "ja": "明石の君は都の近くに来るが、姫君は紫の上の養女として源氏の家に引き取られる。紫の上は喜ぶ",
+    "ko": "아카시노키미는 도읍 가까이 오지만, 딸은 무라사키노우에의 양녀로 겐지의 집에 맡겨진다. 무라사키노우에는 기뻐한다"
+   },
+   "acts": {
+    "akashi": {
+     "ja": "娘を手放す",
+     "ko": "딸을 떠나보냄"
+    },
+    "murasaki": {
+     "ja": "姫君の養母になる",
+     "ko": "아가씨의 양모가 됨"
+    },
+    "akashi_hime": {
+     "ja": "紫の上の養女",
+     "ko": "무라사키의 양녀"
+    }
+   },
+   "f": {
+    "akashi": -0.2,
+    "murasaki": 0.5
+   }
+  },
+  {
+   "id": "e22",
+   "stage": "s4",
+   "ch": {
+    "ja": "19 薄雲",
+    "ko": "19 우스구모"
+   },
+   "year": {
+    "ja": "源氏32歳",
+    "ko": "겐지 32세"
+   },
+   "text": {
+    "ja": "藤壺が亡くなる。冷泉帝が自分は源氏の子だというひみつを知るが、源氏はいさめてひみつを守る",
+    "ko": "후지쓰보가 세상을 떠난다. 레이제이 천황이 자신이 겐지의 아들이라는 비밀을 알게 되지만, 겐지는 만류하며 비밀을 지킨다"
+   },
+   "acts": {
+    "fujitsubo": {
+     "ja": "亡くなる",
+     "ko": "세상을 떠남"
+    },
+    "reizei": {
+     "ja": "ひみつを知る",
+     "ko": "비밀을 앎"
+    },
+    "genji": {
+     "ja": "ひみつを守る",
+     "ko": "비밀을 지킴"
+    }
+   },
+   "f": {
+    "fujitsubo": -1,
+    "genji": 0.3
+   }
+  },
+  {
+   "id": "e23",
+   "stage": "s5",
+   "ch": {
+    "ja": "21 少女",
+    "ko": "21 오토메"
+   },
+   "year": {
+    "ja": "源氏33〜35歳",
+    "ko": "겐지 33~35세"
+   },
+   "text": {
+    "ja": "四季の町に分かれた大きな屋敷・六条院ができる。夕霧と雲居雁の仲は内大臣（頭中将）にさえぎられる",
+    "ko": "사계절 구역으로 나뉜 큰 저택 로쿠조인이 완성된다. 유기리와 구모이노카리의 사이는 내대신(도노추조)이 가로막는다"
+   },
+   "acts": {
+    "genji": {
+     "ja": "六条院をつくる",
+     "ko": "로쿠조인을 지음"
+    },
+    "hanachiru": {
+     "ja": "夏の町の主",
+     "ko": "여름 구역의 안주인"
+    },
+    "murasaki": {
+     "ja": "六条院の春の町に住む",
+     "ko": "로쿠조인 봄 구역에 삶"
+    },
+    "tono": {
+     "ja": "子どもたちの仲をさえぎる",
+     "ko": "아이들의 사이를 막음"
+    },
+    "yugiri": {
+     "ja": "大学で学ぶ",
+     "ko": "대학에서 공부"
+    }
+   },
+   "f": {
+    "genji": 0.8,
+    "hanachiru": 0.5,
+    "murasaki": 0.6,
+    "tono": 0
+   }
+  },
+  {
+   "id": "e24",
+   "stage": "s5",
+   "ch": {
+    "ja": "22 玉鬘〜29 行幸",
+    "ko": "22 다마카즈라~29 미유키"
+   },
+   "year": {
+    "ja": "源氏35〜37歳",
+    "ko": "겐지 35~37세"
+   },
+   "text": {
+    "ja": "夕顔と頭中将の娘・玉鬘を源氏が引き取り、のちに頭中将（内大臣）に本当のことを話して親子が対面する",
+    "ko": "유가오와 도노추조의 딸 다마카즈라를 겐지가 거두고, 뒤에 도노추조(내대신)에게 진실을 밝혀 부녀가 대면한다"
+   },
+   "acts": {
+    "tono": {
+     "ja": "娘と対面する",
+     "ko": "딸과 대면함"
+    },
+    "genji": {
+     "ja": "本当のことを話す",
+     "ko": "진실을 밝힘"
+    }
+   },
+   "f": {
+    "tono": 0.3
+   }
+  },
+  {
+   "id": "e25",
+   "stage": "s5",
+   "ch": {
+    "ja": "33 藤裏葉",
+    "ko": "33 후지노우라바"
+   },
+   "year": {
+    "ja": "源氏39歳",
+    "ko": "겐지 39세"
+   },
+   "text": {
+    "ja": "内大臣が夕霧と雲居雁の結婚を許す。明石の姫君が東宮に入内し、明石の君は娘と会えるようになる",
+    "ko": "내대신이 유기리와 구모이노카리의 결혼을 허락한다. 아카시 아가씨가 동궁에 입궐하고, 아카시노키미는 딸을 만날 수 있게 된다"
+   },
+   "acts": {
+    "tono": {
+     "ja": "結婚を許す",
+     "ko": "결혼을 허락함"
+    },
+    "yugiri": {
+     "ja": "雲居雁と結婚",
+     "ko": "구모이노카리와 결혼"
+    },
+    "akashi_hime": {
+     "ja": "東宮に入内",
+     "ko": "동궁에 입궐"
+    },
+    "akashi": {
+     "ja": "娘と会える",
+     "ko": "딸을 만나게 됨"
+    }
+   },
+   "f": {
+    "tono": 0.4,
+    "akashi": 0.7
+   }
+  },
+  {
+   "id": "e26",
+   "stage": "s5",
+   "ch": {
+    "ja": "33 藤裏葉",
+    "ko": "33 후지노우라바"
+   },
+   "year": {
+    "ja": "源氏39歳",
+    "ko": "겐지 39세"
+   },
+   "text": {
+    "ja": "冷泉帝が源氏を准太上天皇（位をおりた帝と同じ位）に進め、六条院をたずねる",
+    "ko": "레이제이 천황이 겐지를 준태상천황(물러난 천황과 같은 지위)으로 올리고 로쿠조인을 방문한다"
+   },
+   "acts": {
+    "reizei": {
+     "ja": "源氏を最高位に",
+     "ko": "겐지를 최고위에"
+    },
+    "genji": {
+     "ja": "准太上天皇になる",
+     "ko": "준태상천황이 됨"
+    }
+   },
+   "f": {
+    "reizei": 0.7,
+    "genji": 1
+   }
+  }
+ ],
+ "actions": [
+  {
+   "from": "kiritsubo_tei",
+   "to": "genji",
+   "label": {
+    "ja": "源の姓をあたえる",
+    "ko": "겐 성을 줌"
+   },
+   "kind": "thing"
+  },
+  {
+   "from": "genji",
+   "to": "fujitsubo",
+   "label": {
+    "ja": "したう",
+    "ko": "연모함"
+   },
+   "kind": "feeling"
+  },
+  {
+   "from": "genji",
+   "to": "murasaki",
+   "label": {
+    "ja": "引き取る",
+    "ko": "데려옴"
+   },
+   "kind": "bond"
+  },
+  {
+   "from": "aoi",
+   "to": "rokujo",
+   "label": {
+    "ja": "車争いではずかしめる",
+    "ko": "수레 다툼에서 모욕"
+   },
+   "kind": "harm"
+  },
+  {
+   "from": "rokujo",
+   "to": "aoi",
+   "label": {
+    "ja": "生霊で苦しめる",
+    "ko": "생령으로 괴롭힘"
+   },
+   "kind": "harm"
+  },
+  {
+   "from": "kiritsubo_tei",
+   "to": "genji",
+   "label": {
+    "ja": "夢のお告げ",
+    "ko": "꿈의 계시"
+   },
+   "kind": "word"
+  },
+  {
+   "from": "rokujo",
+   "to": "genji",
+   "label": {
+    "ja": "娘をたのむ",
+    "ko": "딸을 부탁함"
+   },
+   "kind": "word"
+  },
+  {
+   "from": "akashi",
+   "to": "murasaki",
+   "label": {
+    "ja": "姫君をあずける",
+    "ko": "딸을 맡김"
+   },
+   "kind": "thing"
+  },
+  {
+   "from": "genji",
+   "to": "reizei",
+   "label": {
+    "ja": "ひみつを守れといさめる",
+    "ko": "비밀을 지키라고 만류"
+   },
+   "kind": "word"
+  },
+  {
+   "from": "reizei",
+   "to": "genji",
+   "label": {
+    "ja": "准太上天皇に進める",
+    "ko": "준태상천황으로 올림"
+   },
+   "kind": "thing"
+  },
+  {
+   "from": "genji",
+   "to": "suetsumu",
+   "label": {
+    "ja": "守り続ける",
+    "ko": "계속 보살핌"
+   },
+   "kind": "bond"
+  },
+  {
+   "from": "tono",
+   "to": "yugiri",
+   "label": {
+    "ja": "結婚を許す",
+    "ko": "결혼을 허락함"
+   },
+   "kind": "word"
+  }
+ ],
+ "relations": [
+  {
+   "a": "kiritsubo_tei",
+   "b": "genji",
+   "label": {
+    "ja": "父と子",
+    "ko": "부자"
+   },
+   "card": "1:1"
+  },
+  {
+   "a": "koui",
+   "b": "genji",
+   "label": {
+    "ja": "母と子",
+    "ko": "모자"
+   },
+   "card": "1:1"
+  },
+  {
+   "a": "kiritsubo_tei",
+   "b": "koui",
+   "label": {
+    "ja": "帝と更衣",
+    "ko": "천황과 고이"
+   },
+   "card": "1:N"
+  },
+  {
+   "a": "kiritsubo_tei",
+   "b": "fujitsubo",
+   "label": {
+    "ja": "帝と后",
+    "ko": "천황과 후비"
+   },
+   "card": "1:N"
+  },
+  {
+   "a": "kiritsubo_tei",
+   "b": "kokiden",
+   "label": {
+    "ja": "帝と女御",
+    "ko": "천황과 뇨고"
+   },
+   "card": "1:N"
+  },
+  {
+   "a": "genji",
+   "b": "fujitsubo",
+   "label": {
+    "ja": "ひみつの恋",
+    "ko": "비밀의 사랑"
+   },
+   "card": "1:1"
+  },
+  {
+   "a": "fujitsubo",
+   "b": "reizei",
+   "label": {
+    "ja": "母と子",
+    "ko": "모자"
+   },
+   "card": "1:1"
+  },
+  {
+   "a": "genji",
+   "b": "reizei",
+   "label": {
+    "ja": "本当の父と子（ひみつ）",
+    "ko": "친부자(비밀)"
+   },
+   "card": "1:1"
+  },
+  {
+   "a": "fujitsubo",
+   "b": "murasaki",
+   "label": {
+    "ja": "おばと姪",
+    "ko": "고모·이모와 조카"
+   },
+   "card": "1:1"
+  },
+  {
+   "a": "genji",
+   "b": "aoi",
+   "label": {
+    "ja": "夫婦",
+    "ko": "부부"
+   },
+   "card": "1:1"
+  },
+  {
+   "a": "aoi",
+   "b": "tono",
+   "label": {
+    "ja": "きょうだい",
+    "ko": "남매"
+   },
+   "card": "1:1"
+  },
+  {
+   "a": "genji",
+   "b": "tono",
+   "label": {
+    "ja": "友でライバル",
+    "ko": "친구이자 라이벌"
+   },
+   "card": "1:1"
+  },
+  {
+   "a": "genji",
+   "b": "murasaki",
+   "label": {
+    "ja": "夫婦（実質の正妻）",
+    "ko": "부부(실질적 정실)"
+   },
+   "card": "1:1"
+  },
+  {
+   "a": "genji",
+   "b": "rokujo",
+   "label": {
+    "ja": "恋人",
+    "ko": "연인"
+   },
+   "card": "1:N"
+  },
+  {
+   "a": "genji",
+   "b": "yugao",
+   "label": {
+    "ja": "恋人",
+    "ko": "연인"
+   },
+   "card": "1:N"
+  },
+  {
+   "a": "yugao",
+   "b": "tono",
+   "label": {
+    "ja": "もと恋人（玉鬘の親）",
+    "ko": "옛 연인(다마카즈라의 부모)"
+   },
+   "card": "1:1"
+  },
+  {
+   "a": "genji",
+   "b": "akashi",
+   "label": {
+    "ja": "結ばれる",
+    "ko": "맺어짐"
+   },
+   "card": "1:N"
+  },
+  {
+   "a": "genji",
+   "b": "oboro",
+   "label": {
+    "ja": "ひみつの恋",
+    "ko": "비밀의 사랑"
+   },
+   "card": "1:N"
+  },
+  {
+   "a": "oboro",
+   "b": "kokiden",
+   "label": {
+    "ja": "姉妹",
+    "ko": "자매"
+   },
+   "card": "1:1"
+  },
+  {
+   "a": "genji",
+   "b": "suetsumu",
+   "label": {
+    "ja": "守る",
+    "ko": "보살핌"
+   },
+   "card": "1:N"
+  },
+  {
+   "a": "genji",
+   "b": "hanachiru",
+   "label": {
+    "ja": "守る",
+    "ko": "보살핌"
+   },
+   "card": "1:N"
+  },
+  {
+   "a": "genji",
+   "b": "yugiri",
+   "label": {
+    "ja": "父と子",
+    "ko": "부자"
+   },
+   "card": "1:N"
+  },
+  {
+   "a": "genji",
+   "b": "akashi_hime",
+   "label": {
+    "ja": "父と娘",
+    "ko": "부녀"
+   },
+   "card": "1:N"
+  },
+  {
+   "a": "murasaki",
+   "b": "akashi_hime",
+   "label": {
+    "ja": "養母と養女",
+    "ko": "양모와 양녀"
+   },
+   "card": "1:1"
+  }
+ ],
+ "unverified": [
+  {
+   "ja": "夕顔をとり殺した物の怪の正体：Wikipediaのあらすじは「六条御息所の生霊」と書くが、コトバンク（日本大百科全書）は「物の怪」とだけ書く。出典が分かれるので、図では「物の怪」にした。",
+   "ko": "유가오를 죽게 한 원령의 정체: 위키백과 줄거리는 '로쿠조 미야스도코로의 생령'이라 쓰지만, 고토방크(일본대백과전서)는 '원령(모노노케)'이라고만 쓴다. 출처가 갈리므로 도해에서는 '원령'으로 했다."
+  },
+  {
+   "ja": "弘徽殿大后が第一部で何をしたかの具体的な場面：出典には「右大臣の娘」「朱雀院の母」「嫉妬と憎悪」とあるだけ。須磨の前後の線は「右大臣の側」としての推しはかりなので点線にした。第一部の終わりの様子も出典にない（?）。",
+   "ko": "고키덴 대후가 제1부에서 한 일의 구체적 장면: 출처에는 '우대신의 딸', '스자쿠인의 어머니', '질투와 증오'만 있다. 스마 전후의 선은 '우대신 쪽'이라는 추측이라 점선으로 했다. 제1부 끝의 모습도 출처에 없다(?)."
+  },
+  {
+   "ja": "朧月夜の第一部の終わりの様子：出典のあらすじでは密会が見つかったあとが書かれていないので「?」にした。",
+   "ko": "오보로즈키요의 제1부 끝 모습: 출처 줄거리에 밀회 발각 이후가 없어 '?'로 했다."
+  },
+  {
+   "ja": "源氏が須磨にいた間の紫の上の様子：出典のあらすじに書かれていないので、その時期の紫の上の線は前のままにした。",
+   "ko": "겐지가 스마에 있던 동안 무라사키노우에의 모습: 출처 줄거리에 없어서 그 시기 무라사키의 선은 앞의 높이 그대로 두었다."
+  },
+  {
+   "ja": "冷泉帝がひみつを知ったときの気持ち：出典にないので、線の高さは変えていない。",
+   "ko": "레이제이 천황이 비밀을 알았을 때의 마음: 출처에 없어서 선의 높이를 바꾸지 않았다."
+  },
+  {
+   "ja": "頭中将がいつ内大臣になったか：あらすじでは21少女から「内大臣」と呼ばれる。なった帖は確かめていない。",
+   "ko": "도노추조가 언제 내대신이 되었는가: 줄거리에서는 21 오토메부터 '내대신'으로 불린다. 오른 첩은 확인하지 않았다."
+  },
+  {
+   "ja": "源氏の年齢：Wikipediaの帖ごとの年齢を使った。年立（ねんだて＝後の人が作った年表）の数え方によって違うことがある。",
+   "ko": "겐지의 나이: 위키백과의 첩별 나이를 썼다. 연표(年立, 후대인이 만든 연표)를 세는 방식에 따라 다를 수 있다."
+  },
+  {
+   "ja": "帚木・空蝉・関屋の空蝉、朝顔の斎院、玉鬘十帖（23〜31）の細かい出来事：33帖すべてを図に入れると細かすぎるので、今回は人物に入れていない（出典には書かれている）。",
+   "ko": "하하키기·우쓰세미·세키야의 우쓰세미, 아사가오의 재원, 다마카즈라 10첩(23~31)의 세부 사건: 33첩 전부를 넣으면 너무 복잡해서 이번에는 인물에 넣지 않았다(출처에는 있다)."
+  }
+ ],
+ "notes": [
+  {
+   "ja": "17絵合の「弘徽殿女御」は頭中将の娘。桐壺帝の弘徽殿女御（大后）とは別の人。",
+   "ko": "17 에아와세의 '고키덴 뇨고'는 도노추조의 딸. 기리쓰보 천황의 고키덴 뇨고(대후)와는 다른 사람."
+  }
+ ]
+}</script>
+<script>// アーキファイ10+1 表示エンジン（作品データJSON → SVG）
+// ブラウザでもNodeでも動くよう、描画は文字列を返す関数だけで作る。
+(function (root) {
+  const W = 380, P = 16;
+  const COL = {
+    hero: { f: '#FAECE7', s: '#D85A30', t: '#712B13' },
+    partner: { f: '#E1F5EE', s: '#1D9E75', t: '#085041' },
+    group: { f: '#EEEDFE', s: '#7F77DD', t: '#3C3489' },
+    unk: { f: '#FAEEDA', s: '#BA7517', t: '#633806' },
+    other: { f: '#F1EFE8', s: '#888780', t: '#444441' }
+  };
+  const LINE_COL = ['#D85A30', '#1D9E75', '#7F77DD', '#BA7517', '#3B7DD8', '#C2417A', '#5E8C31', '#8A5A2B', '#2A9DB0', '#9B59B6', '#E0892B', '#4A6572', '#B83B3B', '#6D7F1E', '#555'];
+
+  const UI = {
+    ja: {
+      legend: [['hero', '主人公'], ['partner', '相手'], ['group', '家・集団'], ['unk', '未確認(?)'], ['other', 'その他']],
+      t: ['構成図（Architecture）', 'ワークフロー（Workflow）', 'シーケンス（Sequence）', 'データフロー（Data flow）', 'ライフサイクル（Lifecycle）', 'ER図（Entity Relationship）', 'クラス図（Class）', 'ツリー（Tree）', 'タイムライン（Timeline）', 'ウォーターフォール（Waterfall）', '+1 吉凶・喜怒哀楽グラフ'],
+      ratio: '箱の色の比', of: { hero: '主人公', partner: '相手', group: '家', unk: '?', other: 'その他' },
+      d1: '家ごとに人物をまとめた図', d2: (n) => n + 'の歩み（帖のまとまりごと）', none: '（ここでは出てこない）',
+      d3: '人と人のあいだで、だれが先に何をしたか', d3more: 'ほかのやりとり', d4k: { feeling: '想い', word: 'ことば', thing: 'もの・位', harm: '害', bond: 'きずな' },
+      d4: '何が、だれからだれへ流れたか', d4none: 'この人の出てくる流れはない',
+      d5end: { up: '上がって終わる', down: '下がって終わる', unknown: 'その後はわからない（?）' },
+      d6: '関係の数（1:1 ひとりとひとり、1:N ひとりと多数）', d7base: '平安の貴族', d7m: '物語を生きる()',
+      d8: (n) => n + 'から見た人のつながり', d9: '帖の順。年は源氏の年齢（出典の年齢）',
+      d10: (n) => n + 'が得たもの・失ったものの形のイメージ（実際の量ではない）', d10s: 'はじめ', d10e: '第一部の終わり', d10up: '得る', d10dn: '失う',
+      g1: '吉・喜び', g0: 'ふつう', gm: '凶・悲しみ',
+      gnote: '線の高さは、話の形のイメージ（数をはかったものではない）。点線と?は、その後がわからないところ。',
+      gratio: (u, d, x) => '上がって終わる' + u + '対 下がって終わる' + d + '対 わからない' + x,
+      archify: 'Archify本体ではなく、同じ10種の形で描いたもの。', boxesNone: '箱なし'
+    },
+    ko: {
+      legend: [['hero', '주인공'], ['partner', '상대'], ['group', '집·집단'], ['unk', '미확인(?)'], ['other', '기타']],
+      t: ['구성도(Architecture)', '워크플로(Workflow)', '시퀀스(Sequence)', '데이터 플로(Data flow)', '라이프사이클(Lifecycle)', 'ER도(Entity Relationship)', '클래스도(Class)', '트리(Tree)', '타임라인(Timeline)', '워터폴(Waterfall)', '+1 길흉·희로애락 그래프'],
+      ratio: '상자 색의 비', of: { hero: '주인공', partner: '상대', group: '집', unk: '?', other: '기타' },
+      d1: '집안별로 인물을 묶은 그림', d2: (n) => n + '의 발자취(첩 묶음별)', none: '(여기서는 나오지 않음)',
+      d3: '사람과 사람 사이에서 누가 먼저 무엇을 했는가', d3more: '그 밖의 주고받음', d4k: { feeling: '마음', word: '말', thing: '물건·지위', harm: '해', bond: '유대' },
+      d4: '무엇이 누구에게서 누구에게 흘렀는가', d4none: '이 사람이 나오는 흐름은 없음',
+      d5end: { up: '올라가며 끝남', down: '내려가며 끝남', unknown: '그 뒤는 모름(?)' },
+      d6: '관계의 수(1:1 한 사람과 한 사람, 1:N 한 사람과 여럿)', d7base: '헤이안 귀족', d7m: '이야기를 산다()',
+      d8: (n) => n + '에게서 본 사람의 연결', d9: '첩 순서. 나이는 겐지의 나이(출처 기준)',
+      d10: (n) => n + '가 얻은 것·잃은 것의 모양 이미지(실제 양이 아님)', d10s: '처음', d10e: '제1부 끝', d10up: '얻음', d10dn: '잃음',
+      g1: '길·기쁨', g0: '보통', gm: '흉·슬픔',
+      gnote: '선의 높이는 이야기 모양의 이미지(수를 잰 것이 아님). 점선과 ?는 그 뒤를 모르는 곳.',
+      gratio: (u, d, x) => '올라가며 끝남 ' + u + '대 내려가며 끝남 ' + d + '대 모름 ' + x,
+      archify: 'Archify 본체가 아니라 같은 10종 형태로 그린 것.', boxesNone: '상자 없음'
+    }
+  };
+
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const tw = (s, size) => { let w = 0; for (const ch of String(s)) w += ch.codePointAt(0) > 0x2E80 ? size : size * 0.58; return w; };
+  function wrap(s, maxW, size) {
+    const out = []; let line = '';
+    for (const ch of String(s)) {
+      if (tw(line + ch, size) > maxW && line) { out.push(line); line = ''; }
+      line += ch;
+    }
+    if (line) out.push(line);
+    return out;
+  }
+
+  function Engine(data, lang, view) {
+    const L = UI[lang] || UI.ja;
+    const T = (o) => (o && typeof o === 'object') ? (o[lang] != null ? o[lang] : o.ja) : (o || '');
+    const chars = data.characters || [];
+    const byId = Object.fromEntries(chars.map((c) => [c.id, c]));
+    const groupsById = Object.fromEntries((data.groups || []).map((g) => [g.id, g]));
+    const stages = data.stages || [];
+    const events = data.events || [];
+    const main = chars.filter((c) => c.role === 'main');
+    const sel = (view && view.ids && view.ids.length) ? view.ids.filter((id) => byId[id]) : [];
+    const focus = sel.length ? sel : [(main.find((c) => c.type === 'hero') || chars[0] || {}).id].filter(Boolean);
+    const nm = (id) => byId[id] ? T(byId[id].name) : id;
+    let tally;
+    const resetTally = () => { tally = { hero: 0, partner: 0, group: 0, unk: 0, other: 0 }; };
+    const kindOf = (id) => byId[id] ? (COL[byId[id].type] ? byId[id].type : 'other') : 'other';
+
+    function box(x, y, w, h, kind, lines, opt) {
+      opt = opt || {};
+      const c = COL[kind] || COL.other; tally[kind] = (tally[kind] || 0) + 1;
+      let s = `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="${c.f}" stroke="${c.s}" stroke-width="${opt.bold ? 1.2 : 0.6}"${opt.dash ? ' stroke-dasharray="4 3"' : ''}/>`;
+      const ls = Array.isArray(lines) ? lines : [lines];
+      const lh = opt.size === 12 ? 15 : 17;
+      const y0 = y + h / 2 - (ls.length - 1) * lh / 2;
+      ls.forEach((t, i) => {
+        const big = i === 0 && !opt.small;
+        const size = big ? 14 : 12;
+        let tt = String(t);
+        while (tw(tt, size) > w - 8 && tt.length > 1) tt = tt.slice(0, -2) + '…';
+        s += `<text x="${x + w / 2}" y="${y0 + i * lh}" text-anchor="middle" dominant-baseline="central" font-size="${size}" ${big ? 'font-weight="600"' : ''} fill="${c.t}">${esc(tt)}</text>`;
+      });
+      return s;
+    }
+    const text = (x, y, s, o) => { o = o || {}; return `<text x="${x}" y="${y}" font-size="${o.size || 12}" fill="${o.fill || '#555'}"${o.anchor ? ` text-anchor="${o.anchor}"` : ''}${o.bold ? ' font-weight="600"' : ''} dominant-baseline="central">${esc(s)}</text>`; };
+    const para = (x, y, s, maxW, o) => { const ls = wrap(s, maxW, (o && o.size) || 12); return { svg: ls.map((l, i) => text(x, y + i * 17, l, o)).join(''), h: ls.length * 17 }; };
+    const arrow = (x1, y1, x2, y2, col, dash) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${col || '#666'}" stroke-width="1" marker-end="url(#ar)"${dash ? ' stroke-dasharray="3 3"' : ''}/>`;
+    const sep = (y) => `<line x1="${P}" y1="${y}" x2="${W - P}" y2="${y}" stroke="#999" stroke-width="0.5" stroke-dasharray="3 3"/>`;
+
+    function ratioLine(y) {
+      const parts = Object.keys(L.of).filter((k) => tally[k]).map((k) => ({ k, n: tally[k] }));
+      const s = parts.length ? L.ratio + '（' + parts.map((p) => L.of[p.k]).join('：') + '）＝' + parts.map((p) => p.n).join('対') : L.boxesNone;
+      return para(P, y, lang === 'ko' ? s.replace(/対/g, '대').replace('（', '(').replace('）', ')').replace('＝', ' = ') : s, W - 2 * P, { fill: '#555' });
+    }
+
+    function section(i, body) {
+      resetTally();
+      let y = 0, s = '';
+      s += sep(10); s += text(P, 30, (i < 10 ? (i + 1) + '. ' : '') + L.t[i], { size: 15, bold: true, fill: '#222' });
+      y = 52;
+      const b = body(y);
+      s += b.svg; y = b.y + 8;
+      if (i < 10) { const r = ratioLine(y + 4); s += r.svg; y += r.h + 8; }
+      return { svg: s, h: y + 6 };
+    }
+
+    // 1 構成図
+    function d1(y0) {
+      let s = '', y = y0;
+      const d = para(P, y, L.d1, W - 2 * P); s += d.svg; y += d.h + 6;
+      for (const g of (data.groups || [])) {
+        const mem = chars.filter((c) => c.group === g.id && (!sel.length || true));
+        if (!mem.length) continue;
+        const cols = 3, bw = 106, bh = 40, gap = 8;
+        const rows = Math.ceil(mem.length / cols);
+        const gh = 28 + rows * (bh + gap) + 4;
+        s += `<rect x="${P}" y="${y}" width="${W - 2 * P}" height="${gh}" rx="4" fill="none" stroke="#7F77DD" stroke-width="0.6" stroke-dasharray="4 3"/>`;
+        tally.group++;
+        s += text(P + 8, y + 14, T(g.name), { fill: '#3C3489', bold: true });
+        mem.forEach((c, k) => {
+          const x = P + 8 + (k % cols) * (bw + gap), yy = y + 28 + Math.floor(k / cols) * (bh + gap);
+          const hl = sel.includes(c.id);
+          s += box(x, yy, bw, bh, kindOf(c.id), [T(c.name), T(c.short)], { bold: hl, dash: c.ending === 'unknown' });
+        });
+        y += gh + 8;
+      }
+      return { svg: s, y };
+    }
+
+    // 2 ワークフロー
+    function d2(y0) {
+      let s = '', y = y0;
+      for (const id of focus) {
+        const d = para(P, y, L.d2(nm(id)), W - 2 * P, { bold: true, fill: '#222' }); s += d.svg; y += d.h + 4;
+        stages.forEach((st, k) => {
+          const acts = events.filter((e) => e.stage === st.id && e.acts && e.acts[id]).map((e) => T(e.acts[id]));
+          s += text(P, y + 18, T(st.name), { size: 12, fill: '#555' });
+          const bx = 110, bw = W - P - bx;
+          const ls = acts.length ? acts.slice(0, 4) : [L.none];
+          const bh = 14 + ls.length * 17;
+          s += box(bx, y, bw, bh, acts.length ? kindOf(id) : 'other', ls, { small: true });
+          if (k < stages.length - 1) s += arrow(bx + bw / 2, y + bh + 1, bx + bw / 2, y + bh + 13);
+          y += bh + 16;
+        });
+        y += 6;
+      }
+      return { svg: s, y };
+    }
+
+    // 3 シーケンス
+    function d3(y0) {
+      let s = '', y = y0;
+      const acts = data.actions || [];
+      const cnt = {};
+      acts.forEach((a) => { if (focus.includes(a.from) || focus.includes(a.to)) { cnt[a.from] = (cnt[a.from] || 0) + 1; cnt[a.to] = (cnt[a.to] || 0) + 1; } });
+      const lanes = [...focus];
+      Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a]).forEach((id) => { if (lanes.length < 4 && !lanes.includes(id) && byId[id]) lanes.push(id); });
+      const d = para(P, y, L.d3, W - 2 * P); s += d.svg; y += d.h + 6;
+      const lw = (W - 2 * P) / lanes.length, cx = (i) => P + lw * i + lw / 2;
+      lanes.forEach((id, i) => { s += box(P + lw * i + 3, y, lw - 6, 30, kindOf(id), [nm(id)]); });
+      const top = y + 32; y += 46;
+      const inLane = acts.filter((a) => lanes.includes(a.from) && lanes.includes(a.to) && a.from !== a.to);
+      const rest = acts.filter((a) => !inLane.includes(a) && (focus.includes(a.from) || focus.includes(a.to)));
+      const kc = { feeling: '#1D9E75', word: '#7F77DD', thing: '#D85A30', harm: '#B83B3B', bond: '#BA7517' };
+      let body = '';
+      inLane.forEach((a) => {
+        const i1 = lanes.indexOf(a.from), i2 = lanes.indexOf(a.to);
+        const x1 = cx(i1), x2 = cx(i2);
+        body += text((x1 + x2) / 2, y, T(a.label), { anchor: 'middle', size: 11 });
+        body += arrow(x1 + (x2 > x1 ? 2 : -2), y + 10, x2 + (x2 > x1 ? -3 : 3), y + 10, kc[a.kind]);
+        y += 30;
+      });
+      lanes.forEach((id, i) => { s += `<line x1="${cx(i)}" y1="${top}" x2="${cx(i)}" y2="${y}" stroke="#999" stroke-width="0.5" stroke-dasharray="3 3"/>`; });
+      s += body;
+      if (rest.length) {
+        y += 6; s += text(P, y, L.d3more, { bold: true, fill: '#222' }); y += 18;
+        rest.forEach((a) => { const p = para(P, y, nm(a.from) + ' → ' + nm(a.to) + '：' + T(a.label), W - 2 * P); s += p.svg; y += p.h; });
+      }
+      return { svg: s, y };
+    }
+
+    // 4 データフロー
+    function d4(y0) {
+      let s = '', y = y0;
+      const d = para(P, y, L.d4, W - 2 * P); s += d.svg; y += d.h + 6;
+      const acts = (data.actions || []).filter((a) => !sel.length || sel.includes(a.from) || sel.includes(a.to));
+      if (!acts.length) { s += text(P, y + 8, L.d4none); return { svg: s, y: y + 20 }; }
+      for (const k of ['feeling', 'word', 'thing', 'harm', 'bond']) {
+        const as = acts.filter((a) => a.kind === k);
+        if (!as.length) continue;
+        s += text(P, y + 8, L.d4k[k] + '（' + as.length + '）', { bold: true, fill: '#222' }); y += 22;
+        as.forEach((a) => {
+          s += box(P, y, 96, 30, kindOf(a.from), [nm(a.from)]);
+          s += box(W - P - 96, y, 96, 30, kindOf(a.to), [nm(a.to)]);
+          s += text(W / 2, y + 6, T(a.label), { anchor: 'middle', size: 11 });
+          s += arrow(P + 98, y + 20, W - P - 99, y + 20);
+          y += 38;
+        });
+      }
+      return { svg: s, y };
+    }
+
+    // 5 ライフサイクル
+    function d5(y0) {
+      let s = '', y = y0;
+      for (const id of focus) {
+        const c = byId[id]; if (!c) continue;
+        s += text(P, y + 8, nm(id), { bold: true, fill: '#222' }); y += 22;
+        const steps = c.lifecycle || [];
+        const cols = 3, bw = 100, gap = 24;
+        steps.forEach((st, k) => {
+          const x = P + (k % cols) * (bw + gap), yy = y + Math.floor(k / cols) * 54;
+          s += box(x, yy, bw, 36, st.uncertain ? 'unk' : kindOf(id), [T(st)], { dash: !!st.uncertain, small: true });
+          if (k < steps.length - 1) {
+            if (k % cols < cols - 1) s += arrow(x + bw + 2, yy + 18, x + bw + gap - 3, yy + 18);
+            else s += `<path d="M${x + bw / 2} ${yy + 37} L${x + bw / 2} ${yy + 45} L${P + bw / 2} ${yy + 45} L${P + bw / 2} ${yy + 51}" fill="none" stroke="#666" stroke-width="1" marker-end="url(#ar)"/>`;
+          }
+        });
+        y += Math.ceil(steps.length / cols) * 54;
+        s += text(P, y + 2, '→ ' + L.d5end[c.ending || 'unknown'], { fill: c.ending === 'unknown' ? '#BA7517' : '#555' }); y += 24;
+      }
+      return { svg: s, y };
+    }
+
+    // 6 ER図
+    function d6(y0) {
+      let s = '', y = y0;
+      const d = para(P, y, L.d6, W - 2 * P); s += d.svg; y += d.h + 6;
+      const rs = (data.relations || []).filter((r) => !sel.length || sel.includes(r.a) || sel.includes(r.b));
+      rs.forEach((r) => {
+        s += box(P, y, 100, 34, kindOf(r.a), [nm(r.a)]);
+        s += box(W - P - 100, y, 100, 34, kindOf(r.b), [nm(r.b)]);
+        s += `<line x1="${P + 101}" y1="${y + 17}" x2="${W - P - 101}" y2="${y + 17}" stroke="#444" stroke-width="1"${r.cut ? ' stroke-dasharray="4 3"' : ''}/>`;
+        let lb = T(r.label); while (tw(lb, 11) > 140 && lb.length > 2) lb = lb.slice(0, -2) + '…';
+        s += text(W / 2, y + 8, lb, { anchor: 'middle', size: 11 });
+        if (r.card) s += text(W / 2, y + 27, r.card, { anchor: 'middle', size: 11, fill: '#888' });
+        y += 42;
+      });
+      return { svg: s, y };
+    }
+
+    // 7 クラス図
+    function d7(y0) {
+      let s = '', y = y0;
+      s += box(W / 2 - 80, y, 160, 30, 'other', [L.d7base]);
+      const baseY = y + 30; y += 50;
+      const gs = (data.groups || []).filter((g) => chars.some((c) => c.group === g.id));
+      gs.forEach((g, k) => {
+        const mem = chars.filter((c) => c.group === g.id);
+        const h = 30 + mem.length * 17 + 8 + 20;
+        const c = COL.group; tally.group++;
+        s += `<rect x="${P + 40}" y="${y}" width="${W - 2 * P - 40}" height="${h}" rx="4" fill="${c.f}" stroke="${c.s}" stroke-width="0.6"/>`;
+        s += text(P + 50, y + 15, T(g.name), { bold: true, fill: c.t, size: 13 });
+        s += `<line x1="${P + 40}" y1="${y + 28}" x2="${W - P}" y2="${y + 28}" stroke="${c.s}" stroke-width="0.5"/>`;
+        mem.forEach((m, i) => { s += text(P + 50, y + 40 + i * 17, '+ ' + T(m.name) + '：' + T(m.short), { fill: m.ending === 'unknown' ? '#BA7517' : '#333' }); });
+        const my = y + 30 + mem.length * 17 + 4;
+        s += `<line x1="${P + 40}" y1="${my}" x2="${W - P}" y2="${my}" stroke="${c.s}" stroke-width="0.5"/>`;
+        s += text(P + 50, my + 12, L.d7m, { fill: '#333' });
+        s += `<path d="M${P + 40} ${y + 15} L${P + 20} ${y + 15} L${P + 20} ${baseY - 4} L${W / 2 - 80} ${baseY - 4}" fill="none" stroke="#888" stroke-width="0.8"${k ? '' : ' marker-end="url(#tri)"'}/>`;
+        y += h + 10;
+      });
+      return { svg: s, y };
+    }
+
+    // 8 ツリー
+    function d8(y0) {
+      let s = '', y = y0;
+      for (const id of focus) {
+        const d = para(P, y, L.d8(nm(id)), W - 2 * P); s += d.svg; y += d.h + 6;
+        s += box(P, y, 130, 32, kindOf(id), [nm(id)], { bold: true });
+        const rootY = y + 32; y += 44;
+        const rel = (data.relations || []).filter((r) => r.a === id || r.b === id).map((r) => ({ other: r.a === id ? r.b : r.a, label: T(r.label) })).filter((r) => byId[r.other]);
+        const groupIds = [...new Set(rel.map((r) => byId[r.other].group))];
+        let lastG = rootY;
+        groupIds.forEach((gid) => {
+          const gy = y;
+          s += `<path d="M${P + 14} ${lastG} L${P + 14} ${gy + 15} L${P + 30} ${gy + 15}" fill="none" stroke="#444" stroke-width="0.8"/>`;
+          s += box(P + 30, gy, 150, 30, 'group', [T((groupsById[gid] || {}).name || gid)]);
+          lastG = gy + 15; y += 38;
+          let lastL = gy + 30;
+          rel.filter((r) => byId[r.other].group === gid).forEach((r) => {
+            s += `<path d="M${P + 50} ${lastL} L${P + 50} ${y + 14} L${P + 66} ${y + 14}" fill="none" stroke="#444" stroke-width="0.8"/>`;
+            s += box(P + 66, y, 120, 28, kindOf(r.other), [nm(r.other)], { dash: byId[r.other].ending === 'unknown' });
+            s += text(P + 194, y + 14, r.label, { size: 11 });
+            lastL = y + 14; y += 34;
+          });
+          y += 4;
+        });
+        y += 6;
+      }
+      return { svg: s, y };
+    }
+
+    // 9 タイムライン
+    function d9(y0) {
+      let s = '', y = y0;
+      const d = para(P, y, L.d9, W - 2 * P); s += d.svg; y += d.h + 6;
+      const evs = events.filter((e) => !sel.length || sel.some((id) => e.acts && e.acts[id]));
+      const top = y; let body = '';
+      let lastStage = null;
+      evs.forEach((e) => {
+        if (e.stage !== lastStage) {
+          const st = stages.find((x) => x.id === e.stage);
+          body += box(P + 24, y, 160, 24, 'group', [T(st ? st.name : e.stage)], { small: true }); y += 32; lastStage = e.stage;
+        }
+        const hero = e.acts && Object.keys(e.acts).some((k) => byId[k] && byId[k].type === 'hero');
+        const k = e.uncertain ? 'unk' : (hero ? 'hero' : 'other');
+        tally[k]++;
+        body += `<circle cx="${P + 8}" cy="${y + 8}" r="5" fill="${COL[k].f}" stroke="${COL[k].s}" stroke-width="0.8"/>`;
+        body += text(P + 24, y + 8, T(e.ch) + '　' + T(e.year), { bold: true, fill: '#222' });
+        const p = para(P + 24, y + 26, T(e.text), W - P - 24 - P, { size: 12 }); body += p.svg;
+        y += 26 + p.h + 8;
+      });
+      s += `<line x1="${P + 8}" y1="${top}" x2="${P + 8}" y2="${y}" stroke="#666" stroke-width="1" marker-end="url(#ar)"/>` + body;
+      return { svg: s, y: y + 6 };
+    }
+
+    // 10 ウォーターフォール
+    function d10(y0) {
+      let s = '', y = y0;
+      for (const id of focus) {
+        const d = para(P, y, L.d10(nm(id)), W - 2 * P); s += d.svg; y += d.h + 6;
+        const lx = 120, rx = W - P, sc = (v) => lx + (v + 1) / 2 * (rx - lx);
+        const ax0 = y;
+        const pts = events.filter((e) => e.f && typeof e.f[id] === 'number');
+        let prev = 0;
+        s += text(P, y + 11, L.d10s, {}); s += box(sc(-0.02), y, 4, 22, 'other', ['']); y += 30;
+        pts.forEach((e) => {
+          const v = e.f[id];
+          const a = Math.min(prev, v), b = Math.max(prev, v);
+          const up = v >= prev;
+          let lab = T(e.acts && e.acts[id] ? e.acts[id] : e.ch);
+          while (tw(lab, 12) > lx - P - 6 && lab.length > 1) lab = lab.slice(0, -2) + '…';
+          s += text(P, y + 11, lab, {});
+          s += box(sc(a), y, Math.max(4, sc(b) - sc(a)), 22, up ? 'partner' : 'other', [''], {});
+          prev = v; y += 30;
+        });
+        s += `<line x1="${sc(0)}" y1="${ax0 - 4}" x2="${sc(0)}" y2="${y}" stroke="#999" stroke-width="0.5" stroke-dasharray="3 3"/>`;
+        s += text(sc(-1), y + 8, L.gm, { size: 11 }) + text(sc(1), y + 8, L.g1, { size: 11, anchor: 'end' });
+        s += `<rect x="${P}" y="${y + 22}" width="12" height="12" rx="3" fill="${COL.partner.f}" stroke="${COL.partner.s}"/>` + text(P + 16, y + 28, L.d10up, { size: 11 }) + `<rect x="${P + 70}" y="${y + 22}" width="12" height="12" rx="3" fill="${COL.other.f}" stroke="${COL.other.s}"/>` + text(P + 86, y + 28, L.d10dn, { size: 11 });
+        y += 46;
+      }
+      return { svg: s, y };
+    }
+
+    // +1 グラフ
+    function series(c) {
+      const pts = []; let last = null, dead = false;
+      stages.forEach((st, i) => {
+        const es = events.filter((e) => e.stage === st.id && e.f && typeof e.f[c.id] === 'number');
+        if (es.length) { const e = es[es.length - 1]; last = { i, v: e.f[c.id], unc: !!(e.uncertainFor && e.uncertainFor.includes(c.id)) }; pts.push(last); if (c.ending === 'down' && e.f[c.id] <= -1) dead = true; }
+        else if (last && !dead && c.ending !== 'unknown') pts.push({ i, v: last.v, carry: true });
+      });
+      if (c.ending === 'down') { while (pts.length && pts[pts.length - 1].carry) pts.pop(); }
+      return pts;
+    }
+    function g11(y0) {
+      let s = '', y = y0;
+      const list = sel.length ? sel.map((id) => byId[id]) : main;
+      const gx0 = P + 56, gx1 = W - P - 56, gh = sel.length ? 240 : 340;
+      const xs = (i) => gx0 + (stages.length > 1 ? i * (gx1 - gx0) / (stages.length - 1) : 0);
+      const ys = (v) => y + 10 + (1 - v) / 2 * (gh - 20);
+      s += `<rect x="${gx0 - 6}" y="${y}" width="${gx1 - gx0 + 12}" height="${gh}" fill="#fafaf7" stroke="#ddd" stroke-width="0.5"/>`;
+      s += `<line x1="${gx0 - 6}" y1="${ys(0)}" x2="${gx1 + 6}" y2="${ys(0)}" stroke="#bbb" stroke-width="0.5" stroke-dasharray="3 3"/>`;
+      s += text(P, ys(0.9), L.g1, { size: 11 }) + text(P, ys(0), L.g0, { size: 11 }) + text(P, ys(-0.9), L.gm, { size: 11 });
+      const ends = [];
+      list.forEach((c, k) => {
+        const col = sel.length ? (k === 0 ? '#D85A30' : '#1D9E75') : LINE_COL[k % LINE_COL.length];
+        const pts = series(c);
+        if (!pts.length) return;
+        for (let j = 1; j < pts.length; j++) {
+          const a = pts[j - 1], b = pts[j];
+          s += `<line x1="${xs(a.i)}" y1="${ys(a.v)}" x2="${xs(b.i)}" y2="${ys(b.v)}" stroke="${col}" stroke-width="${sel.length ? 2.2 : 1.6}"${(a.unc || b.unc) ? ' stroke-dasharray="4 3"' : ''}/>`;
+        }
+        pts.forEach((p) => { if (!p.carry) s += `<circle cx="${xs(p.i)}" cy="${ys(p.v)}" r="2.6" fill="${col}"/>`; });
+        let lp = pts[pts.length - 1], ex = xs(lp.i), ey = ys(lp.v);
+        if (c.ending === 'unknown') {
+          s += `<line x1="${ex}" y1="${ey}" x2="${gx1}" y2="${ey}" stroke="${col}" stroke-width="1.4" stroke-dasharray="3 3"/>`;
+          ex = gx1;
+          ends.push({ x: ex + 5, y: ey, t: '?' + (sel.length ? T(c.name) : String(k + 1)), col });
+        } else {
+          ends.push({ x: ex + 5, y: ey, t: sel.length ? T(c.name) + (c.ending === 'up' ? '↑' : '↓') : String(k + 1), col });
+        }
+      });
+      // 名前ラベル（全体表示では番号）が重ならないようにずらす
+      const byX = {};
+      ends.forEach((e) => { const k = Math.round(e.x); (byX[k] = byX[k] || []).push(e); });
+      Object.values(byX).forEach((arr) => {
+        arr.sort((a, b) => a.y - b.y);
+        for (let i = 1; i < arr.length; i++) if (arr[i].y - arr[i - 1].y < 13) arr[i].y = arr[i - 1].y + 13;
+        const over = arr.length ? arr[arr.length - 1].y - (y + gh - 6) : 0;
+        if (over > 0) arr.forEach((e) => { e.y -= over; });
+      });
+      ends.forEach((e) => {
+        const right = e.x + tw(e.t, 11) > W - 2;
+        const xx = right ? e.x - 8 : e.x, an = right ? ' text-anchor="end"' : '';
+        s += `<text x="${xx}" y="${e.y}" font-size="11" font-weight="600" fill="#fff" stroke="#fff" stroke-width="3" dominant-baseline="central"${an}>${esc(e.t)}</text>`;
+        s += `<text x="${xx}" y="${e.y}" font-size="11" font-weight="600" fill="${e.col}" dominant-baseline="central"${an}>${esc(e.t)}</text>`;
+      });
+      y += gh + 4;
+      stages.forEach((st, i) => {
+        const ls = wrap(T(st.name), 64, 10);
+        ls.forEach((l, j) => { s += `<text x="${xs(i)}" y="${y + 8 + j * 12}" font-size="10" fill="#555" text-anchor="middle" dominant-baseline="central">${esc(l)}</text>`; });
+      });
+      y += 36;
+      const u = list.filter((c) => c.ending === 'up').length, dn = list.filter((c) => c.ending === 'down').length, x = list.filter((c) => !c.ending || c.ending === 'unknown').length;
+      let p = para(P, y, L.gratio(u, dn, x), W - 2 * P, { bold: true, fill: '#222' }); s += p.svg; y += p.h + 4;
+      p = para(P, y, L.gnote, W - 2 * P); s += p.svg; y += p.h + 4;
+      if (!sel.length) {
+        list.forEach((c, k) => {
+          const col = LINE_COL[k % LINE_COL.length];
+          const xx = P + (k % 2) * 174, yy = y + Math.floor(k / 2) * 18;
+          s += `<line x1="${xx}" y1="${yy + 8}" x2="${xx + 16}" y2="${yy + 8}" stroke="${col}" stroke-width="2"${c.ending === 'unknown' ? ' stroke-dasharray="3 2"' : ''}/>`;
+          s += text(xx + 22, yy + 8, (k + 1) + ' ' + T(c.name) + ' ' + (c.ending === 'up' ? '↑' : c.ending === 'down' ? '↓' : '?'), { size: 11, fill: '#333' });
+        });
+        y += Math.ceil(list.length / 2) * 18 + 4;
+      }
+      return { svg: s, y };
+    }
+
+    const DIAG = [d1, d2, d3, d4, d5, d6, d7, d8, d9, d10, g11];
+
+    function legend() {
+      let s = '', x = P;
+      L.legend.forEach(([k, lab]) => {
+        const c = COL[k], w = tw(lab, 11) + 22;
+        if (x + w > W - P) { x = P; }
+        s += `<rect x="${x}" y="8" width="12" height="12" rx="3" fill="${c.f}" stroke="${c.s}" stroke-width="0.8"${k === 'unk' ? ' stroke-dasharray="3 2"' : ''}/>` + text(x + 16, 14, lab, { size: 11, fill: '#444' });
+        x += w + 4;
+      });
+      return s;
+    }
+
+    function render(which) {
+      const idx = which === 'all' ? DIAG.map((_, i) => i) : [Number(which)];
+      let y = 26, body = '';
+      for (const i of idx) {
+        const sec = section(i, DIAG[i]);
+        body += `<g transform="translate(0 ${y})">${sec.svg}</g>`;
+        y += sec.h;
+      }
+      const p = wrap(L.archify, W - 2 * P, 11);
+      p.forEach((l, i) => { body += `<text x="${P}" y="${y + 14 + i * 15}" font-size="11" fill="#888" dominant-baseline="central">${esc(l)}</text>`; });
+      y += 20 + p.length * 15;
+      const head = `<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5"/></marker><marker id="tri" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1L9 5L1 9Z" fill="#fff" stroke="#888" stroke-width="1"/></marker></defs>`;
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${Math.ceil(y)}" width="100%" role="img" font-family="'Noto Sans JP','Noto Sans KR','Hiragino Sans','IPAGothic',sans-serif" style="background:#fff"><title>${esc(T(data.title))} ${esc(which === 'all' ? '' : L.t[Number(which)])}</title>${head}${legend()}${body}</svg>`;
+    }
+    return { render };
+  }
+
+  const api = { Engine, UI };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Archify = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+<script>
+{
+const S = {
+  ja: { all: '全体', one: '1人', cmp: '比較（2人）', tabAll: '全部', unv: '図に入れなかったこと（確かめられない・出典が分かれる）', note: 'まちがえやすいところ', src: '出典', data: '作品データ（JSON）を見る・貼る', help: '別の作品のJSONを貼って「図を描く」を押すと、同じ形で描きます。', draw: '図を描く', copy: 'JSONをコピー', copied: 'コピーしました', bad: 'JSONの形が正しくありません', ok: '描きました' },
+  ko: { all: '전체', one: '1명', cmp: '비교(2명)', tabAll: '전부', unv: '도해에 넣지 않은 것(확인 불가·출처가 갈림)', note: '헷갈리기 쉬운 점', src: '출처', data: '작품 데이터(JSON) 보기·붙여 넣기', help: '다른 작품의 JSON을 붙여 넣고 「그리기」를 누르면 같은 형태로 그립니다.', draw: '그리기', copy: 'JSON 복사', copied: '복사했습니다', bad: 'JSON 형식이 올바르지 않습니다', ok: '그렸습니다' }
+};
+const $ = (i) => document.getElementById(i);
+let data = JSON.parse($('data').textContent);
+const st = { lang: 'ja', view: 'all', tab: 'all', p1: 'genji', p2: 'murasaki' };
+try { Object.assign(st, JSON.parse(localStorage.getItem('archify-genji1') || '{}')); } catch (e) {}
+const save = () => { try { localStorage.setItem('archify-genji1', JSON.stringify(st)); } catch (e) {} };
+const T = (o) => (o && typeof o === 'object') ? (o[st.lang] != null ? o[st.lang] : o.ja) : (o || '');
+const li = (arr, f) => arr.map((x) => { const el = document.createElement('li'); f(el, x); return el; });
+
+function fillSelects() {
+  for (const id of ['p1', 'p2']) {
+    const s = $(id), v = st[id];
+    s.replaceChildren(...data.characters.map((c) => { const o = document.createElement('option'); o.value = c.id; o.textContent = T(c.name); return o; }));
+    if (data.characters.some((c) => c.id === v)) s.value = v; else { s.value = data.characters[id === 'p1' ? 0 : Math.min(1, data.characters.length - 1)].id; st[id] = s.value; }
+  }
+}
+function draw() {
+  const u = S[st.lang], ui = Archify.UI[st.lang];
+  document.documentElement.lang = st.lang;
+  $('ttl').textContent = T(data.title);
+  $('sub').textContent = [T(data.author), T(data.note)].filter(Boolean).join('　');
+  document.title = T(data.title) + ' — アーキファイ10+1';
+  $('l-ja').setAttribute('aria-pressed', st.lang === 'ja'); $('l-ko').setAttribute('aria-pressed', st.lang === 'ko');
+  $('v-all').textContent = u.all; $('v-one').textContent = u.one; $('v-cmp').textContent = u.cmp;
+  for (const v of ['all', 'one', 'cmp']) $('v-' + v).setAttribute('aria-pressed', st.view === v);
+  fillSelects();
+  $('p1').hidden = st.view === 'all'; $('p2').hidden = st.view !== 'cmp';
+  const tabs = [['all', u.tabAll]].concat(ui.t.map((t, i) => [String(i), i < 10 ? String(i + 1) + ' ' + t.replace(/[（(].*$/, '') : (st.lang === 'ko' ? '+1 길흉 그래프' : '+1 吉凶グラフ')]));
+  $('tabs').replaceChildren(...tabs.map(([k, lab]) => { const b = document.createElement('button'); b.textContent = lab; b.setAttribute('aria-pressed', st.tab === k); b.onclick = () => { st.tab = k; save(); draw(); }; return b; }));
+  const ids = st.view === 'all' ? [] : st.view === 'one' ? [st.p1] : [st.p1, st.p2].filter((v, i, a) => a.indexOf(v) === i);
+  $('fig').innerHTML = Archify.Engine(data, st.lang, { ids }).render(st.tab);
+  $('h-unv').textContent = u.unv; $('h-note').textContent = u.note; $('h-src').textContent = u.src;
+  $('unv').replaceChildren(...li(data.unverified || [], (el, x) => { el.textContent = T(x); }));
+  $('notes').replaceChildren(...li(data.notes || [], (el, x) => { el.textContent = T(x); }));
+  $('h-note').hidden = !(data.notes || []).length;
+  $('src').replaceChildren(...li(data.source || [], (el, x) => { const a = document.createElement('a'); a.href = /^https:\/\//.test(x.url) ? x.url : '#'; a.textContent = T(x.label); a.rel = 'noopener'; a.target = '_blank'; el.append(a); }));
+  $('h-data').textContent = u.data; $('d-help').textContent = u.help; $('b-draw').textContent = u.draw; $('b-copy').textContent = u.copy;
+  const at = $('tabs').querySelector('[aria-pressed=true]'); if (at) at.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+}
+$('l-ja').onclick = () => { st.lang = 'ja'; save(); draw(); };
+$('l-ko').onclick = () => { st.lang = 'ko'; save(); draw(); };
+for (const v of ['all', 'one', 'cmp']) $('v-' + v).onclick = () => { st.view = v; save(); draw(); };
+$('p1').onchange = (e) => { st.p1 = e.target.value; save(); draw(); };
+$('p2').onchange = (e) => { st.p2 = e.target.value; save(); draw(); };
+$('json').value = JSON.stringify(data, null, 1);
+$('b-draw').onclick = () => {
+  try { const d = JSON.parse($('json').value); if (!d.characters || !d.stages) throw 0; data = d; draw(); $('msg').textContent = S[st.lang].ok; }
+  catch (e) { $('msg').textContent = S[st.lang].bad; }
+};
+$('b-copy').onclick = () => { navigator.clipboard.writeText($('json').value).then(() => { $('msg').textContent = S[st.lang].copied; }, () => { $('json').select(); }); };
+draw();
+}
+</script>
+</body>
+</html>
