@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>アキファイ12 — 文学作品・論文を図にするアプリ</title>
-<meta name="claude:search" content="アキファイ12は、文学作品や論文を図にして見るアプリ。作品名やテキスト・Wordファイルを入れてClaudeへの指示文を作り、返ってきたJSONから、文学作品は12枚、論文は構成図・ER図・ツリー・関係図の4枚を描く。紫の帯の見出しと白い縦長の図。日本語と韓国語の切り替えつき。">
+<meta name="claude:search" content="アキファイ12は、文学作品や論文を図にして見るアプリ。作品名やテキスト・Word・ハングル（.hwpx）・PDFファイルを入れてClaudeへの指示文を作り、返ってきたJSONから、文学作品は12枚、論文は構成図・ER図・ツリー・関係図の4枚を描く。紫の帯の見出しと白い縦長の図。日本語と韓国語の切り替えつき。">
 <meta name="description" content="アキファイ12：作品名・作品のテキストファイル・論文ファイルから、文学作品は12種の図、論文は4種の図にするアプリ。ファイルはページの中だけで読み、どこにも送りません。日本語と韓国語。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600&family=Noto+Sans+KR:wght@400;600&family=Shippori+Mincho:wght@600&display=swap" rel="stylesheet">
@@ -30,10 +30,14 @@ main{padding:0 16px 48px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:18px}
 .card h2{margin-top:0}
 .step{display:grid;grid-template-columns:34px 1fr;gap:10px;margin:16px 0 0}
+#edition{margin-top:14px;padding:10px 14px;border-radius:10px;background:var(--band)}
+#edition p{margin:4px 0}#ed-name{background:var(--acc);color:#fff;margin-right:6px}
 .step>b{display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:var(--acc);color:#fff;font-size:17px}
 .step p{margin:2px 0 8px}
 label.file{display:inline-flex;align-items:center;min-height:46px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--band);cursor:pointer;font-weight:600}
 label.file input{position:absolute;opacity:0;width:1px;height:1px}
+#savehelp{color:light-dark(#9b0000,#ff9a9a);font-weight:700;border:2px solid currentColor;border-radius:10px;padding:10px 14px;margin:10px 0}
+#savehelp p{margin:4px 0}#savehelp .t{font-size:18px}#savehelp ol{margin:4px 0;padding-left:1.4em}
 .views{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 8px;align-items:center}
 .views button[aria-pressed=true],.samples button[aria-pressed=true]{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:600}
 .tabs{display:flex;gap:6px;overflow-x:auto;padding:6px 0 10px;scroll-snap-type:x mandatory;position:sticky;top:0;background:var(--bg);z-index:2}
@@ -71,6 +75,7 @@ textarea{width:100%;min-height:150px;font:15px/1.5 ui-monospace,monospace;border
 </div>
 </div></header>
 <main>
+<div id="edition"><p><span class="badge" id="ed-name"></span><span id="ed-desc"></span></p><p class="small"><a id="ed-link" href="https://claude.ai/artifact/XwzzsLJaTD3LE5KZn1X2Pu" target="_blank" rel="noopener"></a> <span id="ed-note"></span></p></div>
 <p id="modenote" class="small" style="margin-top:14px"></p>
 
 <section class="card" aria-labelledby="h-make">
@@ -82,10 +87,11 @@ textarea{width:100%;min-height:150px;font:15px/1.5 ui-monospace,monospace;border
 <label for="title" id="l-title" class="small"></label>
 <input type="text" id="title" autocomplete="off">
 <div class="bar">
-<label class="file"><span id="l-file"></span><input type="file" id="file" accept=".txt,.text,.md,.csv,.tsv,.html,.htm,.docx,.pdf,text/plain,text/html"></label>
+<label class="file"><span id="l-file"></span><input type="file" id="file" accept=".txt,.text,.md,.csv,.tsv,.html,.htm,.docx,.hwpx,.hwp,.pdf,text/plain,text/html,application/pdf,application/hwp+zip,application/vnd.hancom.hwpx,application/haansofthwpx,application/x-hwp,application/haansofthwp"></label>
 <span class="small" id="filename"></span>
 </div>
 <p class="small" id="types"></p>
+<div id="savehelp"><p class="t" id="sh-t"></p><ol id="sh-steps"></ol><p id="sh-phone"></p></div>
 <p class="msg" id="fmsg" aria-live="polite"></p>
 <details id="bodybox"><summary id="l-body"></summary>
 <textarea id="body" aria-labelledby="l-body"></textarea>
@@ -892,9 +898,10 @@ const Prompt = (() => {
 </script>
 <script>
 // ファイルを、このページの中だけで文字にする（どこにも送らない）。
-// 読める形: .txt .md .csv .tsv .html .htm .docx（.pdf などは読まずに、Claudeに直接添付してもらう）
+// 読める形: .txt .md .csv .tsv .html .htm .docx .hwpx .pdf（文字のあるPDF）
+// 古いハングル（.hwp）と、文字のないPDF（スキャンした絵）は読めないので、保存しなおすかClaudeに直接添付してもらう。
 const Reader = (() => {
-  const TEXT = /\.(txt|text|md|markdown|csv|tsv)$/i, HTML = /\.(html?|xhtml)$/i, DOCX = /\.docx$/i;
+  const TEXT = /\.(txt|text|md|markdown|csv|tsv)$/i, HTML = /\.(html?|xhtml)$/i, DOCX = /\.docx$/i, HWPX = /\.hwpx$/i, HWP = /\.hwp$/i, PDF = /\.pdf$/i;
 
   function decodeBest(buf) {
     const u8 = new Uint8Array(buf);
@@ -914,10 +921,51 @@ const Reader = (() => {
     return best == null ? new TextDecoder('utf-8').decode(u8) : best;
   }
 
+  // 改行（<br> や段落の終わり）を残して文字にする
+  function domText(el) {
+    // ソースの中の改行は、ただの空白（本当の改行は <br> と段落）
+    const tw = el.ownerDocument.createTreeWalker(el, 4);
+    for (let n = tw.nextNode(); n; n = tw.nextNode()) n.nodeValue = n.nodeValue.replace(/[ \t]*[\r\n]+[ \t]*/g, ' ');
+    el.querySelectorAll('br').forEach((b) => b.replaceWith('\n'));
+    el.querySelectorAll('p,div,h1,h2,h3,h4,h5,li,tr,blockquote').forEach((b) => b.append('\n'));
+    return el.textContent || '';
+  }
+  const tidy = (t) => t.replace(/[ \t]*\n[ \t]*/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+
   function htmlToText(s) {
     const doc = new DOMParser().parseFromString(s, 'text/html');
     doc.querySelectorAll('script,style,noscript').forEach((n) => n.remove());
-    return (doc.body ? doc.body.innerText || doc.body.textContent : '') || '';
+    return doc.body ? tidy(domText(doc.body)) : '';
+  }
+
+  // 青空文庫のページ（または、ふりがなのついたページ）から、本文だけを取り出す。
+  // ふりがな（rt・rp）、［＃…］の注、うしろの「底本：」などの説明を消す。青空文庫らしくなければ null。
+  function aozoraHtml(s) {
+    const doc = new DOMParser().parseFromString(s, 'text/html');
+    const main = doc.querySelector('.main_text');
+    if (!main && !doc.querySelector('ruby rt')) return null;
+    const pick = (q) => { const e = doc.querySelector(q); return e ? e.textContent.replace(/\s+/g, ' ').trim() : ''; };
+    const title = pick('.metadata .title') || pick('h1.title');
+    const author = pick('.metadata .author') || pick('h2.author');
+    doc.querySelectorAll('rt,rp,script,style,noscript,.notes').forEach((n) => n.remove());
+    doc.querySelectorAll('img').forEach((i) => i.replaceWith(i.classList.contains('gaiji') ? '※' : ''));
+    let el = main;
+    if (!el) {
+      doc.querySelectorAll('.metadata,.bibliographical_information,.notation_notes,.after_text').forEach((n) => n.remove());
+      el = doc.body;
+    }
+    let t = domText(el).replace(/［＃[^］]*］/g, '');
+    if (!main) { const i = t.lastIndexOf('底本：'); if (i > 0 && t.length - i < 4000) t = t.slice(0, i); }
+    return { text: tidy(t), title, author };
+  }
+  // 青空文庫からコピーした文字（ふりがなが「漢字（かんじ）」の形でまざったもの）をととのえる。青空文庫らしくなければ null。
+  function aozoraPlain(t) {
+    if (!/底本：/.test(t) || !/青空文庫/.test(t)) return null;
+    const KAN = '\u3005\u3006\u3400-\u4DBF\u4E00-\u9FFF\uF900-\uFAFF\u30F5\u30F6';
+    t = t.replace(new RegExp('([' + KAN + ']+)（[\u3041-\u3096\u30A1-\u30FA\u30FC]+）', 'g'), '$1')
+      .replace(/｜/g, '').replace(/《[^》\n]*》/g, '').replace(/［＃[^］]*］/g, '');
+    const i = t.lastIndexOf('底本：'); if (i > 0 && t.length - i < 4000) t = t.slice(0, i);
+    return tidy(t);
   }
 
   async function inflate(bytes) {
@@ -927,55 +975,133 @@ const Reader = (() => {
     return new Uint8Array(await new Response(out).arrayBuffer());
   }
 
-  // .docx（中身は zip）から word/document.xml を取り出して文字にする
-  async function docxToText(buf) {
+  // zip の中から、want(名前) が true のファイルを取り出す（zip の中の順番で返す）。.docx と .hwpx に使う。
+  async function unzip(buf, want) {
     const u8 = new Uint8Array(buf), dv = new DataView(buf);
     let eocd = -1;
     for (let i = u8.length - 22; i >= Math.max(0, u8.length - 65557); i--) { if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; } }
     if (eocd < 0) throw new Error('zip');
     const count = dv.getUint16(eocd + 10, true);
     let p = dv.getUint32(eocd + 16, true);
-    const dec = new TextDecoder('utf-8');
+    const dec = new TextDecoder('utf-8'), out = [];
     for (let k = 0; k < count; k++) {
       if (dv.getUint32(p, true) !== 0x02014b50) throw new Error('zip');
       const method = dv.getUint16(p + 10, true), csize = dv.getUint32(p + 20, true);
       const nlen = dv.getUint16(p + 28, true), xlen = dv.getUint16(p + 30, true), clen = dv.getUint16(p + 32, true);
       const off = dv.getUint32(p + 42, true);
       const name = dec.decode(u8.subarray(p + 46, p + 46 + nlen));
-      if (name === 'word/document.xml') {
+      if (want(name)) {
         const start = off + 30 + dv.getUint16(off + 26, true) + dv.getUint16(off + 28, true);
         const raw = u8.subarray(start, start + csize);
-        const data = method === 0 ? raw : await inflate(raw);
-        return xmlToText(dec.decode(data));
+        out.push({ name, text: dec.decode(method === 0 ? raw : await inflate(raw)) });
       }
       p += 46 + nlen + xlen + clen;
     }
-    throw new Error('zip');
+    return out;
+  }
+
+  // .docx（中身は zip）から word/document.xml を取り出して文字にする
+  async function docxToText(buf) {
+    const f = await unzip(buf, (n) => n === 'word/document.xml');
+    if (!f.length) throw new Error('zip');
+    return xmlToText(f[0].text);
+  }
+
+  // .hwpx（新しいハングルの形。中身は zip）から Contents/section0.xml, section1.xml … を順に取り出して文字にする
+  async function hwpxToText(buf) {
+    const num = (n) => parseInt(n.match(/(\d+)\.xml$/i)[1], 10);
+    const f = await unzip(buf, (n) => /^Contents\/section\d+\.xml$/i.test(n));
+    if (!f.length) throw new Error('hwpx');
+    f.sort((a, b) => num(a.name) - num(b.name));
+    return f.map((x) => hwpxXmlToText(x.text)).filter(Boolean).join('\n\n');
+  }
+
+  function decodeEnt(t) {
+    const ent = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'" };
+    return t.replace(/&(#x[0-9a-f]+|#\d+|\w+);/gi, (m, e) => e[0] === '#' ? String.fromCodePoint(e[1] === 'x' || e[1] === 'X' ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10)) : (ent[e] != null ? ent[e] : m));
   }
 
   function xmlToText(x) {
-    const ent = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'" };
-    return x
+    return decodeEnt(x
       .replace(/<w:tab\/>/g, '\t').replace(/<w:br[^>]*\/>/g, '\n').replace(/<\/w:p>/g, '\n')
-      .replace(/<[^>]+>/g, '')
-      .replace(/&(#x[0-9a-f]+|#\d+|\w+);/gi, (m, e) => e[0] === '#' ? String.fromCodePoint(e[1] === 'x' || e[1] === 'X' ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10)) : (ent[e] != null ? ent[e] : m))
+      .replace(/<[^>]+>/g, ''))
       .replace(/\n{3,}/g, '\n\n').trim();
   }
 
-  // 返り値: { ok, text?, kind: 'text'|'html'|'docx'|'pdf'|'other'|'json' }
+  // ハングルの本文は <hp:t> の中だけにある。段落（<hp:p>）の終わりで改行する。
+  function hwpxXmlToText(x) {
+    x = x.replace(/<(?:[\w-]+:)?t(?:\s[^>]*)?\/>/g, ''); // 中身のない <hp:t/> を消す
+    const re = /<(?:[\w-]+:)?t(?:\s[^>]*)?>([\s\S]*?)<\/(?:[\w-]+:)?t>|<\/(?:[\w-]+:)?p>/g;
+    let out = '', m;
+    while ((m = re.exec(x))) {
+      if (m[1] === undefined) out += '\n';
+      else out += decodeEnt(m[1].replace(/<(?:[\w-]+:)?tab\b[^>]*>/g, '\t').replace(/<(?:[\w-]+:)?lineBreak\b[^>]*>/g, '\n').replace(/<[^>]+>/g, ''));
+    }
+    return out.replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+  }
+
+  // PDF は pdf.js で文字を取り出す。pdf.js は PDF を選んだときだけインターネット（jsDelivr）から取ってくる。
+  // PDF の中身はこのページの中だけで読み、どこにも送らない。
+  const PDFJS = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/';
+  let pdfLib = null;
+  async function loadPdfLib() {
+    if (!pdfLib) pdfLib = import(PDFJS + 'legacy/build/pdf.min.mjs').then((m) => { m.GlobalWorkerOptions.workerSrc = PDFJS + 'legacy/build/pdf.worker.min.mjs'; return m; });
+    try { return await pdfLib; } catch (e) { pdfLib = null; throw e; }
+  }
+  async function pdfToText(buf, lib) {
+    const doc = await lib.getDocument({ data: new Uint8Array(buf), cMapUrl: PDFJS + 'cmaps/', cMapPacked: true, isEvalSupported: false, disableFontFace: true }).promise;
+    const pages = [];
+    try {
+      for (let i = 1; i <= doc.numPages; i++) {
+        const page = await doc.getPage(i);
+        const tc = await page.getTextContent();
+        let t = '';
+        for (const it of tc.items) { if (typeof it.str !== 'string') continue; t += it.str; if (it.hasEOL) t += '\n'; }
+        pages.push(t.replace(/[ \t]+\n/g, '\n').trim());
+        page.cleanup();
+      }
+    } finally { doc.destroy(); }
+    return { text: pages.filter(Boolean).join('\n\n'), pages: doc.numPages };
+  }
+  // 文字がほとんどない（スキャンした絵）か、こわれた文字ばかりなら、読めなかったことにする
+  function pdfLooksEmpty(text, pages) {
+    const chars = text.replace(/\s/g, '');
+    if (chars.length < Math.max(20, pages * 10)) return true;
+    const bad = (chars.match(/[\uFFFD\uE000-\uF8FF\u0000-\u001F]/g) || []).length;
+    return bad / chars.length > 0.3;
+  }
+
+  // 返り値: { ok, text?, kind: 'text'|'html'|'docx'|'hwpx'|'hwp'|'pdf'|'pdfScan'|'pdfNet'|'pdfBad'|'other'|'json' }
+  // kind が 'pdf' で始まって ok が false のときは、PDF を Claude に直接添付してもらう。
   async function read(file) {
     const n = file.name || '';
     if (/\.json$/i.test(n)) return { ok: true, kind: 'json', text: decodeBest(await file.arrayBuffer()) };
     if (TEXT.test(n) || (!/\.[a-z0-9]+$/i.test(n) && /^text\//.test(file.type))) return { ok: true, kind: 'text', text: decodeBest(await file.arrayBuffer()) };
-    if (HTML.test(n)) return { ok: true, kind: 'html', text: htmlToText(decodeBest(await file.arrayBuffer())) };
+    if (HTML.test(n)) {
+      const s = decodeBest(await file.arrayBuffer()), a = aozoraHtml(s);
+      return a ? { ok: true, kind: 'aozora', text: a.text, title: a.title, author: a.author } : { ok: true, kind: 'html', text: htmlToText(s) };
+    }
     if (DOCX.test(n)) {
       try { return { ok: true, kind: 'docx', text: await docxToText(await file.arrayBuffer()) }; }
       catch (e) { return { ok: false, kind: 'docx' }; }
     }
-    if (/\.pdf$/i.test(n)) return { ok: false, kind: 'pdf' };
+    if (HWPX.test(n)) {
+      try { return { ok: true, kind: 'hwpx', text: await hwpxToText(await file.arrayBuffer()) }; }
+      catch (e) { return { ok: false, kind: 'hwpx' }; }
+    }
+    if (HWP.test(n)) return { ok: false, kind: 'hwp' };
+    if (PDF.test(n) || file.type === 'application/pdf') {
+      let lib;
+      try { lib = await loadPdfLib(); } catch (e) { return { ok: false, kind: 'pdfNet' }; }
+      try {
+        const r = await pdfToText(await file.arrayBuffer(), lib);
+        if (pdfLooksEmpty(r.text, r.pages)) return { ok: false, kind: 'pdfScan' };
+        return { ok: true, kind: 'pdf', text: r.text };
+      } catch (e) { return { ok: false, kind: 'pdfBad' }; }
+    }
     return { ok: false, kind: 'other' };
   }
-  return { read, docxToText, xmlToText, decodeBest };
+  return { read, aozoraHtml, aozoraPlain, htmlToText, docxToText, hwpxToText, hwpxXmlToText, xmlToText, decodeBest, pdfToText, pdfLooksEmpty };
 })();
 
 </script>
@@ -986,6 +1112,7 @@ const GENJI = 'https://keumuek7-glitch.github.io/my-00page/genji-all.html';
 const S = {
   ja: {
     ttl: 'アキファイ12', sub: '文学作品や論文を、図にして見るアプリ',
+    ed: { name: '汎用AI版', desc: '指示文をコピーして、Claude・ChatGPT・Geminiなど、どのAIのチャットにも貼れます。AIが返したJSONをこのページに貼ると図になります。ログインなしで、だれでも開けます。', link: 'Claude AI専用版（claude.aiで開く）', note: '「図を作る」ボタン一つで図ができる版です。共有された人だけが開けます。' },
     mode: { work: '文学作品版', paper: '論文版' },
     modenote: { work: '文学作品版：12枚の図（10種の図＋吉凶グラフ＋人物関係図）で見ます。', paper: '論文版：論文に合う4枚だけ（1 構成図・6 ER図・8 ツリー・12 関係図）で、話・資料・研究者のつながりを見ます。' },
     make: '自分の作品・論文で作る',
@@ -993,15 +1120,24 @@ const S = {
     s1: { work: '作品名を書くか、作品のテキストファイルを選びます。どちらか一つでもかまいません。', paper: '論文の題を書いて、論文のファイルを選びます。' },
     ltitle: { work: '作品名', paper: '論文の題' },
     lfile: { work: '作品のファイルを選ぶ', paper: '論文のファイルを選ぶ' },
-    types: '読めるファイル：.txt .md .csv .html .docx（Word）。PDFはここでは読みません。PDFは指示文といっしょにClaudeに直接添付してください。',
+    types: '読めるファイル：.txt .md .csv .html .docx（Word）.hwpx（ハングル）.pdf（文字のあるPDF）。古いハングル（.hwp）は、ハングルで .hwpx か .docx に保存しなおしてください。PDFを選んだときだけ、読むための道具（pdf.js）をインターネットから取ってきます。ファイルはどこにも送りません。',
     lbody: '読んだ本文を見る・直す（ここに貼ってもかまいません）',
     count: (n) => '本文 ' + n.toLocaleString() + '字',
     nobody: '本文なし',
     lwith: '本文を指示文に入れる',
     long: (n) => '本文が長い（' + n.toLocaleString() + '字）ので、指示文に入れると、Claudeが一度に読みきれないことがあります。いまは本文を入れない形にしました。指示文といっしょに、ファイルをClaudeに直接添付してください。',
     longOn: (n) => '本文が長い（' + n.toLocaleString() + '字）です。うまくいかないときは、「本文を指示文に入れる」をはずして、ファイルを直接添付してください。',
-    read: { text: '読みました', html: 'ウェブページの文字だけを読みました', docx: 'Wordの文字だけを読みました（図や表の形は入りません）' },
-    pdf: 'PDFはここでは読みません。指示文はファイルを添付する形にしました。手順2の指示文といっしょに、PDFをClaudeに添付してください。',
+    shT: '青空文庫などのページを、ファイルにして保存するには（パソコン）',
+    shSteps: ['ブラウザで作品のページを開きます。', 'Ctrl+S を押します（Macは ⌘+S）。', '「ファイルの種類」を「Webページ、HTMLのみ」にして、「保存」を押します。', '上の「作品のファイルを選ぶ」で、いま保存した .html のファイルを選びます。'],
+    shPhone: 'スマートフォンでは、ページの保存がむずかしいので、作品のページで文字を長押しして「すべて選択」→「コピー」をして、すぐ下の「読んだ本文を見る・直す」を開いて貼ってください。どちらのやり方でも、ふりがなと「底本：」などの説明は自動で消えます。',
+    pasteAoz: '貼った本文から、ふりがなと青空文庫の説明を消しました。「読んだ本文を見る・直す」で確かめてください。',
+    read: { aozora: '青空文庫の本文だけを読みました（ふりがなと、うしろの説明は消しました）', text: '読みました', html: 'ウェブページの文字だけを読みました', docx: 'Wordの文字だけを読みました（図や表の形は入りません）', hwpx: 'ハングルの文字だけを読みました（図や表の形は入りません）', pdf: 'PDFの文字だけを読みました（図や表の形は入りません。2段組みや縦書きは、文の順番がずれることがあります。「読んだ本文を見る・直す」で確かめてください）' },
+    reading: '読んでいます…',
+    pdfScan: 'このPDFは、文字ではなく絵（スキャンした紙など）のようで、文字を読めませんでした。指示文はファイルを添付する形にしました。手順2の指示文といっしょに、PDFをClaudeに添付してください。',
+    pdfNet: 'PDFを読むための道具をインターネットから取ってこられませんでした。インターネットにつながっているか確かめて、もう一度選んでください。または、手順2の指示文といっしょに、PDFをClaudeに添付してください。',
+    pdfBad: 'PDFを読めませんでした（パスワードがかかっているか、ファイルがこわれています）。手順2の指示文といっしょに、PDFをClaudeに添付してください。',
+    hwp: '古いハングルの形（.hwp）は読めません。ハングルで「다른 이름으로 저장」を選び、「HWPX 문서（*.hwpx）」か「MS 워드 문서（*.docx）」で保存しなおしてから選んでください。',
+    hwpxBad: 'ハングルファイルを読めませんでした。ハングルで .docx か .txt に保存しなおすか、本文を下の欄に貼ってください。',
     other: 'この形のファイルは読めません。テキスト（.txt）かWord（.docx）で保存しなおすか、本文を下の欄に貼ってください。',
     docxBad: 'Wordファイルを読めませんでした。テキスト（.txt）で保存しなおすか、本文を下の欄に貼ってください。',
     jsonFile: 'これはJSONファイルです。手順3の「JSONファイルを読む」から読んでください。',
@@ -1029,6 +1165,7 @@ const S = {
   },
   ko: {
     ttl: '아키파이12', sub: '문학 작품이나 논문을 도해로 보는 앱',
+    ed: { name: '범용 AI 버전', desc: '지시문을 복사해서 Claude·ChatGPT·Gemini 등 어떤 AI 대화창에도 붙여 넣을 수 있습니다. AI가 돌려준 JSON을 이 페이지에 붙이면 도해가 됩니다. 로그인 없이 누구나 열 수 있습니다.', link: 'Claude AI 전용 버전(claude.ai에서 열기)', note: '「도해 만들기」 버튼 하나로 도해가 나오는 버전입니다. 공유받은 사람만 열 수 있습니다.' },
     mode: { work: '문학 작품판', paper: '논문판' },
     modenote: { work: '문학 작품판: 12장의 도해(10종 도해+길흉 그래프+인물 관계도)로 봅니다.', paper: '논문판: 논문에 맞는 4장만(1 구성도·6 ER도·8 트리·12 관계도)으로 이야기·자료·연구자의 연결을 봅니다.' },
     make: '내 작품·논문으로 만들기',
@@ -1036,15 +1173,24 @@ const S = {
     s1: { work: '작품 이름을 쓰거나 작품 텍스트 파일을 고릅니다. 둘 중 하나만 해도 됩니다.', paper: '논문 제목을 쓰고 논문 파일을 고릅니다.' },
     ltitle: { work: '작품 이름', paper: '논문 제목' },
     lfile: { work: '작품 파일 고르기', paper: '논문 파일 고르기' },
-    types: '읽을 수 있는 파일: .txt .md .csv .html .docx(워드). PDF는 여기서 읽지 않습니다. PDF는 지시문과 함께 Claude에 직접 첨부하세요.',
+    types: '읽을 수 있는 파일: .txt .md .csv .html .docx(워드) .hwpx(한글) .pdf(글자가 있는 PDF). 예전 한글 파일(.hwp)은 한글에서 .hwpx나 .docx로 다시 저장하세요. PDF를 고를 때만 읽는 도구(pdf.js)를 인터넷에서 가져옵니다. 파일은 어디에도 보내지 않습니다.',
     lbody: '읽은 본문 보기·고치기(여기에 붙여 넣어도 됩니다)',
     count: (n) => '본문 ' + n.toLocaleString() + '자',
     nobody: '본문 없음',
     lwith: '본문을 지시문에 넣기',
     long: (n) => '본문이 길어서(' + n.toLocaleString() + '자) 지시문에 넣으면 Claude가 한 번에 다 못 읽을 수 있습니다. 지금은 본문을 넣지 않는 형태로 했습니다. 지시문과 함께 파일을 Claude에 직접 첨부하세요.',
     longOn: (n) => '본문이 깁니다(' + n.toLocaleString() + '자). 잘 안 되면 「본문을 지시문에 넣기」를 끄고 파일을 직접 첨부하세요.',
-    read: { text: '읽었습니다', html: '웹 페이지의 글자만 읽었습니다', docx: '워드의 글자만 읽었습니다(그림·표 모양은 들어가지 않습니다)' },
-    pdf: 'PDF는 여기서 읽지 않습니다. 지시문은 파일을 첨부하는 형태로 했습니다. 2단계 지시문과 함께 PDF를 Claude에 첨부하세요.',
+    shT: '아오조라 문고 등의 페이지를 파일로 저장하는 법(컴퓨터)',
+    shSteps: ['브라우저에서 작품 페이지를 엽니다.', 'Ctrl+S를 누릅니다(Mac은 ⌘+S).', '「파일 형식」을 「웹 페이지, HTML만」으로 하고 「저장」을 누릅니다.', '위의 「작품 파일 고르기」에서 방금 저장한 .html 파일을 고릅니다.'],
+    shPhone: '스마트폰에서는 페이지 저장이 어려우니, 작품 페이지에서 글자를 길게 눌러 「전체 선택」→「복사」를 하고, 바로 아래 「읽은 본문 보기·고치기」를 열어 붙여 넣으세요. 어느 방법이든 후리가나와 「底本：」 등의 설명은 자동으로 지워집니다.',
+    pasteAoz: '붙여 넣은 본문에서 후리가나와 아오조라 문고 설명을 지웠습니다. 「읽은 본문 보기·고치기」에서 확인하세요.',
+    read: { aozora: '아오조라 문고 본문만 읽었습니다(후리가나와 뒤쪽 설명은 지웠습니다)', text: '읽었습니다', html: '웹 페이지의 글자만 읽었습니다', docx: '워드의 글자만 읽었습니다(그림·표 모양은 들어가지 않습니다)', hwpx: '한글 파일의 글자만 읽었습니다(그림·표 모양은 들어가지 않습니다)', pdf: 'PDF의 글자만 읽었습니다(그림·표 모양은 들어가지 않습니다. 2단 편집이나 세로쓰기는 문장 순서가 어긋날 수 있습니다. 「읽은 본문 보기·고치기」에서 확인하세요)' },
+    reading: '읽고 있습니다…',
+    pdfScan: '이 PDF는 글자가 아니라 그림(스캔한 종이 등)인 것 같아 글자를 읽지 못했습니다. 지시문은 파일을 첨부하는 형태로 했습니다. 2단계 지시문과 함께 PDF를 Claude에 첨부하세요.',
+    pdfNet: 'PDF를 읽는 도구를 인터넷에서 가져오지 못했습니다. 인터넷에 연결되어 있는지 확인하고 다시 고르세요. 아니면 2단계 지시문과 함께 PDF를 Claude에 첨부하세요.',
+    pdfBad: 'PDF를 읽지 못했습니다(비밀번호가 걸려 있거나 파일이 망가졌습니다). 2단계 지시문과 함께 PDF를 Claude에 첨부하세요.',
+    hwp: '예전 한글 형식(.hwp)은 읽을 수 없습니다. 한글에서 「다른 이름으로 저장」을 골라 「HWPX 문서(*.hwpx)」나 「MS 워드 문서(*.docx)」로 다시 저장한 뒤 고르세요.',
+    hwpxBad: '한글 파일을 읽지 못했습니다. 한글에서 .docx나 .txt로 다시 저장하거나, 본문을 아래 칸에 붙여 넣으세요.',
     other: '이 형식의 파일은 읽을 수 없습니다. 텍스트(.txt)나 워드(.docx)로 다시 저장하거나, 본문을 아래 칸에 붙여 넣으세요.',
     docxBad: '워드 파일을 읽지 못했습니다. 텍스트(.txt)로 다시 저장하거나, 본문을 아래 칸에 붙여 넣으세요.',
     jsonFile: '이것은 JSON 파일입니다. 3단계의 「JSON 파일 읽기」로 읽으세요.',
@@ -1151,7 +1297,7 @@ const li = (arr, f) => arr.map((x) => { const el = document.createElement('li');
 function drawInputs() {
   const u = U(), m = st.mode, inp = input[m];
   $('s1').textContent = u.s1[m]; $('l-title').textContent = u.ltitle[m]; $('l-file').textContent = u.lfile[m];
-  $('types').textContent = u.types; $('l-body').textContent = u.lbody; $('l-with').textContent = u.lwith;
+  $('types').textContent = u.types; $('sh-t').textContent = u.shT; $('sh-phone').textContent = u.shPhone; $('sh-steps').replaceChildren(...u.shSteps.map((x) => { const e = document.createElement('li'); e.textContent = x; return e; })); $('l-body').textContent = u.lbody; $('l-with').textContent = u.lwith;
   $('title').value = inp.title; $('body').value = inp.body; $('withbody').checked = inp.withBody;
   $('filename').textContent = inp.file;
   const n = inp.body.length;
@@ -1171,6 +1317,7 @@ function draw() {
   $('modes').setAttribute('aria-label', u.ttl);
   for (const k of ['work', 'paper']) { $('m-' + k).textContent = u.mode[k]; $('m-' + k).setAttribute('aria-pressed', m === k); }
   $('l-ja').setAttribute('aria-pressed', st.lang === 'ja'); $('l-ko').setAttribute('aria-pressed', st.lang === 'ko');
+  $('ed-name').textContent = u.ed.name; $('ed-desc').textContent = u.ed.desc; $('ed-link').textContent = u.ed.link; $('ed-note').textContent = u.ed.note;
   $('modenote').textContent = u.modenote[m];
   $('h-make').textContent = u.make; $('privacy').textContent = u.privacy;
   drawInputs();
@@ -1234,22 +1381,40 @@ $('file').onchange = async (e) => {
   const f = e.target.files && e.target.files[0]; e.target.value = '';
   if (!f) return;
   const u = U(), inp = input[st.mode];
+  msg('fmsg', u.reading);
   const r = await Reader.read(f);
   if (r.kind === 'json') { msg('fmsg', u.jsonFile, 'warn'); return; }
   inp.file = f.name;
   if (r.ok) {
     inp.body = r.text.trim(); inp.pdf = false;
     inp.withBody = inp.body.length <= LIMIT;
-    if (!inp.title) inp.title = f.name.replace(/\.[^.]+$/, '');
+    if (!inp.title) inp.title = (r.title ? r.title + (r.author ? '（' + r.author + '）' : '') : '') || f.name.replace(/\.[^.]+$/, '');
     msg('fmsg', u.read[r.kind], 'ok');
     $('bodybox').open = false;
   } else {
-    inp.body = ''; inp.withBody = false; inp.pdf = r.kind === 'pdf';
-    if (r.kind !== 'pdf') inp.file = '';
-    msg('fmsg', r.kind === 'pdf' ? u.pdf : r.kind === 'docx' ? u.docxBad : u.other, 'warn');
+    const isPdf = r.kind.startsWith('pdf');
+    inp.body = ''; inp.withBody = false; inp.pdf = isPdf;
+    if (!isPdf) inp.file = '';
+    msg('fmsg', isPdf ? u[r.kind] : r.kind === 'docx' ? u.docxBad : r.kind === 'hwpx' ? u.hwpxBad : r.kind === 'hwp' ? u.hwp : u.other, 'warn');
   }
   drawInputs();
 };
+$('body').addEventListener('paste', (e) => {
+  const cd = e.clipboardData; if (!cd) return;
+  const html = cd.getData('text/html') || '', plain = cd.getData('text/plain') || '';
+  let r = null;
+  if (/<rt[\s>]|main_text/i.test(html)) r = Reader.aozoraHtml(html);
+  if (!r && plain) { const t = Reader.aozoraPlain(plain); if (t != null) r = { text: t }; }
+  if (!r || !r.text) return;
+  e.preventDefault();
+  const el = e.target, a = el.selectionStart, b = el.selectionEnd;
+  el.setRangeText(r.text, a, b, 'end');
+  const inp = input[st.mode];
+  if (r.title && !inp.title.trim()) inp.title = r.title + (r.author ? '（' + r.author + '）' : '');
+  el.dispatchEvent(new Event('input', { bubbles: true }));
+  $('title').value = inp.title;
+  msg('fmsg', U().pasteAoz, 'ok');
+});
 $('b-prompt').onclick = () => {
   const u = U(), inp = input[st.mode];
   if (!inp.title.trim() && !inp.body && !inp.file) { msg('pmsg', u.needInput[st.mode], 'warn'); return; }
