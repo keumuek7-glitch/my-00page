@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>アキファイ12 — 4人の比較（確認用）</title>
+<meta name="claude:search" content="アキファイ12の確認用ページ。韓国の政治家4人（朴正煕・金大中・金泳三・金鍾泌）の一生を、記録に残る出来事だけで構成図・タイムライン・吉凶グラフ・人物関係図など12枚の図にして比べる。日本語と韓国語を切りかえ、1人・2人比較でも見られる。">
+<meta name="description" content="アキファイ12：作品名・作品のテキストファイル・論文ファイルから、文学作品は12種の図、論文は4種の図にするアプリ。ファイルはページの中だけで読み、どこにも送りません。日本語と韓国語。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600&family=Noto+Sans+KR:wght@400;600&family=Shippori+Mincho:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f1ea,#1b1622);--ink:light-dark(#241d2b,#eee8f2);--sub:light-dark(#5b5162,#b9afc2);--acc:#7a3b8f;--line:light-dark(#d9cfe0,#3b3245);--card:light-dark(#fff,#262030);--band:light-dark(#efe7f2,#221b2b);--ok:light-dark(#1d7a5a,#6fd3ac);--warn:light-dark(#8a4b00,#f0b860)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Noto Sans JP","Noto Sans KR",sans-serif;overflow-x:clip}
+body.ko{font-family:"Noto Sans KR","Noto Sans JP",sans-serif}
+header{background:#4a2559;color:#f7eefa;padding:22px 16px 18px}
+header .in,main{max-width:760px;margin:0 auto}
+h1{font:600 32px/1.15 "Shippori Mincho",serif;margin:0 0 6px}
+header p{margin:4px 0 0;color:#e3d3ea;font-size:16px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+button,select,input[type=text]{font:inherit;font-size:17px;min-height:46px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 14px}
+button,select{cursor:pointer}
+input[type=text]{width:100%;cursor:text}
+header button{background:transparent;color:#f7eefa;border-color:#9b73ab}
+header button[aria-pressed=true]{background:#f7eefa;color:#4a2559;font-weight:600}
+.mode button{font-size:19px;padding:0 18px}
+button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible,label.file:focus-within{outline:3px solid #e0892b;outline-offset:2px}
+button.main{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:600}
+main{padding:0 16px 48px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:18px}
+.card h2{margin-top:0}
+.step{display:grid;grid-template-columns:34px 1fr;gap:10px;margin:16px 0 0}
+.step>b{display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:var(--acc);color:#fff;font-size:17px}
+.step p{margin:2px 0 8px}
+label.file{display:inline-flex;align-items:center;min-height:46px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--band);cursor:pointer;font-weight:600}
+label.file input{position:absolute;opacity:0;width:1px;height:1px}
+.views{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 8px;align-items:center}
+.views button[aria-pressed=true],.samples button[aria-pressed=true]{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:600}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:6px 0 10px;scroll-snap-type:x mandatory;position:sticky;top:0;background:var(--bg);z-index:2}
+.tabs button{flex:none;scroll-snap-align:start;font-size:15px}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:600}
+#fig{max-width:520px;margin:0 auto;display:grid;gap:14px}
+#fig>svg{display:block;background:#fff;border-radius:10px;border:1px solid var(--line);height:auto;width:100%}
+h2{font:600 22px/1.3 "Shippori Mincho",serif;margin:28px 0 8px}
+h3{font-size:18px;margin:22px 0 6px}
+ul{padding-left:1.2em;margin:0}li{margin:6px 0}
+a{color:var(--acc)}
+@media(prefers-color-scheme:dark){a{color:#d6a8e8}}
+.small{font-size:15px;color:var(--sub)}
+.msg{min-height:1.5em;font-weight:600}
+.msg.ok{color:var(--ok)}.msg.warn{color:var(--warn)}
+details{margin-top:12px}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
+textarea{width:100%;min-height:150px;font:15px/1.5 ui-monospace,monospace;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px}
+#body{font-family:inherit}
+.chk{display:flex;gap:8px;align-items:center;min-height:44px}
+.chk input{width:22px;height:22px}
+.badge{display:inline-block;background:var(--band);border-radius:6px;padding:2px 10px;font-size:15px;font-weight:600}
+#stages li small{color:var(--sub)}
+</style>
+</head>
+<body>
+<header><div class="in">
+<h1 id="ttl"></h1>
+<p id="sub"></p>
+<div class="bar mode" role="group" id="modes">
+<button id="m-work" aria-pressed="true"></button><button id="m-paper" aria-pressed="false"></button>
+</div>
+<div class="bar">
+<button id="l-ja" aria-pressed="true">日本語</button><button id="l-ko" aria-pressed="false">한국어</button>
+</div>
+</div></header>
+<main>
+<p id="modenote" class="small" style="margin-top:14px"></p>
+
+<section class="card" aria-labelledby="h-make">
+<h2 id="h-make"></h2>
+<p class="small" id="privacy"></p>
+
+<div class="step"><b>1</b><div>
+<p id="s1"></p>
+<label for="title" id="l-title" class="small"></label>
+<input type="text" id="title" autocomplete="off">
+<div class="bar">
+<label class="file"><span id="l-file"></span><input type="file" id="file" accept=".txt,.text,.md,.csv,.tsv,.html,.htm,.docx,.pdf,text/plain,text/html"></label>
+<span class="small" id="filename"></span>
+</div>
+<p class="small" id="types"></p>
+<p class="msg" id="fmsg" aria-live="polite"></p>
+<details id="bodybox"><summary id="l-body"></summary>
+<textarea id="body" aria-labelledby="l-body"></textarea>
+</details>
+<p><span class="badge" id="count"></span></p>
+<label class="chk"><input type="checkbox" id="withbody" checked><span id="l-with"></span></label>
+<p class="msg warn" id="longmsg" aria-live="polite"></p>
+</div></div>
+
+<div class="step"><b>2</b><div>
+<p id="s2"></p>
+<div class="bar"><button class="main" id="b-prompt"></button></div>
+<p class="msg" id="pmsg" aria-live="polite"></p>
+<details><summary id="l-pview"></summary><textarea id="pview" readonly aria-labelledby="l-pview"></textarea></details>
+</div></div>
+
+<div class="step"><b>3</b><div>
+<p id="s3"></p>
+<textarea id="json" spellcheck="false" aria-labelledby="s3"></textarea>
+<div class="bar">
+<button class="main" id="b-draw"></button>
+<label class="file"><span id="l-jfile"></span><input type="file" id="jfile" accept=".json,application/json"></label>
+<button id="b-clear"></button>
+</div>
+<p class="msg" id="msg" aria-live="polite"></p>
+</div></div>
+</section>
+
+<section aria-labelledby="h-fig">
+<h2 id="h-fig"></h2>
+<div class="bar samples" id="samples"></div>
+<p class="small" id="samplenote"></p>
+<p id="figtitle" style="font-weight:600;margin:12px 0 0"></p>
+<div class="views">
+<button id="v-all" aria-pressed="true"></button><button id="v-one" aria-pressed="false"></button><button id="v-cmp" aria-pressed="false"></button>
+<select id="p1" aria-label="1"></select><select id="p2" aria-label="2"></select>
+</div>
+<nav class="tabs" id="tabs"></nav>
+<div id="fig"></div>
+<h3 id="h-st"></h3>
+<ul id="stages"></ul>
+<h3 id="h-unv"></h3>
+<ul id="unv"></ul>
+<h3 id="h-note"></h3>
+<ul id="notes"></ul>
+<h3 id="h-src"></h3>
+<ul id="src"></ul>
+<div class="bar">
+<button id="b-copyjson"></button><button id="b-save"></button>
+</div>
+<p class="msg" id="smsg" aria-live="polite"></p>
+</section>
+</main>
+<script id="samplesdata" type="application/json">{"ahmed":{"title":{"ja":"朴正煕・金大中・金泳三・金鍾泌 ― 4人の比較","ko":"박정희·김대중·김영삼·김종필 ― 네 사람 비교"},"author":{"ja":"韓国の現代政治の記録（百科事典・ノーベル賞の公式経歴・韓国の新聞）から作成","ko":"한국 현대 정치의 기록(백과사전·노벨상 공식 약력·한국 신문)으로 작성"},"note":{"ja":"記録に残る出来事だけを使い、だれが正しいかという評価は入れていない","ko":"기록에 남은 사건만 쓰고, 누가 옳았는지에 대한 평가는 넣지 않음"},"source":[{"label":{"ja":"Wikipedia「Park Chung Hee」","ko":"Wikipedia 「Park Chung Hee」"},"url":"https://en.wikipedia.org/wiki/Park_Chung_Hee"},{"label":{"ja":"ノーベル財団「Kim Dae-jung – Biographical」","ko":"노벨재단 「Kim Dae-jung – Biographical」"},"url":"https://www.nobelprize.org/prizes/peace/2000/dae-jung/biographical/"},{"label":{"ja":"The Korea Times「Chronology—Life of Kim Dae-jung (1924~2009)」","ko":"코리아타임스 「Chronology—Life of Kim Dae-jung (1924~2009)」"},"url":"https://www.koreatimes.co.kr/southkorea/20090818/chronology8212life-of-kim-dae-jung-19242009"},{"label":{"ja":"Wikipedia「Kim Young-sam」","ko":"Wikipedia 「Kim Young-sam」"},"url":"https://en.wikipedia.org/wiki/Kim_Young-sam"},{"label":{"ja":"Korea JoongAng Daily「Kim, 87, never stopped fighting for democracy」","ko":"코리아중앙데일리 「Kim, 87, never stopped fighting for democracy」"},"url":"https://www.koreajoongangdaily.com/korea/kim-87-never-stopped-fighting-for-democracy/10987455"},{"label":{"ja":"Wikipedia「Kim Jong-pil」","ko":"Wikipedia 「Kim Jong-pil」"},"url":"https://en.wikipedia.org/wiki/Kim_Jong-pil"},{"label":{"ja":"ソウル新聞「‘永遠の2人者’ JP、永遠に眠る」（2018年）","ko":"서울신문 「‘영원한 2인자’ 꿈 많았던 JP, 영원히 잠들다」(2018년)"},"url":"https://seoul.co.kr/news/2018/06/23/20180623500017"},{"label":{"ja":"Inquirer「Kim Jong-pil, kingmaker and perennial No. 2 man」","ko":"Inquirer 「Kim Jong-pil, kingmaker and perennial No. 2 man」"},"url":"https://newsinfo.inquirer.net/1003732/kim-jong-pil-kingmaker-and-perennial-no-2-man"},{"label":{"ja":"Wikipedia「1987 South Korean presidential election」","ko":"Wikipedia 「1987 South Korean presidential election」"},"url":"https://en.wikipedia.org/wiki/1987_South_Korean_presidential_election"},{"label":{"ja":"Wikipedia「Alliance of DJP」","ko":"Wikipedia 「Alliance of DJP」"},"url":"https://en.wikipedia.org/wiki/Alliance_of_DJP"},{"label":{"ja":"Wikipedia「Chun Doo-hwan」","ko":"Wikipedia 「Chun Doo-hwan」"},"url":"https://en.wikipedia.org/wiki/Chun_Doo-hwan"},{"label":{"ja":"ソウル新聞「1995年 10大ニュース」","ko":"서울신문 「1995년 10대 뉴스」"},"url":"https://m.seoul.co.kr/news/1995/12/25/19951225006001"}],"stages":[{"id":"s1","name":{"ja":"生まれと若いころ（〜1960年）","ko":"출생과 젊은 시절(~1960년)"},"summary":{"ja":"4人とも日本の植民地時代に生まれる。朴正煕・金鍾泌は軍人、金大中・金泳三は政治家の道へ。","ko":"네 사람 모두 일제강점기에 태어난다. 박정희·김종필은 군인, 김대중·김영삼은 정치인의 길로."}},{"id":"s2","name":{"ja":"クーデターと朴正煕政権の前半（1961〜1971年）","ko":"쿠데타와 박정희 정권 전반(1961~1971년)"},"summary":{"ja":"1961年5月16日の軍事クーデター。朴正煕が大統領になり、金鍾泌は中央情報部をつくる。金大中・金泳三は野党の議員。","ko":"1961년 5월 16일 군사 쿠데타. 박정희가 대통령이 되고, 김종필은 중앙정보부를 만든다. 김대중·김영삼은 야당 의원."}},{"id":"s3","name":{"ja":"維新体制（1972〜1979年）","ko":"유신 체제(1972~1979년)"},"summary":{"ja":"1972年10月、朴正煕が国会を解散し維新憲法へ。1979年10月26日、朴正煕が撃たれて亡くなる。","ko":"1972년 10월, 박정희가 국회를 해산하고 유신 헌법으로. 1979년 10월 26일, 박정희가 총에 맞아 숨진다."}},{"id":"s4","name":{"ja":"新しい軍部の時代（1979〜1987年）","ko":"신군부 시대(1979~1987년)"},"summary":{"ja":"全斗煥らが力をにぎり、1980年に大統領に。金大中は死刑判決、金泳三は政治活動を禁じられ、金鍾泌は財産を差し押さえられる。","ko":"전두환 등이 권력을 잡고 1980년 대통령이 된다. 김대중은 사형 판결, 김영삼은 정치 활동 금지, 김종필은 재산을 압류당한다."}},{"id":"s5","name":{"ja":"民主化と三党合同（1987〜1992年）","ko":"민주화와 3당 합당(1987~1992년)"},"summary":{"ja":"1987年、大統領を国民が直接えらぶ選挙にもどる。金泳三・金大中・金鍾泌がそろって立候補し、盧泰愚が当選。1990年に三党合同。","ko":"1987년 대통령 직선제로 돌아간다. 김영삼·김대중·김종필이 모두 출마하고 노태우가 당선. 1990년 3당 합당."}},{"id":"s6","name":{"ja":"文民大統領の時代（1993〜2003年）","ko":"문민 대통령 시대(1993~2003년)"},"summary":{"ja":"金泳三、つづいて金大中が大統領に。金鍾泌は金大中と組んで国務総理になる。","ko":"김영삼, 이어서 김대중이 대통령이 된다. 김종필은 김대중과 손잡고 국무총리가 된다."}},{"id":"s7","name":{"ja":"政界を去ったあと（2003〜2018年）","ko":"정계를 떠난 뒤(2003~2018년)"},"summary":{"ja":"金鍾泌が2004年に政界を退く。金大中は2009年、金泳三は2015年、金鍾泌は2018年に亡くなる。","ko":"김종필이 2004년 정계를 은퇴한다. 김대중은 2009년, 김영삼은 2015년, 김종필은 2018년에 세상을 떠난다."}}],"groups":[{"id":"g_516","name":{"ja":"1961年のクーデター（5・16）の側から出発","ko":"1961년 쿠데타(5·16) 쪽에서 출발"}},{"id":"g_opp","name":{"ja":"野党の国会議員として出発","ko":"야당 국회의원으로 출발"}},{"id":"g_mil","name":{"ja":"1979〜80年に力をにぎった軍人","ko":"1979~80년에 권력을 잡은 군인"}},{"id":"g_rest","name":{"ja":"（そのほか）","ko":"(그 밖)"}}],"characters":[{"id":"park","name":{"ja":"朴正煕","ko":"박정희"},"short":{"ja":"第5〜9代大統領","ko":"제5~9대 대통령"},"role":"main","group":"g_516","type":"hero","ending":"down","lifecycle":[{"ja":"1917年 慶尚北道亀尾に生まれる","ko":"1917년 경상북도 구미 출생"},{"ja":"満州国軍・日本の陸軍士官学校","ko":"만주국군·일본 육군사관학교"},{"ja":"1948年 逮捕・死刑判決、のち減刑","ko":"1948년 체포·사형 판결, 뒤에 감형"},{"ja":"1961年 5・16クーデター","ko":"1961년 5·16 쿠데타"},{"ja":"1963年 大統領に当選","ko":"1963년 대통령 당선"},{"ja":"1972年 維新体制","ko":"1972년 유신 체제"},{"ja":"1979年10月26日 撃たれて死去","ko":"1979년 10월 26일 총격으로 사망"}]},{"id":"dj","name":{"ja":"金大中","ko":"김대중"},"short":{"ja":"第15代大統領","ko":"제15대 대통령"},"role":"main","group":"g_opp","type":"hero","ending":"down","lifecycle":[{"ja":"1924年 全羅南道の島に生まれる","ko":"1924년 전라남도의 섬에서 출생"},{"ja":"1963年 国会議員に当選","ko":"1963년 국회의원 당선"},{"ja":"1971年 大統領選で敗れる","ko":"1971년 대통령 선거 패배"},{"ja":"1973年 東京で連れ去られる","ko":"1973년 도쿄에서 납치됨"},{"ja":"1980年 死刑判決","ko":"1980년 사형 판결"},{"ja":"1987・1992年 大統領選で敗れる","ko":"1987·1992년 대통령 선거 패배"},{"ja":"1997年 大統領に当選","ko":"1997년 대통령 당선"},{"ja":"2000年 南北首脳会談・ノーベル平和賞","ko":"2000년 남북 정상회담·노벨 평화상"},{"ja":"2009年 死去","ko":"2009년 별세"}]},{"id":"ys","name":{"ja":"金泳三","ko":"김영삼"},"short":{"ja":"第14代大統領","ko":"제14대 대통령"},"role":"main","group":"g_opp","type":"hero","ending":"down","lifecycle":[{"ja":"1927年 慶尚南道巨済に生まれる","ko":"1927년 경상남도 거제 출생"},{"ja":"1954年 いちばん若い国会議員に","ko":"1954년 최연소 국회의원"},{"ja":"1969年 硫酸で襲われる","ko":"1969년 초산 테러를 당함"},{"ja":"1979年 国会から除名","ko":"1979년 국회에서 제명"},{"ja":"1983年 ハンガーストライキ","ko":"1983년 단식 투쟁"},{"ja":"1990年 三党合同","ko":"1990년 3당 합당"},{"ja":"1992年 大統領に当選","ko":"1992년 대통령 당선"},{"ja":"1998年 任期を終える","ko":"1998년 임기를 마침"},{"ja":"2015年 死去","ko":"2015년 별세"}]},{"id":"jp","name":{"ja":"金鍾泌","ko":"김종필"},"short":{"ja":"国務総理（2回）","ko":"국무총리(2회)"},"role":"main","group":"g_516","type":"hero","ending":"down","lifecycle":[{"ja":"1926年 忠清南道扶余に生まれる","ko":"1926년 충청남도 부여 출생"},{"ja":"1949年 陸軍士官学校（8期）を出る","ko":"1949년 육군사관학교(8기) 졸업"},{"ja":"1961年 中央情報部の初代部長","ko":"1961년 초대 중앙정보부장"},{"ja":"1971年 国務総理","ko":"1971년 국무총리"},{"ja":"1980年 財産を差し押さえられる","ko":"1980년 재산 압류"},{"ja":"1990年 三党合同","ko":"1990년 3당 합당"},{"ja":"1995年 自民連をつくる","ko":"1995년 자민련 창당"},{"ja":"1998年 再び国務総理","ko":"1998년 다시 국무총리"},{"ja":"2004年 政界を退く","ko":"2004년 정계 은퇴"},{"ja":"2018年 死去","ko":"2018년 별세"}]},{"id":"chun","name":{"ja":"全斗煥","ko":"전두환"},"short":{"ja":"第11・12代大統領","ko":"제11·12대 대통령"},"role":"other","group":"g_mil","type":"partner","ending":"down","lifecycle":[{"ja":"1979年 12・12で軍を動かす","ko":"1979년 12·12로 군을 움직임"},{"ja":"1980年 大統領に","ko":"1980년 대통령"},{"ja":"1995年 逮捕","ko":"1995년 구속"},{"ja":"1996年 死刑判決、のち無期に","ko":"1996년 사형 판결, 뒤에 무기징역"}]},{"id":"roh","name":{"ja":"盧泰愚","ko":"노태우"},"short":{"ja":"第13代大統領","ko":"제13대 대통령"},"role":"other","group":"g_mil","type":"partner","ending":"down","lifecycle":[{"ja":"1979年 12・12に加わる","ko":"1979년 12·12에 가담"},{"ja":"1987年 大統領に当選","ko":"1987년 대통령 당선"},{"ja":"1990年 三党合同","ko":"1990년 3당 합당"},{"ja":"1995年 逮捕","ko":"1995년 구속"}]},{"id":"kjg","name":{"ja":"金載圭","ko":"김재규"},"short":{"ja":"中央情報部長","ko":"중앙정보부장"},"role":"other","group":"g_rest","type":"other","ending":"down","lifecycle":[{"ja":"1979年 中央情報部長として朴正煕を撃つ","ko":"1979년 중앙정보부장으로서 박정희를 쏨"},{"ja":"1980年5月 死刑","ko":"1980년 5월 사형 집행"}]}],"events":[{"id":"e1","stage":"s1","text":{"ja":"朴正煕、慶尚北道亀尾に生まれる。","ko":"박정희, 경상북도 구미에서 태어난다."},"acts":{"park":{"ja":"生まれる","ko":"출생"}},"year":{"ja":"1917年","ko":"1917년"},"f":{"park":0}},{"id":"e2","stage":"s1","text":{"ja":"金大中、全羅南道の島に生まれる。","ko":"김대중, 전라남도의 섬에서 태어난다."},"acts":{"dj":{"ja":"生まれる","ko":"출생"}},"year":{"ja":"1924年","ko":"1924년"},"f":{"dj":0}},{"id":"e3","stage":"s1","text":{"ja":"金鍾泌、忠清南道扶余に生まれる。","ko":"김종필, 충청남도 부여에서 태어난다."},"acts":{"jp":{"ja":"生まれる","ko":"출생"}},"year":{"ja":"1926年","ko":"1926년"},"f":{"jp":0}},{"id":"e4","stage":"s1","text":{"ja":"金泳三、慶尚南道巨済に生まれる。","ko":"김영삼, 경상남도 거제에서 태어난다."},"acts":{"ys":{"ja":"生まれる","ko":"출생"}},"year":{"ja":"1927年","ko":"1927년"},"f":{"ys":0}},{"id":"e5","stage":"s1","text":{"ja":"朴正煕、日本の陸軍士官学校を卒業し、満州国軍の中尉になる。","ko":"박정희, 일본 육군사관학교를 졸업하고 만주국군 중위가 된다."},"acts":{"park":{"ja":"士官学校を出て中尉に","ko":"사관학교 졸업, 중위"}},"year":{"ja":"1944年","ko":"1944년"},"f":{"park":0.2}},{"id":"e6","stage":"s1","text":{"ja":"朴正煕、軍の中の共産主義の組織にかかわった疑いで逮捕され、軍事法廷で死刑判決。のちに減刑される。","ko":"박정희, 군 내 공산주의 조직에 관여했다는 혐의로 체포되어 군사 법정에서 사형 판결. 뒤에 감형된다."},"acts":{"park":{"ja":"逮捕・死刑判決→減刑","ko":"체포·사형 판결→감형"}},"year":{"ja":"1948年","ko":"1948년"},"f":{"park":-0.5}},{"id":"e7","stage":"s1","text":{"ja":"金鍾泌、陸軍士官学校（8期）を卒業。","ko":"김종필, 육군사관학교(8기) 졸업."},"acts":{"jp":{"ja":"士官学校を出る","ko":"사관학교 졸업"}},"year":{"ja":"1949年","ko":"1949년"},"f":{"jp":0.2}},{"id":"e8","stage":"s1","text":{"ja":"金鍾泌、朴正煕の姪の朴栄玉と結婚する。","ko":"김종필, 박정희의 조카딸 박영옥과 결혼한다."},"acts":{"jp":{"ja":"朴正煕の姪と結婚","ko":"박정희의 조카딸과 결혼"},"park":{"ja":"姪が金鍾泌と結婚","ko":"조카딸이 김종필과 결혼"}},"year":{"ja":"1951年","ko":"1951년"}},{"id":"e9","stage":"s1","text":{"ja":"金泳三、国会議員に当選。当時いちばん若い議員。","ko":"김영삼, 국회의원 당선. 당시 최연소 의원."},"acts":{"ys":{"ja":"いちばん若い議員に","ko":"최연소 의원"}},"year":{"ja":"1954年","ko":"1954년"},"f":{"ys":0.4}},{"id":"e10","stage":"s1","text":{"ja":"金泳三、国会議員に再び当選（釜山）。","ko":"김영삼, 국회의원 재선(부산)."},"acts":{"ys":{"ja":"再び当選","ko":"재선"}},"year":{"ja":"1960年","ko":"1960년"},"f":{"ys":0.4}},{"id":"e11","stage":"s2","text":{"ja":"5月16日、朴正煕らが軍事クーデター。7月から国家再建最高会議の議長。金鍾泌はクーデターに加わり、中央情報部をつくって初代部長になる。金大中は補欠選挙で当選した直後で、国会はクーデターで解散。","ko":"5월 16일, 박정희 등이 군사 쿠데타. 7월부터 국가재건최고회의 의장. 김종필은 쿠데타에 가담하고 중앙정보부를 만들어 초대 부장이 된다. 김대중은 보궐선거 당선 직후였는데 국회가 쿠데타로 해산된다."},"acts":{"park":{"ja":"クーデター・最高会議議長","ko":"쿠데타·최고회의 의장"},"jp":{"ja":"中央情報部の初代部長","ko":"초대 중앙정보부장"},"dj":{"ja":"当選直後に国会解散","ko":"당선 직후 국회 해산"}},"year":{"ja":"1961年","ko":"1961년"},"f":{"park":0.7,"jp":0.7,"dj":0.2}},{"id":"e12","stage":"s2","text":{"ja":"金鍾泌、民主共和党をつくる前に外国へ出る（「自分の意思半分、人の意思半分」と言った）。","ko":"김종필, 민주공화당 창당 직전 외유에 나선다(「자의 반 타의 반」이라고 말함)."},"acts":{"jp":{"ja":"外国へ出る（自意半・他意半）","ko":"외유(자의 반 타의 반)"}},"year":{"ja":"1963年2月","ko":"1963년 2월"},"f":{"jp":-0.5}},{"id":"e13","stage":"s2","text":{"ja":"朴正煕、大統領選挙で尹潽善に約1.5％の差で勝つ。金大中・金鍾泌は国会議員に当選。","ko":"박정희, 대통령 선거에서 윤보선을 약 1.5% 차로 이긴다. 김대중·김종필은 국회의원 당선."},"acts":{"park":{"ja":"大統領に当選","ko":"대통령 당선"},"dj":{"ja":"国会議員に当選","ko":"국회의원 당선"},"jp":{"ja":"国会議員に当選（扶余）","ko":"국회의원 당선(부여)"}},"year":{"ja":"1963年","ko":"1963년"},"f":{"park":1.0,"dj":0.4,"jp":0.4}},{"id":"e14","stage":"s2","text":{"ja":"6・3事態（日韓交渉への反対運動）のあと、金鍾泌は再び外国へ出る。","ko":"6·3 사태(한일 회담 반대 운동) 뒤 김종필은 다시 외유에 나선다."},"acts":{"jp":{"ja":"再び外国へ","ko":"다시 외유"}},"year":{"ja":"1964年","ko":"1964년"},"f":{"jp":-0.5}},{"id":"e15","stage":"s2","text":{"ja":"金鍾泌、民主共和党の議長にもどる。","ko":"김종필, 민주공화당 의장으로 복귀."},"acts":{"jp":{"ja":"党の議長にもどる","ko":"당 의장 복귀"}},"year":{"ja":"1966年","ko":"1966년"},"f":{"jp":0.4}},{"id":"e16","stage":"s2","text":{"ja":"朴正煕、大統領に再選。","ko":"박정희, 대통령 재선."},"acts":{"park":{"ja":"再選","ko":"재선"}},"year":{"ja":"1967年","ko":"1967년"},"f":{"park":1.0}},{"id":"e17","stage":"s2","text":{"ja":"金泳三、三選改憲に反対したあと、3人の男に硫酸をかけられる。","ko":"김영삼, 3선 개헌에 반대한 뒤 세 남자에게 초산 테러를 당한다."},"acts":{"ys":{"ja":"硫酸で襲われる","ko":"초산 테러를 당함"}},"year":{"ja":"1969年6月","ko":"1969년 6월"},"f":{"ys":-0.7}},{"id":"e18","stage":"s2","text":{"ja":"大統領が3回続けて立候補できるように憲法を変える（三選改憲）。金大中・金泳三は反対し、金鍾泌は進める側。","ko":"대통령이 세 번 연속 출마할 수 있게 헌법을 바꾼다(3선 개헌). 김대중·김영삼은 반대, 김종필은 추진하는 쪽."},"acts":{"park":{"ja":"三選改憲","ko":"3선 개헌"},"dj":{"ja":"集会で反対を訴える","ko":"집회에서 반대"},"ys":{"ja":"反対","ko":"반대"},"jp":{"ja":"改憲を進める","ko":"개헌 추진"}},"year":{"ja":"1969年","ko":"1969년"}},{"id":"e19","stage":"s2","text":{"ja":"1971年の大統領選挙の野党候補を決める争いで、金泳三は金大中に敗れる。","ko":"1971년 대통령 선거 야당 후보 경선에서 김영삼은 김대중에게 진다."},"acts":{"ys":{"ja":"候補争いで敗れる","ko":"후보 경선 패배"},"dj":{"ja":"野党の候補になる","ko":"야당 후보가 됨"}},"f":{"ys":-0.3}},{"id":"e20","stage":"s2","text":{"ja":"大統領選挙。朴正煕が当選。金大中（新民党）は46％あまりを取って敗れる。","ko":"대통령 선거. 박정희 당선. 김대중(신민당)은 46% 남짓을 얻고 패배."},"acts":{"park":{"ja":"3回目の当選","ko":"세 번째 당선"},"dj":{"ja":"46％あまりで敗れる","ko":"46% 남짓으로 패배"}},"year":{"ja":"1971年","ko":"1971년"},"f":{"park":1.0,"dj":-0.3}},{"id":"e21","stage":"s2","text":{"ja":"金大中の車にトラックがぶつかり、けがをする（ノーベル賞の公式経歴は、命をねらわれた最初の出来事としている）。","ko":"김대중의 차를 트럭이 들이받아 다친다(노벨상 공식 약력은 생명을 노린 첫 사건으로 기록)."},"acts":{"dj":{"ja":"トラック事故でけが","ko":"트럭 사고로 부상"}},"year":{"ja":"1971年","ko":"1971년"},"f":{"dj":-0.5}},{"id":"e22","stage":"s2","text":{"ja":"金鍾泌、国務総理になる（1975年12月まで）。","ko":"김종필, 국무총리가 된다(1975년 12월까지)."},"acts":{"jp":{"ja":"国務総理","ko":"국무총리"}},"year":{"ja":"1971年","ko":"1971년"},"f":{"jp":0.7}},{"id":"e23","stage":"s3","text":{"ja":"朴正煕、国会を解散して憲法を止め、11月の国民投票で維新憲法へ。","ko":"박정희, 국회를 해산하고 헌법을 정지, 11월 국민투표로 유신 헌법으로."},"acts":{"park":{"ja":"維新体制","ko":"유신 체제"}},"year":{"ja":"1972年10月","ko":"1972년 10월"},"f":{"park":1.0}},{"id":"e24","stage":"s3","text":{"ja":"金大中、東京のホテルから中央情報部（KCIA）の要員に連れ去られ、1週間後にソウルで解放、自宅軟禁に（2007年、韓国の国家情報院は朴正煕の少なくとも黙認があったと認めた）。","ko":"김대중, 도쿄의 호텔에서 중앙정보부(KCIA) 요원에게 납치되어 1주일 뒤 서울에서 풀려나 가택 연금(2007년 한국 국가정보원은 박정희의 최소한 묵인이 있었다고 인정)."},"acts":{"dj":{"ja":"東京から連れ去られる","ko":"도쿄에서 납치됨"},"park":{"ja":"中央情報部が誘拐","ko":"중앙정보부가 납치"}},"year":{"ja":"1973年8月","ko":"1973년 8월"},"f":{"dj":-0.7}},{"id":"e25","stage":"s3","text":{"ja":"金泳三、新民党の総裁になる。","ko":"김영삼, 신민당 총재가 된다."},"acts":{"ys":{"ja":"新民党総裁","ko":"신민당 총재"}},"year":{"ja":"1974年","ko":"1974년"},"f":{"ys":0.4}},{"id":"e26","stage":"s3","text":{"ja":"朴正煕をねらった銃弾が妻の陸英修に当たり、陸英修が亡くなる。","ko":"박정희를 노린 총탄이 아내 육영수에게 맞아 육영수가 숨진다."},"acts":{"park":{"ja":"妻を亡くす","ko":"아내를 잃음"}},"year":{"ja":"1974年8月15日","ko":"1974년 8월 15일"}},{"id":"e27","stage":"s3","text":{"ja":"金鍾泌、国務総理をやめる。","ko":"김종필, 국무총리에서 물러난다."},"acts":{"jp":{"ja":"総理をやめる","ko":"총리 퇴임"}},"year":{"ja":"1975年","ko":"1975년"},"f":{"jp":0}},{"id":"e28","stage":"s3","text":{"ja":"金大中、「民主救国宣言」（3・1民主宣言）に加わって投獄される（1978年12月まで）。","ko":"김대중, 3·1 민주구국선언에 참여해 투옥된다(1978년 12월까지)."},"acts":{"dj":{"ja":"宣言に加わり投獄","ko":"선언 참여로 투옥"}},"year":{"ja":"1976年3月","ko":"1976년 3월"},"f":{"dj":-0.7}},{"id":"e29","stage":"s3","text":{"ja":"金大中、刑務所を出て自宅軟禁に。","ko":"김대중, 출소해 가택 연금으로."},"acts":{"dj":{"ja":"出所・自宅軟禁","ko":"출소·가택 연금"}},"year":{"ja":"1978年12月","ko":"1978년 12월"},"f":{"dj":-0.5}},{"id":"e30","stage":"s3","text":{"ja":"金泳三、ニューヨーク・タイムズのインタビューで朴政権を批判したあと、国会から除名される。10月16日から釜山・馬山で抗議（釜馬抗争）。","ko":"김영삼, 뉴욕타임스 인터뷰에서 박 정권을 비판한 뒤 국회에서 제명된다. 10월 16일부터 부산·마산에서 항의(부마 항쟁)."},"acts":{"ys":{"ja":"国会から除名","ko":"국회에서 제명"},"park":{"ja":"除名のあと釜馬抗争","ko":"제명 뒤 부마 항쟁"}},"year":{"ja":"1979年10月4日","ko":"1979년 10월 4일"},"f":{"ys":-0.5}},{"id":"e31","stage":"s3","text":{"ja":"朴正煕、宴会の席で中央情報部長の金載圭に撃たれて亡くなる。","ko":"박정희, 연회 자리에서 중앙정보부장 김재규에게 총격을 받아 숨진다."},"acts":{"park":{"ja":"撃たれて死去","ko":"총격으로 사망"},"kjg":{"ja":"朴正煕を撃つ","ko":"박정희를 쏨"}},"year":{"ja":"1979年10月26日","ko":"1979년 10월 26일"},"f":{"park":-1.0}},{"id":"e32","stage":"s4","text":{"ja":"全斗煥が戒厳司令官を逮捕し、盧泰愚は前線から部隊をソウルへ動かす（12・12）。","ko":"전두환이 계엄사령관을 체포하고, 노태우는 전방 부대를 서울로 움직인다(12·12)."},"acts":{"chun":{"ja":"戒厳司令官を逮捕","ko":"계엄사령관 체포"},"roh":{"ja":"部隊をソウルへ","ko":"부대를 서울로"}},"year":{"ja":"1979年12月12日","ko":"1979년 12월 12일"}},{"id":"e33","stage":"s4","text":{"ja":"金大中、赦免され権利がもどる。","ko":"김대중, 사면·복권된다."},"acts":{"dj":{"ja":"権利がもどる","ko":"복권"}},"year":{"ja":"1980年2月","ko":"1980년 2월"},"f":{"dj":0.2}},{"id":"e34","stage":"s4","text":{"ja":"5月17日の措置。金大中は戒厳司令部に逮捕。金鍾泌は「権力型の不正蓄財者」とされ財産を差し押さえられ、のちアメリカへ。金泳三は1985年まで政治活動を禁じられる。","ko":"5·17 조치. 김대중은 계엄사령부에 체포. 김종필은 「권력형 부정축재자」로 지목되어 재산을 압류당하고 뒤에 미국으로. 김영삼은 1985년까지 정치 활동을 금지당한다."},"acts":{"dj":{"ja":"逮捕","ko":"체포"},"jp":{"ja":"財産差し押さえ","ko":"재산 압류"},"ys":{"ja":"政治活動を禁じられる","ko":"정치 활동 금지"},"chun":{"ja":"政権をにぎる","ko":"권력 장악"}},"year":{"ja":"1980年5月","ko":"1980년 5월"},"f":{"dj":-0.7,"jp":-0.5,"ys":-0.5}},{"id":"e35","stage":"s4","text":{"ja":"朴正煕を撃った金載圭の死刑が執行される。","ko":"박정희를 쏜 김재규의 사형이 집행된다."},"acts":{"kjg":{"ja":"死刑","ko":"사형 집행"}},"year":{"ja":"1980年5月","ko":"1980년 5월"}},{"id":"e36","stage":"s4","text":{"ja":"全斗煥、大統領になる。","ko":"전두환, 대통령이 된다."},"acts":{"chun":{"ja":"大統領に","ko":"대통령 취임"}},"year":{"ja":"1980年9月1日","ko":"1980년 9월 1일"}},{"id":"e37","stage":"s4","text":{"ja":"金大中、軍法会議で死刑判決（1981年1月に無期懲役へ、のち20年へ）。","ko":"김대중, 군법회의에서 사형 판결(1981년 1월 무기징역으로, 뒤에 20년으로)."},"acts":{"dj":{"ja":"死刑判決","ko":"사형 판결"},"chun":{"ja":"死刑を無期に変える","ko":"사형을 무기로 감형"}},"year":{"ja":"1980年","ko":"1980년"},"f":{"dj":-0.9}},{"id":"e38","stage":"s4","text":{"ja":"金大中、刑の執行が止められ、治療のためアメリカへ（亡命生活）。","ko":"김대중, 형 집행 정지로 치료를 위해 미국으로(망명 생활)."},"acts":{"dj":{"ja":"アメリカへ","ko":"미국으로"}},"year":{"ja":"1982年12月","ko":"1982년 12월"},"f":{"dj":-0.5}},{"id":"e39","stage":"s4","text":{"ja":"金泳三、光州の出来事から3年の日に合わせ、捕まった野党政治家の解放を求めてハンガーストライキ。","ko":"김영삼, 광주 3주기에 맞춰 구속된 야당 정치인 석방을 요구하며 단식 투쟁."},"acts":{"ys":{"ja":"ハンガーストライキ","ko":"단식 투쟁"}},"year":{"ja":"1983年5月","ko":"1983년 5월"},"f":{"ys":-0.5}},{"id":"e40","stage":"s4","text":{"ja":"金大中、帰国して空港で止められ、自宅軟禁に。3月、金泳三とともに民主化推進協議会の共同議長になる。","ko":"김대중, 귀국 후 공항에서 붙잡혀 가택 연금. 3월, 김영삼과 함께 민주화추진협의회 공동의장이 된다."},"acts":{"dj":{"ja":"帰国・自宅軟禁、民推協","ko":"귀국·가택 연금, 민추협"},"ys":{"ja":"金大中と民推協","ko":"김대중과 민추협"}},"year":{"ja":"1985年2月","ko":"1985년 2월"},"f":{"dj":-0.5,"ys":0.2}},{"id":"e41","stage":"s4","text":{"ja":"金鍾泌、アメリカから帰国する。","ko":"김종필, 미국에서 귀국한다."},"acts":{"jp":{"ja":"帰国","ko":"귀국"}},"year":{"ja":"1986年","ko":"1986년"},"f":{"jp":0}},{"id":"e42","stage":"s5","text":{"ja":"金大中・金泳三、統一民主党をつくる。","ko":"김대중·김영삼, 통일민주당을 만든다."},"acts":{"dj":{"ja":"金泳三と新党","ko":"김영삼과 신당"},"ys":{"ja":"金大中と新党","ko":"김대중과 신당"}},"year":{"ja":"1987年4月","ko":"1987년 4월"},"f":{"ys":0.4}},{"id":"e43","stage":"s5","text":{"ja":"金大中、残っていた罪がなくなり、権利がすべてもどる。","ko":"김대중, 남은 혐의가 풀리고 권리가 모두 회복된다."},"acts":{"dj":{"ja":"権利が回復","ko":"권리 회복"}},"year":{"ja":"1987年6月","ko":"1987년 6월"},"f":{"dj":0.2}},{"id":"e44","stage":"s5","text":{"ja":"大統領選挙。盧泰愚36.64％、金泳三28.04％、金大中27.05％、金鍾泌8.07％。野党の票が分かれ、盧泰愚が当選。","ko":"대통령 선거. 노태우 36.64%, 김영삼 28.04%, 김대중 27.05%, 김종필 8.07%. 야당 표가 갈려 노태우 당선."},"acts":{"roh":{"ja":"当選","ko":"당선"},"ys":{"ja":"2位で敗れる","ko":"2위로 패배"},"dj":{"ja":"3位で敗れる","ko":"3위로 패배"},"jp":{"ja":"4位で敗れる","ko":"4위로 패배"}},"year":{"ja":"1987年12月16日","ko":"1987년 12월 16일"},"f":{"ys":-0.3,"dj":-0.3,"jp":-0.3}},{"id":"e45","stage":"s5","text":{"ja":"三党合同。盧泰愚の民主正義党、金泳三の統一民主党、金鍾泌の新民主共和党が一つになり、民主自由党ができる。","ko":"3당 합당. 노태우의 민주정의당, 김영삼의 통일민주당, 김종필의 신민주공화당이 합쳐 민주자유당이 된다."},"acts":{"roh":{"ja":"三党合同","ko":"3당 합당"},"ys":{"ja":"三党合同","ko":"3당 합당"},"jp":{"ja":"三党合同","ko":"3당 합당"}},"year":{"ja":"1990年1月","ko":"1990년 1월"},"f":{"ys":0.4,"jp":0.4}},{"id":"e46","stage":"s5","text":{"ja":"大統領選挙。金泳三が当選し、金大中は敗れて政界引退を表明。金鍾泌は金泳三の当選を助けた。","ko":"대통령 선거. 김영삼이 당선되고, 김대중은 패배 후 정계 은퇴를 선언. 김종필은 김영삼의 당선을 도왔다."},"acts":{"ys":{"ja":"大統領に当選","ko":"대통령 당선"},"dj":{"ja":"敗れて引退を表明","ko":"패배·은퇴 선언"},"jp":{"ja":"金泳三を助ける","ko":"김영삼을 도움"}},"year":{"ja":"1992年12月","ko":"1992년 12월"},"f":{"ys":1.0,"dj":-0.3}},{"id":"e47","stage":"s6","text":{"ja":"金泳三、大統領に就任（30年あまりぶりの文民大統領）。8月に金融実名制。","ko":"김영삼, 대통령 취임(30여 년 만의 문민 대통령). 8월 금융실명제."},"acts":{"ys":{"ja":"就任・金融実名制","ko":"취임·금융실명제"}},"year":{"ja":"1993年2月25日","ko":"1993년 2월 25일"},"f":{"ys":1.0}},{"id":"e48","stage":"s6","text":{"ja":"金鍾泌、民主自由党を出て（2月）、自由民主連合（自民連）をつくる（3月30日）。","ko":"김종필, 민주자유당을 탈당하고(2월) 자유민주연합(자민련)을 창당(3월 30일)."},"acts":{"jp":{"ja":"自民連をつくる","ko":"자민련 창당"},"ys":{"ja":"金鍾泌が党を出る","ko":"김종필 탈당"}},"year":{"ja":"1995年","ko":"1995년"},"f":{"jp":0.4}},{"id":"e49","stage":"s6","text":{"ja":"金大中、政界にもどり、新政治国民会議をつくる（9月）。","ko":"김대중, 정계 복귀 후 새정치국민회의 창당(9월)."},"acts":{"dj":{"ja":"政界にもどり新党","ko":"정계 복귀·신당"}},"year":{"ja":"1995年7月","ko":"1995년 7월"},"f":{"dj":0.4}},{"id":"e50","stage":"s6","text":{"ja":"金泳三政権のもとで、盧泰愚（11月）と全斗煥（12月）が逮捕される。1996年、全斗煥に死刑判決（のち無期）。1997年12月、金泳三が2人を特別赦免。","ko":"김영삼 정권 아래 노태우(11월)와 전두환(12월)이 구속된다. 1996년 전두환에게 사형 판결(뒤에 무기). 1997년 12월 김영삼이 두 사람을 특별사면."},"acts":{"ys":{"ja":"前の大統領2人の逮捕→赦免","ko":"전직 대통령 2명 구속→사면"},"chun":{"ja":"逮捕・死刑判決→赦免","ko":"구속·사형 판결→사면"},"roh":{"ja":"逮捕→赦免","ko":"구속→사면"}},"year":{"ja":"1995年","ko":"1995년"},"f":{"ys":1.0}},{"id":"e51","stage":"s6","text":{"ja":"金大中と金鍾泌が候補を一本化する合意（DJP連合）。","ko":"김대중과 김종필이 후보 단일화 합의(DJP 연합)."},"acts":{"dj":{"ja":"金鍾泌と連合","ko":"김종필과 연합"},"jp":{"ja":"金大中と連合","ko":"김대중과 연합"}},"year":{"ja":"1997年11月3日","ko":"1997년 11월 3일"},"f":{"jp":0.4}},{"id":"e52","stage":"s6","text":{"ja":"通貨危機。政府がIMFに救済を申し入れ、12月3日にIMFが支援に合意。金泳三の次男も汚職事件で逮捕されていた。","ko":"외환 위기. 정부가 IMF에 구제 금융을 신청하고 12월 3일 IMF가 지원에 합의. 김영삼의 차남도 비리 사건으로 구속되어 있었다."},"acts":{"ys":{"ja":"通貨危機・IMF","ko":"외환 위기·IMF"}},"year":{"ja":"1997年11〜12月","ko":"1997년 11~12월"}},{"id":"e53","stage":"s6","text":{"ja":"金大中、40.3％で大統領に当選。与党から野党へ、はじめての政権交代。","ko":"김대중, 40.3%로 대통령 당선. 여당에서 야당으로 첫 정권 교체."},"acts":{"dj":{"ja":"大統領に当選","ko":"대통령 당선"}},"year":{"ja":"1997年12月","ko":"1997년 12월"},"f":{"dj":1.0}},{"id":"e54","stage":"s6","text":{"ja":"金泳三が任期を終え、金大中が大統領に就任。金鍾泌は国務総理（3月から代行、8月から正式に、2000年1月まで）。","ko":"김영삼이 임기를 마치고 김대중이 대통령 취임. 김종필은 국무총리(3월부터 서리, 8월부터 정식, 2000년 1월까지)."},"acts":{"ys":{"ja":"任期を終える","ko":"임기 종료"},"dj":{"ja":"就任","ko":"취임"},"jp":{"ja":"国務総理","ko":"국무총리"}},"year":{"ja":"1998年2月25日","ko":"1998년 2월 25일"},"f":{"ys":0,"dj":1.0,"jp":0.7}},{"id":"e55","stage":"s6","text":{"ja":"金鍾泌、国務総理をやめる（1月）。","ko":"김종필, 국무총리에서 물러난다(1월)."},"acts":{"jp":{"ja":"総理をやめる","ko":"총리 퇴임"}},"year":{"ja":"2000年","ko":"2000년"},"f":{"jp":0.4}},{"id":"e56","stage":"s6","text":{"ja":"金大中、平壌で金正日と南北共同宣言。12月、ノーベル平和賞。","ko":"김대중, 평양에서 김정일과 남북 공동선언. 12월 노벨 평화상."},"acts":{"dj":{"ja":"南北首脳会談・ノーベル平和賞","ko":"남북 정상회담·노벨 평화상"}},"year":{"ja":"2000年6月15日","ko":"2000년 6월 15일"},"f":{"dj":1.0}},{"id":"e57","stage":"s6","text":{"ja":"自民連が林東源統一部長官の解任案に賛成し、DJP連合が終わる。","ko":"자민련이 임동원 통일부 장관 해임안에 찬성해 DJP 연합이 끝난다."},"acts":{"jp":{"ja":"連合を終える","ko":"연합 파기"},"dj":{"ja":"連合が終わる","ko":"연합 종료"}},"year":{"ja":"2001年9月3日","ko":"2001년 9월 3일"}},{"id":"e58","stage":"s6","text":{"ja":"金大中、大統領の任期を終える。","ko":"김대중, 대통령 임기를 마친다."},"acts":{"dj":{"ja":"任期を終える","ko":"임기 종료"}},"year":{"ja":"2003年2月","ko":"2003년 2월"},"f":{"dj":0}},{"id":"e59","stage":"s7","text":{"ja":"総選挙で自民連の議席が減り、金鍾泌は落選。政界引退を表明。","ko":"총선에서 자민련 의석이 줄고 김종필은 낙선. 정계 은퇴 선언."},"acts":{"jp":{"ja":"落選・引退","ko":"낙선·은퇴"}},"year":{"ja":"2004年4月15日","ko":"2004년 4월 15일"},"f":{"jp":-0.3}},{"id":"e60","stage":"s7","text":{"ja":"金大中が亡くなる。その8日前、金泳三が病院に見舞いに行った。","ko":"김대중 별세. 그 8일 전 김영삼이 병문안을 갔다."},"acts":{"dj":{"ja":"死去","ko":"별세"},"ys":{"ja":"病院に見舞う","ko":"병문안"}},"year":{"ja":"2009年8月18日","ko":"2009년 8월 18일"}},{"id":"e61","stage":"s7","text":{"ja":"金泳三が亡くなる（87歳）。","ko":"김영삼 별세(87세)."},"acts":{"ys":{"ja":"死去","ko":"별세"}},"year":{"ja":"2015年11月22日","ko":"2015년 11월 22일"}},{"id":"e62","stage":"s7","text":{"ja":"金鍾泌が亡くなる（92歳）。","ko":"김종필 별세(92세)."},"acts":{"jp":{"ja":"死去","ko":"별세"}},"year":{"ja":"2018年6月23日","ko":"2018년 6월 23일"}}],"actions":[{"from":"park","to":"jp","label":{"ja":"親せき・クーデターの仲間","ko":"친척·쿠데타 동지"},"kind":"bond"},{"from":"park","to":"dj","label":{"ja":"1971年 大統領選で争う","ko":"1971년 대선에서 겨룸"},"kind":"word"},{"from":"park","to":"dj","label":{"ja":"1973年 中央情報部が誘拐","ko":"1973년 중앙정보부가 납치"},"kind":"harm"},{"from":"park","to":"ys","label":{"ja":"1979年 国会から除名","ko":"1979년 국회 제명"},"kind":"harm"},{"from":"kjg","to":"park","label":{"ja":"1979年 撃つ","ko":"1979년 총격"},"kind":"harm"},{"from":"chun","to":"dj","label":{"ja":"1980年 逮捕・死刑判決","ko":"1980년 체포·사형 판결"},"kind":"harm"},{"from":"chun","to":"jp","label":{"ja":"1980年 財産差し押さえ","ko":"1980년 재산 압류"},"kind":"harm"},{"from":"chun","to":"ys","label":{"ja":"1980年 政治活動禁止","ko":"1980년 정치 활동 금지"},"kind":"harm"},{"from":"ys","to":"dj","label":{"ja":"1985年 民推協をともに","ko":"1985년 민추협 함께"},"kind":"bond"},{"from":"dj","to":"ys","label":{"ja":"1987年 別々に立候補","ko":"1987년 각자 출마"},"kind":"word"},{"from":"ys","to":"roh","label":{"ja":"1990年 三党合同","ko":"1990년 3당 합당"},"kind":"bond"},{"from":"jp","to":"ys","label":{"ja":"1990年 三党合同・1992年当選を助ける","ko":"1990년 3당 합당·1992년 당선을 도움"},"kind":"bond"},{"from":"ys","to":"chun","label":{"ja":"1995年 逮捕→1997年 赦免","ko":"1995년 구속→1997년 사면"},"kind":"harm"},{"from":"jp","to":"dj","label":{"ja":"1997年 DJP連合","ko":"1997년 DJP 연합"},"kind":"bond"},{"from":"dj","to":"jp","label":{"ja":"1998年 国務総理に","ko":"1998년 국무총리로"},"kind":"thing"},{"from":"jp","to":"dj","label":{"ja":"2001年 連合を終える","ko":"2001년 연합 파기"},"kind":"word"}],"relations":[{"a":"park","b":"jp","label":{"ja":"親せき（金鍾泌の妻が朴正煕の姪）・1961年クーデターと政権づくり","ko":"친척(김종필의 아내가 박정희의 조카딸)·1961년 쿠데타와 정권 만들기"},"kind":"family"},{"a":"park","b":"dj","label":{"ja":"1971年 大統領選で争う・1973年 誘拐","ko":"1971년 대선 경쟁·1973년 납치"},"kind":"love"},{"a":"park","b":"ys","label":{"ja":"1979年 国会から除名","ko":"1979년 국회 제명"},"kind":"love"},{"a":"park","b":"kjg","label":{"ja":"部下の中央情報部長に撃たれる","ko":"부하인 중앙정보부장에게 총격"},"kind":"love"},{"a":"dj","b":"ys","label":{"ja":"民主化運動で協力（1985〜87年）→1987・1992年 大統領選で争う","ko":"민주화 운동에서 협력(1985~87년)→1987·1992년 대선 경쟁"},"kind":"family","cut":true},{"a":"ys","b":"jp","label":{"ja":"1990年 三党合同→1995年 金鍾泌が離党","ko":"1990년 3당 합당→1995년 김종필 탈당"},"kind":"family","cut":true},{"a":"ys","b":"roh","label":{"ja":"1990年 三党合同","ko":"1990년 3당 합당"},"kind":"family"},{"a":"jp","b":"roh","label":{"ja":"1990年 三党合同","ko":"1990년 3당 합당"},"kind":"family"},{"a":"dj","b":"jp","label":{"ja":"1997年 DJP連合→2001年に終わる","ko":"1997년 DJP 연합→2001년 종료"},"kind":"family","cut":true},{"a":"dj","b":"roh","label":{"ja":"1987年 大統領選で争う","ko":"1987년 대선 경쟁"},"kind":"love"},{"a":"chun","b":"dj","label":{"ja":"1980年 逮捕・死刑判決","ko":"1980년 체포·사형 판결"},"kind":"love"},{"a":"chun","b":"jp","label":{"ja":"1980年 財産差し押さえ","ko":"1980년 재산 압류"},"kind":"love"},{"a":"chun","b":"ys","label":{"ja":"1980年 政治活動禁止／1995年 金泳三政権で逮捕","ko":"1980년 정치 활동 금지/1995년 김영삼 정권에서 구속"},"kind":"love"},{"a":"chun","b":"roh","label":{"ja":"1979年 12・12をともに・1988年 政権を引き継ぐ","ko":"1979년 12·12 함께·1988년 정권 인계"},"kind":"family"}],"unverified":[{"ja":"金大中の死刑判決の月は、出典で分かれる（The Korea Times＝1980年9月17日、ノーベル財団＝1980年11月）。図では「1980年」だけにした。","ko":"김대중의 사형 판결 달은 출처마다 다르다(코리아타임스=1980년 9월 17일, 노벨재단=1980년 11월). 도해에는 「1980년」만 넣었다."},{"ja":"金泳三のハンガーストライキの日数は、出典で分かれる（Wikipedia＝21日、Korea JoongAng Daily＝23日）。日数は入れていない。","ko":"김영삼의 단식 일수는 출처마다 다르다(Wikipedia=21일, 코리아중앙데일리=23일). 일수는 넣지 않았다."},{"ja":"金泳三が1954年に当選したときの年齢は、出典で25歳と26歳に分かれる。「当時いちばん若い議員」とだけ書いた。","ko":"김영삼이 1954년에 당선됐을 때의 나이는 출처마다 25세와 26세로 갈린다. 「당시 최연소 의원」이라고만 썼다."},{"ja":"1971年の大統領選の野党候補争いがあった年（1970年か1971年か）は確かめきれていないので、年を入れていない。","ko":"1971년 대선 야당 후보 경선이 있었던 해(1970년인지 1971년인지)는 확인하지 못해 연도를 넣지 않았다."},{"ja":"中央情報部ができた日は、出典で分かれる（Wikipedia＝金鍾泌の部長就任1961年5月20日、ソウル新聞＝創設6月10日）。年だけにした。","ko":"중앙정보부 창설일은 출처마다 다르다(Wikipedia=김종필 부장 취임 1961년 5월 20일, 서울신문=창설 6월 10일). 연도만 넣었다."},{"ja":"1980年に金鍾泌が連行されたかどうか、アメリカへ行った月は確かめきれていない。「財産を差し押さえられ、のちアメリカへ」とだけ書いた。","ko":"1980년 김종필이 연행되었는지, 미국에 간 달은 확인하지 못했다. 「재산을 압류당하고 뒤에 미국으로」라고만 썼다."},{"ja":"1971年のトラック事故が命をねらったものだったかどうかは、ノーベル財団の経歴（本人側の記録）にあるだけで、ほかの出典では確かめていない。","ko":"1971년 트럭 사고가 생명을 노린 것이었는지는 노벨재단 약력(본인 측 기록)에만 있고, 다른 출처로는 확인하지 않았다."},{"ja":"4人の生まれた月日は、出典によって書き方がちがうことがあるので入れず、年だけにした。","ko":"네 사람의 생일은 출처마다 표기가 다를 수 있어 넣지 않고 연도만 넣었다."}],"notes":[{"ja":"吉凶グラフの点の決め方：大統領に当選・在任＝＋1、国務総理・中央情報部長・最高会議議長＝＋0.7、国会議員当選・党の代表・新党＝＋0.4、その他の前進（士官学校卒業・復権など）＝＋0.2、任期を終える・ふつう＝0、選挙で落ちる・政界を退く＝−0.3、国会から除名・政治活動禁止・外国へ出る・財産差し押さえ・自宅軟禁・減刑＝−0.5、誘拐・襲撃・投獄・逮捕＝−0.7、死刑判決＝−0.9、暗殺＝−1。","ko":"길흉 그래프 점수 기준: 대통령 당선·재임=+1, 국무총리·중앙정보부장·최고회의 의장=+0.7, 국회의원 당선·당 대표·신당=+0.4, 그 밖의 전진(사관학교 졸업·복권 등)=+0.2, 임기 종료·보통=0, 낙선·정계 은퇴=−0.3, 국회 제명·정치 활동 금지·외유·재산 압류·가택 연금·감형=−0.5, 납치·테러·투옥·체포=−0.7, 사형 판결=−0.9, 암살=−1."},{"ja":"4人とも「下がって終わる」になるのは、最後に公職を離れたから（任期を終える・落選・暗殺）。人物のよしあしの評価ではない。","ko":"네 사람 모두 「내려가며 끝남」이 되는 것은 마지막에 공직을 떠났기 때문(임기 종료·낙선·암살). 인물의 좋고 나쁨에 대한 평가가 아니다."},{"ja":"4人はみな赤（比べる4人）の箱。グループは「出発したところ」で分けた。金泳三は1990年に与党側へ、金鍾泌は1995年に別の党へ移った。","ko":"네 사람은 모두 빨간(비교할 네 사람) 상자. 그룹은 「출발한 곳」으로 나눴다. 김영삼은 1990년에 여당 쪽으로, 김종필은 1995년에 다른 당으로 옮겼다."},{"ja":"金鍾泌は大統領にはなっていない。国務総理を2回（1971〜75年、1998〜2000年）つとめた。","ko":"김종필은 대통령이 되지 않았다. 국무총리를 두 번(1971~75년, 1998~2000년) 지냈다."},{"ja":"1990年の三党合同は盧泰愚・金泳三・金鍾泌。金大中は入っていない。1997年に金大中と組んだ（DJP連合）のは金鍾泌。","ko":"1990년 3당 합당은 노태우·김영삼·김종필. 김대중은 들어가지 않았다. 1997년에 김대중과 손잡은 것(DJP 연합)은 김종필."},{"ja":"朴正煕を撃ったのは、部下の中央情報部長・金載圭（1979年10月26日）。全斗煥ではない。","ko":"박정희를 쏜 것은 부하인 중앙정보부장 김재규(1979년 10월 26일). 전두환이 아니다."},{"ja":"金大中が連れ去られたのは1973年8月、東京のホテルから。1980年の死刑判決とは別の出来事。","ko":"김대중이 납치된 것은 1973년 8월, 도쿄의 호텔에서. 1980년 사형 판결과는 별개의 사건."},{"ja":"全斗煥・盧泰愚を逮捕したのは1995年、金泳三が大統領のとき。1997年12月に特別赦免したのも金泳三。","ko":"전두환·노태우가 구속된 것은 1995년, 김영삼 대통령 때. 1997년 12월 특별사면한 것도 김영삼."}],"d9note":{"ja":"年の順。月日は出典にあるときだけ","ko":"연도순. 날짜는 출처에 있을 때만"},"ui":{"ja":{"legend":[["hero","比べる4人"],["partner","ほかの大統領"],["group","まとまり"],["unk","未確認(?)"],["other","そのほか"]],"of":{"hero":"4人","partner":"ほかの大統領","group":"まとまり","other":"そのほか"},"d1":"出発したところごとに人をまとめた図（あとで党を移った人もいる）","d2":"{0}の歩み（時代ごと）","d2s":"{0}の歩み（出来事ごと）","d4k":{"feeling":"思い","word":"ことば・選挙","thing":"地位","harm":"害・弾圧","bond":"協力"},"d5end":{"up":"上がって終わる","down":"下がって終わる（公職を離れた）","unknown":"その後はわからない（?）"},"d7base":"韓国の現代政治の人々","d7m":"時代を生きる()","d9":"年の順（年や月日は出典にあるものだけ）","d10":"{0}が得た地位・失った地位の形のイメージ（実際の量ではない）","g1":"吉（当選・就任）","gm":"凶（投獄・死刑判決など）","gnote":"線の高さは、「まちがえやすいところ」の決め方で出来事を点に置きかえたイメージ。人物のよしあしの評価ではない。","d12":"だれとだれが、どんな間柄かを線で結んだ図。線の上の番号は、下の一覧の番号です。","d12k":{"family":"協力（同じ党・連合・政権づくり）","love":"対立（選挙で争う・逮捕・除名など）","other":"親せき・そのほか"},"d12cut":"点線＝あとで切れた協力","d12ratio":"線の種類の比（協力：対立：親せき・そのほか）＝{0}対{1}対{2}"},"ko":{"legend":[["hero","비교할 네 사람"],["partner","다른 대통령"],["group","묶음"],["unk","미확인(?)"],["other","그 밖"]],"of":{"hero":"네 사람","partner":"다른 대통령","group":"묶음","other":"그 밖"},"d1":"출발한 곳별로 인물을 묶은 그림(뒤에 당을 옮긴 사람도 있음)","d2":"{0}의 발자취(시대별)","d2s":"{0}의 발자취(사건별)","d4k":{"feeling":"마음","word":"말·선거","thing":"지위","harm":"해·탄압","bond":"협력"},"d5end":{"up":"올라가며 끝남","down":"내려가며 끝남(공직을 떠남)","unknown":"그 뒤는 알 수 없음(?)"},"d7base":"한국 현대 정치의 사람들","d7m":"시대를 산다()","d9":"연도순(연도·날짜는 출처에 있는 것만)","d10":"{0}가 얻은 지위·잃은 지위의 모양 이미지(실제 양이 아님)","g1":"길(당선·취임)","gm":"흉(투옥·사형 판결 등)","gnote":"선의 높이는 「헷갈리기 쉬운 곳」의 기준으로 사건을 점수로 바꾼 이미지. 인물의 좋고 나쁨에 대한 평가가 아니다.","d12":"누구와 누가 어떤 사이인지 선으로 이은 그림. 선 위의 번호는 아래 목록의 번호입니다.","d12k":{"family":"협력(같은 당·연합·정권 만들기)","love":"대립(선거 경쟁·체포·제명 등)","other":"친척·그 밖"},"d12cut":"점선 = 뒤에 끊어진 협력","d12ratio":"선 종류의 비(협력:대립:친척·그 밖) = {0}대{1}대{2}"}}},"psample":{"mode":"paper","title":{"ja":"見本：「アフマド王子と妖精パリ・バヌー」の出どころと話の型","ko":"견본: 「아흐마드 왕자와 요정 파리바누」의 출처와 이야기 유형"},"author":{"ja":"論文のかわりに、英語版ウィキペディアの記事で作った見本","ko":"논문 대신 영어판 위키백과 기사로 만든 견본"},"note":{"ja":"記事に書いてあることだけを図にした","ko":"기사에 적힌 것만 도해로 만듦"},"source":[{"label":{"ja":"英語版ウィキペディア「Ahmed and Paribanou」","ko":"영어판 위키백과 「Ahmed and Paribanou」"},"url":"https://en.wikipedia.org/wiki/Ahmed_and_Paribanou"}],"groups":[{"id":"g_text","name":{"ja":"話と本","ko":"이야기와 책"}},{"id":"g_type","name":{"ja":"話の型（ATU）","ko":"이야기 유형(ATU)"}},{"id":"g_sch","name":{"ja":"研究者","ko":"연구자"}},{"id":"g_after","name":{"ja":"あとの作品","ko":"후대 작품"}}],"characters":[{"id":"tale","name":{"ja":"アフマド王子と妖精パリ・バヌー","ko":"아흐마드 왕자와 요정 파리바누"},"short":{"ja":"中心の話","ko":"중심 이야기"},"role":"main","group":"g_text","type":"hero"},{"id":"galland","name":{"ja":"ガラン","ko":"갈랑"},"short":{"ja":"千一夜物語の訳者","ko":"천일야화 번역자"},"role":"main","group":"g_text","type":"partner"},{"id":"diyab","name":{"ja":"ハンナ・ディヤーブ","ko":"한나 디야브"},"short":{"ja":"話の出どころ","ko":"이야기의 출처"},"role":"main","group":"g_text","type":"partner"},{"id":"orig","name":{"ja":"ペルシア・インドの原典","ko":"페르시아·인도의 원전"},"short":{"ja":"見つかっていない","ko":"발견되지 않음"},"role":"other","group":"g_text","type":"unk","ending":"unknown"},{"id":"oral","name":{"ja":"あとの口伝えの話","ko":"후대의 구전 이야기"},"short":{"ja":"あとで集められた","ko":"나중에 채록됨"},"role":"other","group":"g_text","type":"other"},{"id":"atu653a","name":{"ja":"ATU 653A","ko":"ATU 653A"},"short":{"ja":"いちばん珍しい物","ko":"가장 진귀한 물건"},"role":"other","group":"g_type","type":"other"},{"id":"atu465","name":{"ja":"ATU 465","ko":"ATU 465"},"short":{"ja":"美しい妻ゆえの迫害","ko":"아름다운 아내 때문의 박해"},"role":"other","group":"g_type","type":"other"},{"id":"marzolph","name":{"ja":"Marzolph","ko":"Marzolph"},"short":{"ja":"2004・2020など","ko":"2004·2020 등"},"role":"main","group":"g_sch","type":"other"},{"id":"bottigheimer","name":{"ja":"Bottigheimer","ko":"Bottigheimer"},"role":"other","group":"g_sch","type":"other"},{"id":"leeuwen","name":{"ja":"van Leeuwen","ko":"van Leeuwen"},"short":{"ja":"2004","ko":"2004"},"role":"other","group":"g_sch","type":"other"},{"id":"reiniger","name":{"ja":"ライニガーの映画","ko":"라이니거의 영화"},"short":{"ja":"1926年","ko":"1926년"},"role":"other","group":"g_after","type":"other"}],"relations":[{"a":"galland","b":"tale","label":{"ja":"ガランの千一夜物語に入った話","ko":"갈랑의 천일야화에 들어간 이야기"},"kind":"same"},{"a":"galland","b":"diyab","label":{"ja":"ガランが話を聞き取った","ko":"갈랑이 이야기를 채록함"},"kind":"other"},{"a":"marzolph","b":"diyab","label":{"ja":"出どころはディヤーブとする","ko":"출처를 디야브로 봄"},"kind":"judge"},{"a":"bottigheimer","b":"diyab","label":{"ja":"出どころはディヤーブとする","ko":"출처를 디야브로 봄"},"kind":"judge"},{"a":"tale","b":"orig","label":{"ja":"原典は見つかっていない","ko":"원전은 발견되지 않음"},"kind":"other","cut":true},{"a":"leeuwen","b":"tale","label":{"ja":"「みなしご話」の一つ（Marzolphと共著 2004）","ko":"「고아 이야기」의 하나(Marzolph와 공저 2004)"},"kind":"judge"},{"a":"tale","b":"atu653a","label":{"ja":"この型に入る","ko":"이 유형에 듦"},"kind":"same"},{"a":"tale","b":"atu465","label":{"ja":"この型にも入る","ko":"이 유형에도 듦"},"kind":"same"},{"a":"marzolph","b":"tale","label":{"ja":"653Aと465の組み合わせとする（2020）","ko":"653A와 465의 결합으로 봄(2020)"},"kind":"judge"},{"a":"marzolph","b":"oral","label":{"ja":"ガランの訳から生まれたとする（2020）","ko":"갈랑의 번역에서 나왔다고 봄(2020)"},"kind":"judge"},{"a":"oral","b":"galland","label":{"ja":"ガランの訳がもと","ko":"갈랑의 번역이 바탕"},"kind":"same"},{"a":"reiniger","b":"tale","label":{"ja":"影絵の映画にした","ko":"그림자 영화로 만듦"},"kind":"other"}],"unverified":[{"ja":"これは論文ではなく、百科事典の記事を論文のかわりに使った見本です。","ko":"이것은 논문이 아니라 백과사전 기사를 논문 대신 쓴 견본입니다."},{"ja":"ガラン版が出た年や、ディヤーブの日記のことは、この記事に書かれていないので入れていません。","ko":"갈랑판의 출판 연도나 디야브의 일기는 이 기사에 적혀 있지 않아 넣지 않았습니다."},{"ja":"あとの口伝えの話が、どの国のどの話かは、記事に書かれていないので入れていません。","ko":"후대 구전 이야기가 어느 나라의 어떤 이야기인지는 기사에 적혀 있지 않아 넣지 않았습니다."}],"notes":[{"ja":"話の型は、ATU 653Aか465のどちらか一つではなく、二つの組み合わせ。","ko":"이야기 유형은 ATU 653A나 465 중 하나가 아니라 둘의 결합."},{"ja":"原典は「ない」と決まったのではなく「見つかっていない」。だから線は点線。","ko":"원전은 「없다」고 정해진 것이 아니라 「발견되지 않았다」. 그래서 선은 점선."}]}}</script>
+<script>
+// アキファイ12 表示エンジン（作品データJSON → SVG）
+// アキファイ12 アプリ版。文学作品版（12枚）と論文版（1・6・8・12の4枚）を描く。data.ui でことばを上書きできる。ブラウザでもNodeでも動く。
+(function (root) {
+  const W = 380, P = 16;
+  const COL = {
+    hero: { f: '#FAECE7', s: '#D85A30', t: '#712B13' },
+    partner: { f: '#E1F5EE', s: '#1D9E75', t: '#085041' },
+    group: { f: '#EEEDFE', s: '#7F77DD', t: '#3C3489' },
+    unk: { f: '#FAEEDA', s: '#BA7517', t: '#633806' },
+    other: { f: '#F1EFE8', s: '#888780', t: '#444441' }
+  };
+  const LINE_COL = ['#D85A30', '#1D9E75', '#7F77DD', '#BA7517', '#3B7DD8', '#C2417A', '#5E8C31', '#8A5A2B', '#2A9DB0', '#9B59B6', '#E0892B', '#4A6572', '#B83B3B', '#6D7F1E', '#555'];
+  const REL_COL = { family: '#7F77DD', love: '#D85A30', other: '#888780' };
+
+  const UI = {
+    ja: {
+      legend: [['hero', '主人公'], ['partner', '相手'], ['group', '家・集団'], ['unk', '未確認(?)'], ['other', 'その他']],
+      t: ['構成図（Architecture）', 'ワークフロー（Workflow）', 'シーケンス（Sequence）', 'データフロー（Data flow）', 'ライフサイクル（Lifecycle）', 'ER図（Entity Relationship）', 'クラス図（Class）', 'ツリー（Tree）', 'タイムライン（Timeline）', 'ウォーターフォール（Waterfall）', '+1 吉凶・喜怒哀楽グラフ', '人物関係図（Relationship map）'],
+      ratio: '箱の色の比', of: { hero: '主人公', partner: '相手', group: '家', unk: '?', other: 'その他' },
+      d1: '家・集団ごとに人物をまとめた図', d2: (n) => n + 'の歩み（段階ごと）', d2s: (n) => n + 'の歩み（場面ごと）', none: '（ここでは出てこない）',
+      d3: '人と人のあいだで、だれが先に何をしたか', d3more: 'ほかのやりとり', d4k: { feeling: '想い', word: 'ことば', thing: 'もの・位', harm: '害', bond: 'きずな' },
+      d4: '何が、だれからだれへ流れたか', d4none: 'この人の出てくる流れはない',
+      d5end: { up: '上がって終わる', down: '下がって終わる', unknown: 'その後はわからない（?）' },
+      d6: '関係の数（1:1 ひとりとひとり、1:N ひとりと多数）', d7base: 'この作品の人々', d7m: '物語を生きる()',
+      d8: (n) => n + 'から見た人のつながり', d9: '話の順（年は出典にあるときだけ）',
+      d10: (n) => n + 'が得たもの・失ったものの形のイメージ（実際の量ではない）', d10s: 'はじめ', d10up: '得る', d10dn: '失う',
+      g1: '吉・喜び', g0: 'ふつう', gm: '凶・悲しみ',
+      gnote: '線の高さは、話の形のイメージ（数をはかったものではない）。点線と?は、その後がわからないところ。',
+      gratio: (u, d, x) => '上がって終わる' + u + '対 下がって終わる' + d + '対 わからない' + x,
+      d12: 'だれとだれが、どんな間柄かを線で結んだ図。線の上の番号は、下の一覧の番号です。',
+      d12k: { family: '親子・きょうだい・親せき', love: '恋・結婚', other: 'そのほか（世話・頼みごとなど）' },
+      d12cut: '点線＝切れた・こわれた関係', d12none: 'この人の出てくる関係はない',
+      d12ratio: (a, b, c) => '線の種類の比（親子・親せき：恋・結婚：そのほか）＝' + a + '対' + b + '対' + c,
+      archify: 'Archify本体ではなく、同じ10種の形で描いたもの。', boxesNone: '箱なし'
+    },
+    ko: {
+      legend: [['hero', '주인공'], ['partner', '상대'], ['group', '집·집단'], ['unk', '미확인(?)'], ['other', '기타']],
+      t: ['구성도(Architecture)', '워크플로(Workflow)', '시퀀스(Sequence)', '데이터 플로(Data flow)', '라이프사이클(Lifecycle)', 'ER도(Entity Relationship)', '클래스도(Class)', '트리(Tree)', '타임라인(Timeline)', '워터폴(Waterfall)', '+1 길흉·희로애락 그래프', '인물 관계도(Relationship map)'],
+      ratio: '상자 색의 비', of: { hero: '주인공', partner: '상대', group: '집', unk: '?', other: '기타' },
+      d1: '집안·집단별로 인물을 묶은 그림', d2: (n) => n + '의 발자취(단계별)', d2s: (n) => n + '의 발자취(장면별)', none: '(여기서는 나오지 않음)',
+      d3: '사람과 사람 사이에서 누가 먼저 무엇을 했는가', d3more: '그 밖의 주고받음', d4k: { feeling: '마음', word: '말', thing: '물건·지위', harm: '해', bond: '유대' },
+      d4: '무엇이 누구에게서 누구에게 흘렀는가', d4none: '이 사람이 나오는 흐름은 없음',
+      d5end: { up: '올라가며 끝남', down: '내려가며 끝남', unknown: '그 뒤는 모름(?)' },
+      d6: '관계의 수(1:1 한 사람과 한 사람, 1:N 한 사람과 여럿)', d7base: '이 작품의 사람들', d7m: '이야기를 산다()',
+      d8: (n) => n + '에게서 본 사람의 연결', d9: '이야기 순서(연도는 출처에 있을 때만)',
+      d10: (n) => n + '가 얻은 것·잃은 것의 모양 이미지(실제 양이 아님)', d10s: '처음', d10up: '얻음', d10dn: '잃음',
+      g1: '길·기쁨', g0: '보통', gm: '흉·슬픔',
+      gnote: '선의 높이는 이야기 모양의 이미지(수를 잰 것이 아님). 점선과 ?는 그 뒤를 모르는 곳.',
+      gratio: (u, d, x) => '올라가며 끝남 ' + u + '대 내려가며 끝남 ' + d + '대 모름 ' + x,
+      d12: '누구와 누가 어떤 사이인지 선으로 이은 그림. 선 위의 번호는 아래 목록의 번호입니다.',
+      d12k: { family: '부모·자식·형제·친척', love: '사랑·결혼', other: '그 밖(돌봄·부탁 등)' },
+      d12cut: '점선 = 끊어진·깨진 관계', d12none: '이 사람이 나오는 관계는 없음',
+      d12ratio: (a, b, c) => '선 종류의 비(부모·친척 : 사랑·결혼 : 그 밖) = ' + a + '대' + b + '대' + c,
+      archify: 'Archify 본체가 아니라 같은 10종 형태로 그린 것.', boxesNone: '상자 없음'
+    }
+  };
+
+
+  // 論文版のことば（data.mode === 'paper' のとき、上に重ねる）
+  const PAPER = {
+    ja: {
+      legend: [['hero', '中心の資料・話'], ['partner', '主な相手'], ['group', 'まとまり'], ['unk', '未確認(?)'], ['other', 'そのほか']],
+      of: { hero: '中心', partner: '主な相手', group: 'まとまり', unk: '?', other: 'そのほか' },
+      t: ['構成図（Architecture）', '', '', '', '', 'ER図（つながりの一覧）', '', 'ツリー（Tree）', '', '', '', '関係図（Relationship map）'],
+      d1: 'まとまり（地域・系統・章など）ごとに、話・資料・研究者を並べた図',
+      d6: 'つながりを1行ずつ（1:1 ひとつとひとつ、1:N ひとつと多数）',
+      d8: '{0}から見たつながり',
+      d12: '話・資料・研究者を、どんなつながりかで線で結んだ図。線の上の番号は、下の一覧の番号です。',
+      d12k: { family: '同じ系統・似ている', love: '研究者・著者の判断', other: 'くらべ・そのほか' },
+      d12cut: '点線＝否定された・確かでないつながり', d12none: 'これの出てくるつながりはない',
+      d12ratio: '線の種類の比（系統：判断：そのほか）＝{0}対{1}対{2}'
+    },
+    ko: {
+      legend: [['hero', '중심 자료·이야기'], ['partner', '주요 상대'], ['group', '묶음'], ['unk', '미확인(?)'], ['other', '그 밖']],
+      of: { hero: '중심', partner: '주요 상대', group: '묶음', unk: '?', other: '그 밖' },
+      t: ['구성도(Architecture)', '', '', '', '', 'ER도(연결 목록)', '', '트리(Tree)', '', '', '', '관계도(Relationship map)'],
+      d1: '묶음(지역·계통·장 등)별로 이야기·자료·연구자를 늘어놓은 그림',
+      d6: '연결을 한 줄씩(1:1 하나와 하나, 1:N 하나와 여럿)',
+      d8: '{0}에게서 본 연결',
+      d12: '이야기·자료·연구자를 어떤 연결인지에 따라 선으로 이은 그림. 선 위의 번호는 아래 목록의 번호입니다.',
+      d12k: { family: '같은 계통·닮음', love: '연구자·저자의 판단', other: '비교·그 밖' },
+      d12cut: '점선 = 부정된·확실하지 않은 연결', d12none: '이것이 나오는 연결은 없음',
+      d12ratio: '선 종류의 비(계통 : 판단 : 그 밖) = {0}대{1}대{2}'
+    }
+  };
+  const PAPER_DIAGRAMS = [0, 5, 7, 11];
+
+  // 間柄の種類（データに kind がなければ、ことばから決める）
+  function relKind(r) {
+    if (r.kind) return r.kind;
+    const s = (r.label && (r.label.ja || '')) || '';
+    if (/夫婦|恋|密通|密会|結ば|妻|縁談|思いを寄せ|ひそかな関係|后|女御|更衣/.test(s)) return 'love';
+    if (/父|母|娘|子|きょうだい|姉妹|姉|弟|兄|おば|姪|いとこ/.test(s)) return 'family';
+    return 'other';
+  }
+
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const tw = (s, size) => { let w = 0; for (const ch of String(s)) w += ch.codePointAt(0) > 0x2E80 ? size : size * 0.58; return w; };
+  function wrap(s, maxW, size) {
+    const out = []; let line = '';
+    for (const ch of String(s)) {
+      if (tw(line + ch, size) > maxW && line) { out.push(line); line = ''; }
+      line += ch;
+    }
+    if (line) out.push(line);
+    return out;
+  }
+
+  function Engine(data, lang, view) {
+    // 作品データの ui で、ことばを上書きできる（論文などに読みかえるため）
+    const L = Object.assign({}, UI[lang] || UI.ja);
+    const layer = (ov) => { for (const k of Object.keys(ov || {})) {
+      const v = ov[k];
+      if (typeof L[k] === 'function' && typeof v === 'string') L[k] = (...a) => v.replace(/\{(\d)\}/g, (_, i) => a[Number(i)]);
+      else if (v && typeof v === 'object' && !Array.isArray(v) && L[k] && typeof L[k] === 'object' && !Array.isArray(L[k])) L[k] = Object.assign({}, L[k], v);
+      else L[k] = v;
+    } };
+    if (data.mode === 'paper') layer(PAPER[lang] || PAPER.ja);
+    layer(data.ui && data.ui[lang]);
+    const T = (o) => (o && typeof o === 'object') ? (o[lang] != null ? o[lang] : o.ja) : (o || '');
+    const chars = data.characters || [];
+    const byId = Object.fromEntries(chars.map((c) => [c.id, c]));
+    const groupsById = Object.fromEntries((data.groups || []).map((g) => [g.id, g]));
+    const stages = data.stages || [];
+    const events = data.events || [];
+    const main = chars.filter((c) => c.role === 'main');
+    const sel = (view && view.ids && view.ids.length) ? view.ids.filter((id) => byId[id]) : [];
+    const focus = sel.length ? sel : [(main.find((c) => c.type === 'hero') || chars[0] || {}).id].filter(Boolean);
+    const nm = (id) => byId[id] ? T(byId[id].name) : id;
+    let tally;
+    const resetTally = () => { tally = { hero: 0, partner: 0, group: 0, unk: 0, other: 0 }; };
+    const kindOf = (id) => byId[id] ? (COL[byId[id].type] ? byId[id].type : 'other') : 'other';
+
+    function box(x, y, w, h, kind, lines, opt) {
+      opt = opt || {};
+      const c = COL[kind] || COL.other; tally[kind] = (tally[kind] || 0) + 1;
+      let s = `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="${c.f}" stroke="${c.s}" stroke-width="${opt.bold ? 1.2 : 0.6}"${opt.dash ? ' stroke-dasharray="4 3"' : ''}/>`;
+      const ls = Array.isArray(lines) ? lines : [lines];
+      const lh = opt.size === 12 ? 15 : 17;
+      const y0 = y + h / 2 - (ls.length - 1) * lh / 2;
+      ls.forEach((t, i) => {
+        const big = i === 0 && !opt.small;
+        const size = big ? 14 : 12;
+        let tt = String(t);
+        while (tw(tt, size) > w - 8 && tt.length > 1) tt = tt.slice(0, -2) + '…';
+        s += `<text x="${x + w / 2}" y="${y0 + i * lh}" text-anchor="middle" dominant-baseline="central" font-size="${size}" ${big ? 'font-weight="600"' : ''} fill="${c.t}">${esc(tt)}</text>`;
+      });
+      return s;
+    }
+    const text = (x, y, s, o) => { o = o || {}; return `<text x="${x}" y="${y}" font-size="${o.size || 12}" fill="${o.fill || '#555'}"${o.anchor ? ` text-anchor="${o.anchor}"` : ''}${o.bold ? ' font-weight="600"' : ''} dominant-baseline="central">${esc(s)}</text>`; };
+    const para = (x, y, s, maxW, o) => { const ls = wrap(s, maxW, (o && o.size) || 12); return { svg: ls.map((l, i) => text(x, y + i * 17, l, o)).join(''), h: ls.length * 17 }; };
+    const arrow = (x1, y1, x2, y2, col, dash) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${col || '#666'}" stroke-width="1" marker-end="url(#ar)"${dash ? ' stroke-dasharray="3 3"' : ''}/>`;
+    const sep = (y) => `<line x1="${P}" y1="${y}" x2="${W - P}" y2="${y}" stroke="#999" stroke-width="0.5" stroke-dasharray="3 3"/>`;
+
+    function ratioLine(y) {
+      const parts = Object.keys(L.of).filter((k) => tally[k]).map((k) => ({ k, n: tally[k] }));
+      const s = parts.length ? L.ratio + '（' + parts.map((p) => L.of[p.k]).join('：') + '）＝' + parts.map((p) => p.n).join('対') : L.boxesNone;
+      return para(P, y, lang === 'ko' ? s.replace(/対/g, '대').replace('（', '(').replace('）', ')').replace('＝', ' = ') : s, W - 2 * P, { fill: '#555' });
+    }
+
+    function section(i, body) {
+      resetTally();
+      let y = 0, s = '';
+      const num = i < 10 ? (i + 1) + '. ' : i === 11 ? '12. ' : '';
+      s += sep(10); s += text(P, 30, num + L.t[i], { size: 15, bold: true, fill: '#222' });
+      y = 52;
+      const b = body(y);
+      s += b.svg; y = b.y + 8;
+      if (i < 10 || i === 11) { const r = ratioLine(y + 4); s += r.svg; y += r.h + 8; }
+      return { svg: s, h: y + 6 };
+    }
+
+    // 1 構成図
+    function d1(y0) {
+      let s = '', y = y0;
+      const d = para(P, y, L.d1, W - 2 * P); s += d.svg; y += d.h + 6;
+      for (const g of (data.groups || [])) {
+        const mem = chars.filter((c) => c.group === g.id);
+        if (!mem.length) continue;
+        const cols = 3, bw = 106, bh = 40, gap = 8;
+        const rows = Math.ceil(mem.length / cols);
+        const gh = 28 + rows * (bh + gap) + 4;
+        s += `<rect x="${P}" y="${y}" width="${W - 2 * P}" height="${gh}" rx="4" fill="none" stroke="#7F77DD" stroke-width="0.6" stroke-dasharray="4 3"/>`;
+        tally.group++;
+        s += text(P + 8, y + 14, T(g.name), { fill: '#3C3489', bold: true });
+        mem.forEach((c, k) => {
+          const x = P + 8 + (k % cols) * (bw + gap), yy = y + 28 + Math.floor(k / cols) * (bh + gap);
+          const hl = sel.includes(c.id);
+          s += box(x, yy, bw, bh, kindOf(c.id), T(c.short) && T(c.short) !== T(c.name) ? [T(c.name), T(c.short)] : [T(c.name)], { bold: hl, dash: c.ending === 'unknown' });
+        });
+        y += gh + 8;
+      }
+      return { svg: s, y };
+    }
+
+    // 2 ワークフロー
+    function d2(y0) {
+      let s = '', y = y0;
+      for (const id of focus) {
+        const d = para(P, y, (data.scene ? L.d2s : L.d2)(nm(id)), W - 2 * P, { bold: true, fill: '#222' }); s += d.svg; y += d.h + 4;
+        stages.forEach((st, k) => {
+          const acts = events.filter((e) => e.stage === st.id && e.acts && e.acts[id]).map((e) => T(e.acts[id]));
+          const sl = wrap(T(st.name), 86, 12);
+          sl.forEach((l, j) => { s += text(P, y + 18 + j * 15, l, { size: 12, fill: '#555' }); });
+          const bx = 110, bw = W - P - bx;
+          const ls = acts.length ? acts.slice(0, 4) : [L.none];
+          const bh = Math.max(14 + ls.length * 17, 8 + sl.length * 15 + 12);
+          s += box(bx, y, bw, bh, acts.length ? kindOf(id) : 'other', ls, { small: true });
+          if (k < stages.length - 1) s += arrow(bx + bw / 2, y + bh + 1, bx + bw / 2, y + bh + 13);
+          y += bh + 16;
+        });
+        y += 6;
+      }
+      return { svg: s, y };
+    }
+
+    // 3 シーケンス
+    function d3(y0) {
+      let s = '', y = y0;
+      const acts = data.actions || [];
+      const cnt = {};
+      acts.forEach((a) => { if (focus.includes(a.from) || focus.includes(a.to)) { cnt[a.from] = (cnt[a.from] || 0) + 1; cnt[a.to] = (cnt[a.to] || 0) + 1; } });
+      const lanes = [...focus];
+      Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a]).forEach((id) => { if (lanes.length < 4 && !lanes.includes(id) && byId[id]) lanes.push(id); });
+      const d = para(P, y, L.d3, W - 2 * P); s += d.svg; y += d.h + 6;
+      const lw = (W - 2 * P) / lanes.length, cx = (i) => P + lw * i + lw / 2;
+      lanes.forEach((id, i) => { s += box(P + lw * i + 3, y, lw - 6, 30, kindOf(id), [nm(id)]); });
+      const top = y + 32; y += 46;
+      const inLane = acts.filter((a) => lanes.includes(a.from) && lanes.includes(a.to) && a.from !== a.to);
+      const rest = acts.filter((a) => !inLane.includes(a) && (focus.includes(a.from) || focus.includes(a.to)));
+      const kc = { feeling: '#1D9E75', word: '#7F77DD', thing: '#D85A30', harm: '#B83B3B', bond: '#BA7517' };
+      let body = '';
+      inLane.forEach((a) => {
+        const i1 = lanes.indexOf(a.from), i2 = lanes.indexOf(a.to);
+        const x1 = cx(i1), x2 = cx(i2);
+        body += text((x1 + x2) / 2, y, T(a.label), { anchor: 'middle', size: 11 });
+        body += arrow(x1 + (x2 > x1 ? 2 : -2), y + 10, x2 + (x2 > x1 ? -3 : 3), y + 10, kc[a.kind]);
+        y += 30;
+      });
+      lanes.forEach((id, i) => { s += `<line x1="${cx(i)}" y1="${top}" x2="${cx(i)}" y2="${y}" stroke="#999" stroke-width="0.5" stroke-dasharray="3 3"/>`; });
+      s += body;
+      if (rest.length) {
+        y += 6; s += text(P, y, L.d3more, { bold: true, fill: '#222' }); y += 18;
+        rest.forEach((a) => { const p = para(P, y, nm(a.from) + ' → ' + nm(a.to) + '：' + T(a.label), W - 2 * P); s += p.svg; y += p.h; });
+      }
+      if (!acts.length) { s += text(P, y, L.d4none); y += 18; }
+      return { svg: s, y };
+    }
+
+    // 4 データフロー
+    function d4(y0) {
+      let s = '', y = y0;
+      const d = para(P, y, L.d4, W - 2 * P); s += d.svg; y += d.h + 6;
+      const acts = (data.actions || []).filter((a) => !sel.length || sel.includes(a.from) || sel.includes(a.to));
+      if (!acts.length) { s += text(P, y + 8, L.d4none); return { svg: s, y: y + 20 }; }
+      for (const k of ['feeling', 'word', 'thing', 'harm', 'bond']) {
+        const as = acts.filter((a) => a.kind === k);
+        if (!as.length) continue;
+        s += text(P, y + 8, L.d4k[k] + '（' + as.length + '）', { bold: true, fill: '#222' }); y += 22;
+        as.forEach((a) => {
+          s += box(P, y, 96, 30, kindOf(a.from), [nm(a.from)]);
+          s += box(W - P - 96, y, 96, 30, kindOf(a.to), [nm(a.to)]);
+          s += text(W / 2, y + 6, T(a.label), { anchor: 'middle', size: 11 });
+          s += arrow(P + 98, y + 20, W - P - 99, y + 20);
+          y += 38;
+        });
+      }
+      return { svg: s, y };
+    }
+
+    // 5 ライフサイクル
+    function d5(y0) {
+      let s = '', y = y0;
+      for (const id of focus) {
+        const c = byId[id]; if (!c) continue;
+        s += text(P, y + 8, nm(id), { bold: true, fill: '#222' }); y += 22;
+        const steps = c.lifecycle || [];
+        const cols = 3, bw = 100, gap = 24;
+        steps.forEach((st, k) => {
+          const x = P + (k % cols) * (bw + gap), yy = y + Math.floor(k / cols) * 54;
+          s += box(x, yy, bw, 36, st.uncertain ? 'unk' : kindOf(id), [T(st)], { dash: !!st.uncertain, small: true });
+          if (k < steps.length - 1) {
+            if (k % cols < cols - 1) s += arrow(x + bw + 2, yy + 18, x + bw + gap - 3, yy + 18);
+            else s += `<path d="M${x + bw / 2} ${yy + 37} L${x + bw / 2} ${yy + 45} L${P + bw / 2} ${yy + 45} L${P + bw / 2} ${yy + 51}" fill="none" stroke="#666" stroke-width="1" marker-end="url(#ar)"/>`;
+          }
+        });
+        y += Math.ceil(steps.length / cols) * 54;
+        if (L.d5end[c.ending || 'unknown']) { s += text(P, y + 2, '→ ' + L.d5end[c.ending || 'unknown'], { fill: c.ending === 'unknown' ? '#BA7517' : '#555' }); y += 24; } else y += 8;
+      }
+      return { svg: s, y };
+    }
+
+    // 6 ER図
+    function d6(y0) {
+      let s = '', y = y0;
+      const d = para(P, y, L.d6, W - 2 * P); s += d.svg; y += d.h + 6;
+      const rs = (data.relations || []).filter((r) => !sel.length || sel.includes(r.a) || sel.includes(r.b));
+      rs.forEach((r) => {
+        s += box(P, y, 100, 34, kindOf(r.a), [nm(r.a)]);
+        s += box(W - P - 100, y, 100, 34, kindOf(r.b), [nm(r.b)]);
+        s += `<line x1="${P + 101}" y1="${y + 17}" x2="${W - P - 101}" y2="${y + 17}" stroke="#444" stroke-width="1"${r.cut ? ' stroke-dasharray="4 3"' : ''}/>`;
+        let lb = T(r.label); while (tw(lb, 11) > 140 && lb.length > 2) lb = lb.slice(0, -2) + '…';
+        s += text(W / 2, y + 8, lb, { anchor: 'middle', size: 11 });
+        if (typeof r.card === 'string') s += text(W / 2, y + 27, r.card, { anchor: 'middle', size: 11, fill: '#888' });
+        y += 42;
+      });
+      return { svg: s, y };
+    }
+
+    // 7 クラス図
+    function d7(y0) {
+      let s = '', y = y0;
+      s += box(W / 2 - 80, y, 160, 30, 'other', [L.d7base]);
+      const baseY = y + 30; y += 50;
+      const gs = (data.groups || []).filter((g) => chars.some((c) => c.group === g.id));
+      gs.forEach((g, k) => {
+        const mem = chars.filter((c) => c.group === g.id);
+        const h = 30 + mem.length * 17 + 8 + 20;
+        const c = COL.group; tally.group++;
+        s += `<rect x="${P + 40}" y="${y}" width="${W - 2 * P - 40}" height="${h}" rx="4" fill="${c.f}" stroke="${c.s}" stroke-width="0.6"/>`;
+        s += text(P + 50, y + 15, T(g.name), { bold: true, fill: c.t, size: 13 });
+        s += `<line x1="${P + 40}" y1="${y + 28}" x2="${W - P}" y2="${y + 28}" stroke="${c.s}" stroke-width="0.5"/>`;
+        mem.forEach((m, i) => {
+          let row = '+ ' + T(m.name) + (T(m.short) && T(m.short) !== T(m.name) ? '：' + T(m.short) : '');
+          while (tw(row, 12) > W - 2 * P - 56 && row.length > 2) row = row.slice(0, -2) + '…';
+          s += text(P + 50, y + 40 + i * 17, row, { fill: m.ending === 'unknown' ? '#BA7517' : '#333' });
+        });
+        const my = y + 30 + mem.length * 17 + 4;
+        s += `<line x1="${P + 40}" y1="${my}" x2="${W - P}" y2="${my}" stroke="${c.s}" stroke-width="0.5"/>`;
+        s += text(P + 50, my + 12, L.d7m, { fill: '#333' });
+        s += `<path d="M${P + 40} ${y + 15} L${P + 20} ${y + 15} L${P + 20} ${baseY - 4} L${W / 2 - 80} ${baseY - 4}" fill="none" stroke="#888" stroke-width="0.8"${k ? '' : ' marker-end="url(#tri)"'}/>`;
+        y += h + 10;
+      });
+      return { svg: s, y };
+    }
+
+    // 8 ツリー
+    function d8(y0) {
+      let s = '', y = y0;
+      for (const id of focus) {
+        const d = para(P, y, L.d8(nm(id)), W - 2 * P); s += d.svg; y += d.h + 6;
+        s += box(P, y, 130, 32, kindOf(id), [nm(id)], { bold: true });
+        const rootY = y + 32; y += 44;
+        const rel = (data.relations || []).filter((r) => r.a === id || r.b === id).map((r) => ({ other: r.a === id ? r.b : r.a, label: T(r.label) })).filter((r) => byId[r.other]);
+        const groupIds = [...new Set(rel.map((r) => byId[r.other].group))];
+        let lastG = rootY;
+        groupIds.forEach((gid) => {
+          const gy = y;
+          s += `<path d="M${P + 14} ${lastG} L${P + 14} ${gy + 15} L${P + 30} ${gy + 15}" fill="none" stroke="#444" stroke-width="0.8"/>`;
+          s += box(P + 30, gy, 150, 30, 'group', [T((groupsById[gid] || {}).name || gid)]);
+          lastG = gy + 15; y += 38;
+          let lastL = gy + 30;
+          rel.filter((r) => byId[r.other].group === gid).forEach((r) => {
+            s += `<path d="M${P + 50} ${lastL} L${P + 50} ${y + 14} L${P + 66} ${y + 14}" fill="none" stroke="#444" stroke-width="0.8"/>`;
+            s += box(P + 66, y, 120, 28, kindOf(r.other), [nm(r.other)], { dash: byId[r.other].ending === 'unknown' });
+            let lb = r.label; while (tw(lb, 11) > W - P - (P + 194) && lb.length > 2) lb = lb.slice(0, -2) + '…';
+            s += text(P + 194, y + 14, lb, { size: 11 });
+            lastL = y + 14; y += 34;
+          });
+          y += 4;
+        });
+        y += 6;
+      }
+      return { svg: s, y };
+    }
+
+    // 9 タイムライン
+    function d9(y0) {
+      let s = '', y = y0;
+      const d = para(P, y, data.d9note ? T(data.d9note) : L.d9, W - 2 * P); s += d.svg; y += d.h + 6;
+      const evs = events.filter((e) => !sel.length || sel.some((id) => e.acts && e.acts[id]));
+      const top = y; let body = '';
+      let lastStage = null;
+      evs.forEach((e) => {
+        if (e.stage !== lastStage) {
+          const st = stages.find((x) => x.id === e.stage);
+          body += box(P + 24, y, 200, 24, 'group', [T(st ? st.name : e.stage)], { small: true }); y += 32; lastStage = e.stage;
+        }
+        const hero = e.acts && Object.keys(e.acts).some((k) => byId[k] && byId[k].type === 'hero');
+        const k = e.uncertain ? 'unk' : (hero ? 'hero' : 'other');
+        tally[k]++;
+        body += `<circle cx="${P + 8}" cy="${y + 8}" r="5" fill="${COL[k].f}" stroke="${COL[k].s}" stroke-width="0.8"/>`;
+        const head = [T(e.ch), T(e.year)].filter(Boolean).join('　');
+        if (head) { body += text(P + 24, y + 8, head, { bold: true, fill: '#222' }); y += 18; }
+        const p = para(P + 24, y + 8, T(e.text), W - P - 24 - P, { size: 12 }); body += p.svg;
+        y += 8 + p.h + 8;
+      });
+      s += `<line x1="${P + 8}" y1="${top}" x2="${P + 8}" y2="${y}" stroke="#666" stroke-width="1" marker-end="url(#ar)"/>` + body;
+      return { svg: s, y: y + 6 };
+    }
+
+    // 10 ウォーターフォール
+    function d10(y0) {
+      let s = '', y = y0;
+      for (const id of focus) {
+        const d = para(P, y, L.d10(nm(id)), W - 2 * P); s += d.svg; y += d.h + 6;
+        const lx = 120, rx = W - P, sc = (v) => lx + (v + 1) / 2 * (rx - lx);
+        const ax0 = y;
+        const pts = events.filter((e) => e.f && typeof e.f[id] === 'number');
+        let prev = 0;
+        s += text(P, y + 11, L.d10s, {}); s += box(sc(-0.02), y, 4, 22, 'other', ['']); y += 30;
+        pts.forEach((e) => {
+          const v = e.f[id];
+          const a = Math.min(prev, v), b = Math.max(prev, v);
+          const up = v >= prev;
+          let lab = T(e.acts && e.acts[id] ? e.acts[id] : e.ch);
+          while (tw(lab, 12) > lx - P - 6 && lab.length > 1) lab = lab.slice(0, -2) + '…';
+          s += text(P, y + 11, lab, {});
+          s += box(sc(a), y, Math.max(4, sc(b) - sc(a)), 22, up ? 'partner' : 'other', [''], {});
+          prev = v; y += 30;
+        });
+        s += `<line x1="${sc(0)}" y1="${ax0 - 4}" x2="${sc(0)}" y2="${y}" stroke="#999" stroke-width="0.5" stroke-dasharray="3 3"/>`;
+        s += text(sc(-1), y + 8, L.gm, { size: 11 }) + text(sc(1), y + 8, L.g1, { size: 11, anchor: 'end' });
+        s += `<rect x="${P}" y="${y + 22}" width="12" height="12" rx="3" fill="${COL.partner.f}" stroke="${COL.partner.s}"/>` + text(P + 16, y + 28, L.d10up, { size: 11 }) + `<rect x="${P + 70}" y="${y + 22}" width="12" height="12" rx="3" fill="${COL.other.f}" stroke="${COL.other.s}"/>` + text(P + 86, y + 28, L.d10dn, { size: 11 });
+        y += 46;
+      }
+      return { svg: s, y };
+    }
+
+    // +1 グラフ
+    function series(c) {
+      const pts = []; let last = null, dead = false;
+      stages.forEach((st, i) => {
+        const es = events.filter((e) => e.stage === st.id && e.f && typeof e.f[c.id] === 'number');
+        if (es.length) { const e = es[es.length - 1]; last = { i, v: e.f[c.id], unc: !!(e.uncertainFor && e.uncertainFor.includes(c.id)) }; pts.push(last); if (c.ending === 'down' && e.f[c.id] <= -1) dead = true; }
+        else if (last && !dead && c.ending !== 'unknown') pts.push({ i, v: last.v, carry: true });
+      });
+      if (c.ending === 'down') { while (pts.length && pts[pts.length - 1].carry) pts.pop(); }
+      return pts;
+    }
+    function g11(y0) {
+      let s = '', y = y0;
+      const list = sel.length ? sel.map((id) => byId[id]) : main;
+      const gx0 = P + 56, gx1 = W - P - 56, gh = sel.length ? 240 : 340;
+      const xs = (i) => gx0 + (stages.length > 1 ? i * (gx1 - gx0) / (stages.length - 1) : 0);
+      const ys = (v) => y + 10 + (1 - v) / 2 * (gh - 20);
+      s += `<rect x="${gx0 - 6}" y="${y}" width="${gx1 - gx0 + 12}" height="${gh}" fill="#fafaf7" stroke="#ddd" stroke-width="0.5"/>`;
+      s += `<line x1="${gx0 - 6}" y1="${ys(0)}" x2="${gx1 + 6}" y2="${ys(0)}" stroke="#bbb" stroke-width="0.5" stroke-dasharray="3 3"/>`;
+      s += text(P, ys(0.9), L.g1, { size: 11 }) + text(P, ys(0), L.g0, { size: 11 }) + text(P, ys(-0.9), L.gm, { size: 11 });
+      const ends = [];
+      list.forEach((c, k) => {
+        const col = sel.length ? (k === 0 ? '#D85A30' : '#1D9E75') : LINE_COL[k % LINE_COL.length];
+        const pts = series(c);
+        if (!pts.length) return;
+        for (let j = 1; j < pts.length; j++) {
+          const a = pts[j - 1], b = pts[j];
+          s += `<line x1="${xs(a.i)}" y1="${ys(a.v)}" x2="${xs(b.i)}" y2="${ys(b.v)}" stroke="${col}" stroke-width="${sel.length ? 2.2 : 1.6}"${(a.unc || b.unc) ? ' stroke-dasharray="4 3"' : ''}/>`;
+        }
+        pts.forEach((p) => { if (!p.carry) s += `<circle cx="${xs(p.i)}" cy="${ys(p.v)}" r="2.6" fill="${col}"/>`; });
+        let lp = pts[pts.length - 1], ex = xs(lp.i), ey = ys(lp.v);
+        if (c.ending === 'unknown') {
+          s += `<line x1="${ex}" y1="${ey}" x2="${gx1}" y2="${ey}" stroke="${col}" stroke-width="1.4" stroke-dasharray="3 3"/>`;
+          ex = gx1;
+          ends.push({ x: ex + 5, y: ey, t: '?' + (sel.length ? T(c.name) : String(k + 1)), col });
+        } else {
+          ends.push({ x: ex + 5, y: ey, t: sel.length ? T(c.name) + (c.ending === 'up' ? '↑' : '↓') : String(k + 1), col });
+        }
+      });
+      // 名前ラベル（全体表示では番号）が重ならないようにずらす
+      const byX = {};
+      ends.forEach((e) => { const k = Math.round(e.x); (byX[k] = byX[k] || []).push(e); });
+      Object.values(byX).forEach((arr) => {
+        arr.sort((a, b) => a.y - b.y);
+        for (let i = 1; i < arr.length; i++) if (arr[i].y - arr[i - 1].y < 13) arr[i].y = arr[i - 1].y + 13;
+        const over = arr.length ? arr[arr.length - 1].y - (y + gh - 6) : 0;
+        if (over > 0) arr.forEach((e) => { e.y -= over; });
+      });
+      ends.forEach((e) => {
+        const right = e.x + tw(e.t, 11) > W - 2;
+        const xx = right ? e.x - 8 : e.x, an = right ? ' text-anchor="end"' : '';
+        s += `<text x="${xx}" y="${e.y}" font-size="11" font-weight="600" fill="#fff" stroke="#fff" stroke-width="3" dominant-baseline="central"${an}>${esc(e.t)}</text>`;
+        s += `<text x="${xx}" y="${e.y}" font-size="11" font-weight="600" fill="${e.col}" dominant-baseline="central"${an}>${esc(e.t)}</text>`;
+      });
+      y += gh + 4;
+      const lw = stages.length > 1 ? Math.min(64, (gx1 - gx0) / (stages.length - 1) - 4) : 64;
+      stages.forEach((st, i) => {
+        const ls = wrap(T(st.name), lw, 10);
+        ls.forEach((l, j) => { s += `<text x="${xs(i)}" y="${y + 8 + j * 12}" font-size="10" fill="#555" text-anchor="middle" dominant-baseline="central">${esc(l)}</text>`; });
+      });
+      y += 36 + Math.max(0, Math.max(...stages.map((st) => wrap(T(st.name), lw, 10).length)) - 2) * 12;
+      const u = list.filter((c) => c.ending === 'up').length, dn = list.filter((c) => c.ending === 'down').length, x = list.filter((c) => !c.ending || c.ending === 'unknown').length;
+      let p = para(P, y, L.gratio(u, dn, x), W - 2 * P, { bold: true, fill: '#222' }); s += p.svg; y += p.h + 4;
+      p = para(P, y, L.gnote, W - 2 * P); s += p.svg; y += p.h + 4;
+      if (!sel.length) {
+        list.forEach((c, k) => {
+          const col = LINE_COL[k % LINE_COL.length];
+          const xx = P + (k % 2) * 174, yy = y + Math.floor(k / 2) * 18;
+          s += `<line x1="${xx}" y1="${yy + 8}" x2="${xx + 16}" y2="${yy + 8}" stroke="${col}" stroke-width="2"${c.ending === 'unknown' ? ' stroke-dasharray="3 2"' : ''}/>`;
+          let nmk = T(c.name); const mk = ' ' + (c.ending === 'up' ? '↑' : c.ending === 'down' ? '↓' : '?');
+          while (nmk.length > 2 && tw((k + 1) + ' ' + nmk + '…' + mk, 11) > 150) nmk = nmk.slice(0, -1);
+          if (nmk !== T(c.name)) nmk += '…';
+          s += text(xx + 22, yy + 8, (k + 1) + ' ' + nmk + mk, { size: 11, fill: '#333' });
+        });
+        y += Math.ceil(list.length / 2) * 18 + 4;
+      }
+      return { svg: s, y };
+    }
+
+    // 12 人物関係図
+    function d12(y0) {
+      let s = '', y = y0;
+      const d = para(P, y, L.d12, W - 2 * P); s += d.svg; y += d.h + 6;
+      const all = (data.relations || []).filter((r) => byId[r.a] && byId[r.b] && r.a !== r.b);
+      const rels = sel.length ? all.filter((r) => sel.includes(r.a) || sel.includes(r.b)) : all;
+      if (!rels.length) { s += text(P, y + 8, L.d12none); return { svg: s, y: y + 22 }; }
+      const deg = {};
+      rels.forEach((r) => { deg[r.a] = (deg[r.a] || 0) + 1; deg[r.b] = (deg[r.b] || 0) + 1; });
+      const ids = chars.map((c) => c.id).filter((id) => deg[id]);
+      let centers = sel.length ? sel.filter((id) => deg[id]) : [];
+      if (!centers.length) {
+        const h = main.find((c) => c.type === 'hero');
+        centers = [h && deg[h.id] ? h.id : ids.slice().sort((a, b) => deg[b] - deg[a])[0]];
+      }
+      const gorder = (id) => { const k = (data.groups || []).findIndex((g) => g.id === byId[id].group); return k < 0 ? 999 : k; };
+      const ring = ids.filter((id) => !centers.includes(id)).sort((a, b) => gorder(a) - gorder(b) || ids.indexOf(a) - ids.indexOf(b));
+      const n = ring.length, half = Math.ceil(n / 2);
+      const cx = W / 2, rx = W / 2 - P - 42;
+      const ry = Math.max(sel.length ? 70 : 100, half * 20);
+      const cy = y + ry + 22;
+      // 席（右の列は上から下、左の列は下から上）
+      const slots = [];
+      for (let k = 0; k < n; k++) {
+        const right = k < half;
+        const j = right ? k : (n - 1 - k);
+        const cnt = right ? half : n - half;
+        const yy = cy - ry + (j + 0.5) * (2 * ry / cnt);
+        const t = Math.min(1, Math.abs(yy - cy) / ry);
+        const xo = Math.max(82, rx * Math.sqrt(1 - t * t));
+        slots.push({ x: right ? cx + xo : cx - xo, y: yy });
+      }
+      const cpos = {};
+      if (centers.length === 1) cpos[centers[0]] = { x: cx, y: cy };
+      else centers.forEach((id, i) => { cpos[id] = { x: cx, y: cy + (i ? 34 : -34) }; });
+      // 線が交わらないように、席を入れかえて並べ直す
+      const order = ring.slice();
+      const posOf = (o) => { const p = Object.assign({}, cpos); o.forEach((id, k) => { p[id] = slots[k]; }); return p; };
+      const cross = (a, b, c, d) => {
+        const o = (p, q, r) => Math.sign((q.x - p.x) * (r.y - p.y) - (q.y - p.y) * (r.x - p.x));
+        return o(a, b, c) * o(a, b, d) < 0 && o(c, d, a) * o(c, d, b) < 0;
+      };
+      const near = (a, b, p) => {
+        const dx = b.x - a.x, dy = b.y - a.y, L2 = dx * dx + dy * dy || 1;
+        const t = Math.max(0, Math.min(1, ((p.x - a.x) * dx + (p.y - a.y) * dy) / L2));
+        return Math.hypot(a.x + t * dx - p.x, a.y + t * dy - p.y);
+      };
+      const cost = (o) => {
+        const p = posOf(o); let c = 0;
+        for (let i = 0; i < rels.length; i++) {
+          const r = rels[i], a = p[r.a], b = p[r.b];
+          c += Math.hypot(a.x - b.x, a.y - b.y) / 400;
+          if (!centers.includes(r.a) && !centers.includes(r.b)) centers.forEach((id) => { if (near(a, b, cpos[id]) < 46) c += 3; });
+          ids.forEach((id) => { if (id !== r.a && id !== r.b && !centers.includes(id) && near(a, b, p[id]) < 14) c += 2; });
+          for (let j = i + 1; j < rels.length; j++) {
+            const q = rels[j];
+            if (q.a === r.a || q.a === r.b || q.b === r.a || q.b === r.b) continue;
+            if (cross(a, b, p[q.a], p[q.b])) c += 1;
+          }
+        }
+        return c;
+      };
+      let best = cost(order);
+      for (let pass = 0; pass < 4; pass++) {
+        let improved = false;
+        for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) {
+          [order[i], order[j]] = [order[j], order[i]];
+          const c = cost(order);
+          if (c < best - 1e-9) { best = c; improved = true; } else [order[i], order[j]] = [order[j], order[i]];
+        }
+        if (!improved) break;
+      }
+      const pos = posOf(order);
+      const label = (id) => {
+        const t = nm(id).replace(/（.*?）|\(.*?\)/g, '');
+        return t || nm(id);
+      };
+      const boxW = (id) => { const fs = centers.includes(id) ? 13 : 11; let tt = label(id); while (tw(tt, fs) > 96 && tt.length > 1) tt = tt.slice(0, -2) + '…'; return Math.min(104, tw(tt, fs) + 14); };
+      // 線
+      const cnts = { family: 0, love: 0, other: 0 };
+      const badges = [];
+      rels.forEach((r, i) => {
+        const a = pos[r.a], b = pos[r.b], k = relKind(r); cnts[k]++;
+        const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+        const ring2 = !centers.includes(r.a) && !centers.includes(r.b);
+        const side = Math.abs(mx - cx) < 20 ? 0 : Math.sign(cx - mx);
+        const c = { x: mx + (ring2 ? side * Math.min(70, Math.abs(b.y - a.y) * 0.4) : 0), y: my };
+        const at = (t) => ({ x: (1 - t) * (1 - t) * a.x + 2 * (1 - t) * t * c.x + t * t * b.x, y: (1 - t) * (1 - t) * a.y + 2 * (1 - t) * t * c.y + t * t * b.y });
+        s += `<path d="M${a.x} ${a.y} Q${c.x} ${c.y} ${b.x} ${b.y}" fill="none" stroke="${REL_COL[k]}" stroke-width="1.3" stroke-opacity="0.85"${r.cut ? ' stroke-dasharray="5 3"' : ''}/>`;
+        const cands = [];
+        [0.5, 0.42, 0.58, 0.35, 0.65, 0.28, 0.72, 0.22, 0.78].forEach((t) => cands.push(at(t)));
+        const m = at(0.5), m2 = at(0.52), tx = m2.x - m.x, ty = m2.y - m.y, tl = Math.hypot(tx, ty) || 1;
+        [13, -13, 20, -20].forEach((o) => cands.push({ x: m.x - ty / tl * o, y: m.y + tx / tl * o }));
+        const score = (q) => (badges.some((z) => Math.abs(z.x - q.x) < 15 && Math.abs(z.y - q.y) < 13) ? 2 : 0) + ids.filter((id) => Math.abs(pos[id].x - q.x) < boxW(id) / 2 + 7 && Math.abs(pos[id].y - q.y) < (centers.includes(id) ? 14 : 11) + 7).length * 3 + (q.x < 10 || q.x > W - 10 ? 5 : 0);
+        let bestQ = cands[0], bs = 1e9;
+        for (const q of cands) { const sc = score(q); if (sc < bs) { bs = sc; bestQ = q; } if (sc === 0) break; }
+        badges.push({ x: bestQ.x, y: bestQ.y, n: i + 1, col: REL_COL[k] });
+      });
+      // 人の箱
+      ids.forEach((id) => {
+        const p = pos[id], t = label(id), isC = centers.includes(id);
+        const fs = isC ? 13 : 11;
+        let tt = t; while (tw(tt, fs) > 96 && tt.length > 1) tt = tt.slice(0, -2) + '…';
+        const w = Math.min(104, tw(tt, fs) + 14), h = isC ? 28 : 22;
+        const x = Math.min(Math.max(p.x - w / 2, 2), W - 2 - w);
+        const kd = kindOf(id), c = COL[kd]; tally[kd]++;
+        s += `<rect x="${x}" y="${p.y - h / 2}" width="${w}" height="${h}" rx="4" fill="${c.f}" stroke="${c.s}" stroke-width="${isC ? 1.4 : 0.7}"${byId[id].ending === 'unknown' && !isC ? ' stroke-dasharray="4 3"' : ''}/>`;
+        s += `<text x="${x + w / 2}" y="${p.y}" text-anchor="middle" dominant-baseline="central" font-size="${fs}"${isC ? ' font-weight="600"' : ''} fill="${c.t}">${esc(tt)}</text>`;
+      });
+      badges.forEach((q) => {
+        s += `<circle cx="${q.x}" cy="${q.y}" r="7.5" fill="#fff" stroke="${q.col}" stroke-width="1"/>`;
+        s += `<text x="${q.x}" y="${q.y}" text-anchor="middle" dominant-baseline="central" font-size="${q.n > 9 ? 8 : 9}" font-weight="600" fill="${q.col}">${q.n}</text>`;
+      });
+      y = cy + ry + 26;
+      // 線の見方
+      const keys = ['family', 'love', 'other'];
+      keys.forEach((k, i) => {
+        const yy = y + i * 18;
+        s += `<line x1="${P}" y1="${yy + 8}" x2="${P + 22}" y2="${yy + 8}" stroke="${REL_COL[k]}" stroke-width="2"/>` + text(P + 28, yy + 8, L.d12k[k], { size: 11, fill: '#333' });
+      });
+      y += 54;
+      s += `<line x1="${P}" y1="${y + 8}" x2="${P + 22}" y2="${y + 8}" stroke="#555" stroke-width="1.5" stroke-dasharray="5 3"/>` + text(P + 28, y + 8, L.d12cut, { size: 11, fill: '#333' });
+      y += 24;
+      let p = para(P, y, L.d12ratio(cnts.family, cnts.love, cnts.other), W - 2 * P, { bold: true, fill: '#222' }); s += p.svg; y += p.h + 6;
+      // 番号の一覧
+      rels.forEach((r, i) => {
+        const k = relKind(r);
+        s += `<circle cx="${P + 8}" cy="${y + 8}" r="7.5" fill="#fff" stroke="${REL_COL[k]}" stroke-width="1"/>` + `<text x="${P + 8}" y="${y + 8}" text-anchor="middle" dominant-baseline="central" font-size="${i + 1 > 9 ? 8 : 9}" font-weight="600" fill="${REL_COL[k]}">${i + 1}</text>`;
+        const q = para(P + 22, y + 8, nm(r.a) + ' ― ' + nm(r.b) + '：' + T(r.label), W - 2 * P - 22, { size: 12, fill: '#333' });
+        s += q.svg; y += Math.max(20, q.h + 3);
+      });
+      return { svg: s, y };
+    }
+
+    const DIAG = [d1, d2, d3, d4, d5, d6, d7, d8, d9, d10, g11, d12];
+
+    function legend() {
+      let s = '', x = P;
+      L.legend.forEach(([k, lab]) => {
+        const c = COL[k], w = tw(lab, 11) + 22;
+        if (x + w > W - P) { x = P; }
+        s += `<rect x="${x}" y="8" width="12" height="12" rx="3" fill="${c.f}" stroke="${c.s}" stroke-width="0.8"${k === 'unk' ? ' stroke-dasharray="3 2"' : ''}/>` + text(x + 16, 14, lab, { size: 11, fill: '#444' });
+        x += w + 4;
+      });
+      return s;
+    }
+
+    function render(which) {
+      const idx = which === 'all' ? (data.mode === 'paper' ? PAPER_DIAGRAMS : DIAG.map((_, i) => i)) : [Number(which)];
+      let y = 26, body = '';
+      for (const i of idx) {
+        const sec = section(i, DIAG[i]);
+        body += `<g transform="translate(0 ${y})">${sec.svg}</g>`;
+        y += sec.h;
+      }
+      const p = wrap(L.archify, W - 2 * P, 11);
+      p.forEach((l, i) => { body += `<text x="${P}" y="${y + 14 + i * 15}" font-size="11" fill="#888" dominant-baseline="central">${esc(l)}</text>`; });
+      y += 20 + p.length * 15;
+      const head = `<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5"/></marker><marker id="tri" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1L9 5L1 9Z" fill="#fff" stroke="#888" stroke-width="1"/></marker></defs>`;
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${Math.ceil(y)}" width="100%" role="img" font-family="'Noto Sans JP','Noto Sans KR','Hiragino Sans','IPAGothic',sans-serif" style="background:#fff"><title>${esc(T(data.title))} ${esc(which === 'all' ? '' : L.t[Number(which)])}</title>${head}${legend()}${body}</svg>`;
+    }
+    return { render };
+  }
+
+  const api = { Engine, UI, PAPER, PAPER_DIAGRAMS, relKind };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Archify = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>
+// Claude に渡す「指示文」を組み立てる。ブラウザの中だけで動き、どこにも送らない。
+const Prompt = (() => {
+  const RULES = [
+    '- 出典で確かめられないこと（名前・年・場面・研究者の主張）は、作らずに "unverified" に書く。',
+    '- 文字の欄は、すべて {"ja": "日本語", "ko": "한국어"} の形にする。',
+    '- id は半角英数字とアンダーバーだけ。同じ id を二度使わない。',
+    '- 答えは JSON だけを1つ、```json と ``` ではさんで返す。説明の文はJSONの外に書かない。'
+  ].join('\n');
+
+  const WORK = `【文学作品版のJSONの形】
+{
+ "title": {"ja":"","ko":""}, "author": {"ja":"","ko":""},
+ "source": [{"label":{"ja":"","ko":""}, "url":"https://..."}],
+ "stages": [{"id":"s1","name":{"ja":"","ko":""},"summary":{"ja":"","ko":""}}],   ← 話の段階を3〜7つ
+ "groups": [{"id":"g1","name":{"ja":"","ko":""}}],   ← 家・集団
+ "characters": [{"id":"","name":{},"short":{},"role":"main か other","group":"g1",
+   "type":"hero（主人公）/ partner（相手）/ other",
+   "ending":"up（上がって終わる）/ down（下がって終わる）/ unknown（わからない）",
+   "lifecycle":[{"ja":"","ko":""}]}],   ← role:"main" は多くて10人
+ "events": [{"id":"e1","stage":"s1","text":{"ja":"","ko":""},
+   "acts":{"人物id":{"ja":"その人がしたこと","ko":""}},
+   "f":{"人物id": -1〜1 の数（その場面での吉凶・喜怒哀楽。1=いちばん良い）},
+   "year":{"ja":"","ko":""}（出典に年があるときだけ）, "uncertain": true（確かでない場面だけ）}],
+ "actions": [{"from":"人物id","to":"人物id","label":{},"kind":"feeling / word / thing / harm / bond"}],
+ "relations": [{"a":"人物id","b":"人物id","label":{},"kind":"family / love / other","cut": true（切れた関係だけ）, "card":"1:1 や 1:N（わかるときだけ）"}],
+ "unverified": [{"ja":"","ko":""}],
+ "notes": [{"ja":"まちがえやすいところ","ko":""}],
+ "ui": {"ja":{"d7base":"この作品の人々を表すことば"},"ko":{"d7base":""}}
+}`;
+
+  const PAPER = `【論文版のJSONの形】（図は 1構成図・6ER図・8ツリー・12関係図 の4枚）
+{
+ "mode": "paper",
+ "title": {"ja":"論文の題","ko":""}, "author": {"ja":"著者","ko":""},
+ "source": [{"label":{"ja":"","ko":""}, "url":"https://...（公開されていなければ url は書かない）"}],
+ "groups": [{"id":"g1","name":{"ja":"地域・系統・章などのまとまり","ko":""}}],
+ "characters": [{"id":"","name":{},"short":{"ja":"ひとことの説明","ko":""},"role":"main か other","group":"g1",
+   "type":"hero（論文の中心の話・資料）/ partner（主にくらべる相手）/ unk（あるか確かでないもの）/ other"}],
+   ← 論文に出てくる話・本・資料・研究者を入れる。多くて20個
+ "relations": [{"a":"id","b":"id","label":{"ja":"どんなつながりか（だれの説かも）","ko":""},
+   "kind":"same（同じ系統・似ている）/ judge（研究者・著者の判断）/ other（くらべ・そのほか）",
+   "cut": true（否定された・確かでないつながりだけ）}],
+ "unverified": [{"ja":"","ko":""}],
+ "notes": [{"ja":"まちがえやすいところ（原稿の中で食いちがう所があれば、それも）","ko":""}]
+}`;
+
+  function build(o) {
+    // o: { mode:'work'|'paper', title, body, fileName, pdf, withBody }
+    const isPaper = o.mode === 'paper';
+    const lines = [];
+    lines.push(isPaper
+      ? 'アキファイ12（論文版）のデータを作ってください。論文に出てくる話・資料・研究者と、そのつながりを、下の形のJSONにします。'
+      : 'アキファイ12（文学作品版）のデータを作ってください。作品を、下の形のJSONにします。アプリはこのJSONから12枚の図を描きます。');
+    lines.push('');
+    if (o.title) lines.push((isPaper ? '論文の題：' : '作品名：') + o.title);
+    const hasBody = o.withBody && o.body;
+    if (hasBody) {
+      lines.push('下の【本文】だけをもとにしてください。本文にないことは入れないでください。');
+    } else if (o.fileName) {
+      lines.push('このメッセージに添付したファイル「' + o.fileName + '」を読んで、そこに書かれていることだけをもとにしてください。');
+    } else if (!isPaper) {
+      lines.push('本文はありません。作品名から、確かめられる出典（URL）にあることだけを使ってください。わからないことは作らずに unverified に書いてください。');
+    }
+    if (isPaper) lines.push('論文の文章をそのまま長く写さず、短い自分のことばでまとめてください。');
+    lines.push('');
+    lines.push(isPaper ? PAPER : WORK);
+    lines.push('');
+    lines.push('【守ること】');
+    lines.push(RULES);
+    if (hasBody) {
+      lines.push('');
+      lines.push('【本文】');
+      lines.push(o.body);
+      lines.push('【本文ここまで】');
+    }
+    return lines.join('\n');
+  }
+  return { build };
+})();
+
+</script>
+<script>
+// ファイルを、このページの中だけで文字にする（どこにも送らない）。
+// 読める形: .txt .md .csv .tsv .html .htm .docx（.pdf などは読まずに、Claudeに直接添付してもらう）
+const Reader = (() => {
+  const TEXT = /\.(txt|text|md|markdown|csv|tsv)$/i, HTML = /\.(html?|xhtml)$/i, DOCX = /\.docx$/i;
+
+  function decodeBest(buf) {
+    const u8 = new Uint8Array(buf);
+    if (u8[0] === 0xFF && u8[1] === 0xFE) return new TextDecoder('utf-16le').decode(u8);
+    if (u8[0] === 0xFE && u8[1] === 0xFF) return new TextDecoder('utf-16be').decode(u8);
+    try { return new TextDecoder('utf-8', { fatal: true }).decode(u8); } catch (e) { /* UTF-8 ではない */ }
+    // 日本語（Shift_JIS・EUC-JP）と韓国語（EUC-KR）を試し、まちがいの印が少ないものを使う
+    let best = null, bad = Infinity;
+    for (const enc of ['shift_jis', 'euc-kr', 'euc-jp']) {
+      try {
+        const t = new TextDecoder(enc).decode(u8);
+        // 読めない文字と、ふだんの文章にはほとんど出ない半角カナを、まちがいの印として数える
+        const n = (t.match(/\uFFFD/g) || []).length * 10 + (t.match(/[\uFF61-\uFF9F\uE000-\uF8FF]/g) || []).length;
+        if (n < bad) { best = t; bad = n; }
+      } catch (e) { /* この文字コードは使えない */ }
+    }
+    return best == null ? new TextDecoder('utf-8').decode(u8) : best;
+  }
+
+  function htmlToText(s) {
+    const doc = new DOMParser().parseFromString(s, 'text/html');
+    doc.querySelectorAll('script,style,noscript').forEach((n) => n.remove());
+    return (doc.body ? doc.body.innerText || doc.body.textContent : '') || '';
+  }
+
+  async function inflate(bytes) {
+    if (typeof DecompressionStream === 'undefined') throw new Error('nodecomp');
+    const ds = new DecompressionStream('deflate-raw');
+    const out = new Blob([bytes]).stream().pipeThrough(ds);
+    return new Uint8Array(await new Response(out).arrayBuffer());
+  }
+
+  // .docx（中身は zip）から word/document.xml を取り出して文字にする
+  async function docxToText(buf) {
+    const u8 = new Uint8Array(buf), dv = new DataView(buf);
+    let eocd = -1;
+    for (let i = u8.length - 22; i >= Math.max(0, u8.length - 65557); i--) { if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; } }
+    if (eocd < 0) throw new Error('zip');
+    const count = dv.getUint16(eocd + 10, true);
+    let p = dv.getUint32(eocd + 16, true);
+    const dec = new TextDecoder('utf-8');
+    for (let k = 0; k < count; k++) {
+      if (dv.getUint32(p, true) !== 0x02014b50) throw new Error('zip');
+      const method = dv.getUint16(p + 10, true), csize = dv.getUint32(p + 20, true);
+      const nlen = dv.getUint16(p + 28, true), xlen = dv.getUint16(p + 30, true), clen = dv.getUint16(p + 32, true);
+      const off = dv.getUint32(p + 42, true);
+      const name = dec.decode(u8.subarray(p + 46, p + 46 + nlen));
+      if (name === 'word/document.xml') {
+        const start = off + 30 + dv.getUint16(off + 26, true) + dv.getUint16(off + 28, true);
+        const raw = u8.subarray(start, start + csize);
+        const data = method === 0 ? raw : await inflate(raw);
+        return xmlToText(dec.decode(data));
+      }
+      p += 46 + nlen + xlen + clen;
+    }
+    throw new Error('zip');
+  }
+
+  function xmlToText(x) {
+    const ent = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'" };
+    return x
+      .replace(/<w:tab\/>/g, '\t').replace(/<w:br[^>]*\/>/g, '\n').replace(/<\/w:p>/g, '\n')
+      .replace(/<[^>]+>/g, '')
+      .replace(/&(#x[0-9a-f]+|#\d+|\w+);/gi, (m, e) => e[0] === '#' ? String.fromCodePoint(e[1] === 'x' || e[1] === 'X' ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10)) : (ent[e] != null ? ent[e] : m))
+      .replace(/\n{3,}/g, '\n\n').trim();
+  }
+
+  // 返り値: { ok, text?, kind: 'text'|'html'|'docx'|'pdf'|'other'|'json' }
+  async function read(file) {
+    const n = file.name || '';
+    if (/\.json$/i.test(n)) return { ok: true, kind: 'json', text: decodeBest(await file.arrayBuffer()) };
+    if (TEXT.test(n) || (!/\.[a-z0-9]+$/i.test(n) && /^text\//.test(file.type))) return { ok: true, kind: 'text', text: decodeBest(await file.arrayBuffer()) };
+    if (HTML.test(n)) return { ok: true, kind: 'html', text: htmlToText(decodeBest(await file.arrayBuffer())) };
+    if (DOCX.test(n)) {
+      try { return { ok: true, kind: 'docx', text: await docxToText(await file.arrayBuffer()) }; }
+      catch (e) { return { ok: false, kind: 'docx' }; }
+    }
+    if (/\.pdf$/i.test(n)) return { ok: false, kind: 'pdf' };
+    return { ok: false, kind: 'other' };
+  }
+  return { read, docxToText, xmlToText, decodeBest };
+})();
+
+</script>
+<script>
+{
+const LIMIT = 60000;
+const GENJI = 'https://keumuek7-glitch.github.io/my-00page/genji-all.html';
+const S = {
+  ja: {
+    ttl: 'アキファイ12', sub: '文学作品や論文を、図にして見るアプリ',
+    mode: { work: '文学作品版', paper: '論文版' },
+    modenote: { work: '文学作品版：12枚の図（10種の図＋吉凶グラフ＋人物関係図）で見ます。', paper: '論文版：論文に合う4枚だけ（1 構成図・6 ER図・8 ツリー・12 関係図）で、話・資料・研究者のつながりを見ます。' },
+    make: '自分の作品・論文で作る',
+    privacy: 'ファイルは、このページの中だけで読みます。どこにも送りません。ただし、指示文をClaudeに貼ると、その中身はClaudeに送られます。',
+    s1: { work: '作品名を書くか、作品のテキストファイルを選びます。どちらか一つでもかまいません。', paper: '論文の題を書いて、論文のファイルを選びます。' },
+    ltitle: { work: '作品名', paper: '論文の題' },
+    lfile: { work: '作品のファイルを選ぶ', paper: '論文のファイルを選ぶ' },
+    types: '読めるファイル：.txt .md .csv .html .docx（Word）。PDFはここでは読みません。PDFは指示文といっしょにClaudeに直接添付してください。',
+    lbody: '読んだ本文を見る・直す（ここに貼ってもかまいません）',
+    count: (n) => '本文 ' + n.toLocaleString() + '字',
+    nobody: '本文なし',
+    lwith: '本文を指示文に入れる',
+    long: (n) => '本文が長い（' + n.toLocaleString() + '字）ので、指示文に入れると、Claudeが一度に読みきれないことがあります。いまは本文を入れない形にしました。指示文といっしょに、ファイルをClaudeに直接添付してください。',
+    longOn: (n) => '本文が長い（' + n.toLocaleString() + '字）です。うまくいかないときは、「本文を指示文に入れる」をはずして、ファイルを直接添付してください。',
+    read: { text: '読みました', html: 'ウェブページの文字だけを読みました', docx: 'Wordの文字だけを読みました（図や表の形は入りません）' },
+    pdf: 'PDFはここでは読みません。指示文はファイルを添付する形にしました。手順2の指示文といっしょに、PDFをClaudeに添付してください。',
+    other: 'この形のファイルは読めません。テキスト（.txt）かWord（.docx）で保存しなおすか、本文を下の欄に貼ってください。',
+    docxBad: 'Wordファイルを読めませんでした。テキスト（.txt）で保存しなおすか、本文を下の欄に貼ってください。',
+    jsonFile: 'これはJSONファイルです。手順3の「JSONファイルを読む」から読んでください。',
+    s2: '「指示文をコピー」を押して、Claudeのチャットに貼って送ります。',
+    bprompt: '指示文をコピー', lpview: '指示文を見る',
+    copied: 'コピーしました。Claudeに貼って送ってください。', copyFail: 'コピーできませんでした。「指示文を見る」を開いて、全部えらんでコピーしてください。',
+    needInput: { work: '作品名か本文（ファイル）を入れてください。', paper: '論文の題か本文（ファイル）を入れてください。' },
+    attach: (f) => '「' + f + '」をClaudeに添付するのを忘れないでください。',
+    s3: 'Claudeが返したJSONを、下の欄に貼って「図を描く」を押します。',
+    draw: '図を描く', ljfile: 'JSONファイルを読む', clear: '欄を空にする',
+    drawn: '描きました。下の図を見てください。',
+    bad: 'JSONの形が正しくありません。Claudeの答えの ```json から ``` までを、そのまま貼ってください。',
+    miss: (w) => '足りないところがあります：' + w,
+    missW: { characters: '人物（characters）', stages: '段階（stages）', events: 'できごと（events）', relations: 'つながり（relations）' },
+    warn: (n) => '描きました。ただし、だれのことかわからない線を' + n + '本はずしました。',
+    wrongMode: { work: 'これは論文版のJSONなので、論文版に切りかえて描きました。', paper: 'これは文学作品版のJSONなので、文学作品版に切りかえて描きました。' },
+    fig: '図', samples: { ahmed: '4人の比較：朴正煕・金大中・金泳三・金鍾泌', psample: '見本：話の出どころ（百科事典の記事）', mine: '作ったもの' },
+    genji: '見本：源氏物語（別のページ）',
+    snote: { ahmed: '韓国の政治家4人の一生を、記録に残る出来事だけで12枚の図にしました（確認用）。だれが正しいかという評価は入れていません。', psample: '見本は、論文ではなく、英語版ウィキペディアの記事を論文のかわりに使って作りました。', mine: '自分で作った図です。ページを閉じると消えるので、残すときは「JSONを保存」を押してください。' },
+    all: { work: '全体', paper: '全体' }, one: { work: '1人', paper: '1つ' }, cmp: { work: '比較（2人）', paper: '比較（2つ）' },
+    tabAll: '全部', short11: '+1 吉凶グラフ',
+    st: '段階', unv: '図に入れなかったこと・確かめられないこと', note: 'まちがえやすいところ', src: '出典',
+    copyjson: 'JSONをコピー', save: 'JSONを保存', jcopied: 'JSONをコピーしました', saved: 'JSONファイルを保存しました',
+    err: '図を描くときに、うまくいかないところがありました。JSONを確かめてください。'
+  },
+  ko: {
+    ttl: '아키파이12', sub: '문학 작품이나 논문을 도해로 보는 앱',
+    mode: { work: '문학 작품판', paper: '논문판' },
+    modenote: { work: '문학 작품판: 12장의 도해(10종 도해+길흉 그래프+인물 관계도)로 봅니다.', paper: '논문판: 논문에 맞는 4장만(1 구성도·6 ER도·8 트리·12 관계도)으로 이야기·자료·연구자의 연결을 봅니다.' },
+    make: '내 작품·논문으로 만들기',
+    privacy: '파일은 이 페이지 안에서만 읽습니다. 어디에도 보내지 않습니다. 다만 지시문을 Claude에 붙여 넣으면 그 내용은 Claude로 갑니다.',
+    s1: { work: '작품 이름을 쓰거나 작품 텍스트 파일을 고릅니다. 둘 중 하나만 해도 됩니다.', paper: '논문 제목을 쓰고 논문 파일을 고릅니다.' },
+    ltitle: { work: '작품 이름', paper: '논문 제목' },
+    lfile: { work: '작품 파일 고르기', paper: '논문 파일 고르기' },
+    types: '읽을 수 있는 파일: .txt .md .csv .html .docx(워드). PDF는 여기서 읽지 않습니다. PDF는 지시문과 함께 Claude에 직접 첨부하세요.',
+    lbody: '읽은 본문 보기·고치기(여기에 붙여 넣어도 됩니다)',
+    count: (n) => '본문 ' + n.toLocaleString() + '자',
+    nobody: '본문 없음',
+    lwith: '본문을 지시문에 넣기',
+    long: (n) => '본문이 길어서(' + n.toLocaleString() + '자) 지시문에 넣으면 Claude가 한 번에 다 못 읽을 수 있습니다. 지금은 본문을 넣지 않는 형태로 했습니다. 지시문과 함께 파일을 Claude에 직접 첨부하세요.',
+    longOn: (n) => '본문이 깁니다(' + n.toLocaleString() + '자). 잘 안 되면 「본문을 지시문에 넣기」를 끄고 파일을 직접 첨부하세요.',
+    read: { text: '읽었습니다', html: '웹 페이지의 글자만 읽었습니다', docx: '워드의 글자만 읽었습니다(그림·표 모양은 들어가지 않습니다)' },
+    pdf: 'PDF는 여기서 읽지 않습니다. 지시문은 파일을 첨부하는 형태로 했습니다. 2단계 지시문과 함께 PDF를 Claude에 첨부하세요.',
+    other: '이 형식의 파일은 읽을 수 없습니다. 텍스트(.txt)나 워드(.docx)로 다시 저장하거나, 본문을 아래 칸에 붙여 넣으세요.',
+    docxBad: '워드 파일을 읽지 못했습니다. 텍스트(.txt)로 다시 저장하거나, 본문을 아래 칸에 붙여 넣으세요.',
+    jsonFile: '이것은 JSON 파일입니다. 3단계의 「JSON 파일 읽기」로 읽으세요.',
+    s2: '「지시문 복사」를 눌러 Claude 대화창에 붙여 넣고 보냅니다.',
+    bprompt: '지시문 복사', lpview: '지시문 보기',
+    copied: '복사했습니다. Claude에 붙여 넣고 보내세요.', copyFail: '복사하지 못했습니다. 「지시문 보기」를 열고 전부 골라 복사하세요.',
+    needInput: { work: '작품 이름이나 본문(파일)을 넣어 주세요.', paper: '논문 제목이나 본문(파일)을 넣어 주세요.' },
+    attach: (f) => '「' + f + '」를 Claude에 첨부하는 것을 잊지 마세요.',
+    s3: 'Claude가 돌려준 JSON을 아래 칸에 붙여 넣고 「그리기」를 누릅니다.',
+    draw: '그리기', ljfile: 'JSON 파일 읽기', clear: '칸 비우기',
+    drawn: '그렸습니다. 아래 도해를 보세요.',
+    bad: 'JSON 형식이 올바르지 않습니다. Claude 답의 ```json 부터 ``` 까지를 그대로 붙여 넣으세요.',
+    miss: (w) => '모자란 곳이 있습니다: ' + w,
+    missW: { characters: '인물(characters)', stages: '단계(stages)', events: '사건(events)', relations: '연결(relations)' },
+    warn: (n) => '그렸습니다. 다만 누구인지 알 수 없는 선 ' + n + '개를 뺐습니다.',
+    wrongMode: { work: '논문판 JSON이어서 논문판으로 바꿔 그렸습니다.', paper: '문학 작품판 JSON이어서 문학 작품판으로 바꿔 그렸습니다.' },
+    fig: '도해', samples: { ahmed: '네 사람 비교: 박정희·김대중·김영삼·김종필', psample: '견본: 이야기의 출처(백과사전 기사)', mine: '만든 것' },
+    genji: '견본: 겐지 이야기(다른 페이지)',
+    snote: { ahmed: '한국 정치인 네 사람의 일생을 기록에 남은 사건만으로 12장의 도해로 만들었습니다(확인용). 누가 옳았는지에 대한 평가는 넣지 않았습니다.', psample: '견본은 논문이 아니라 영어판 위키백과 기사를 논문 대신 써서 만들었습니다.', mine: '직접 만든 도해입니다. 페이지를 닫으면 사라지므로, 남기려면 「JSON 저장」을 누르세요.' },
+    all: { work: '전체', paper: '전체' }, one: { work: '1명', paper: '1개' }, cmp: { work: '비교(2명)', paper: '비교(2개)' },
+    tabAll: '전부', short11: '+1 길흉 그래프',
+    st: '단계', unv: '도해에 넣지 않은 것·확인할 수 없는 것', note: '헷갈리기 쉬운 점', src: '출처',
+    copyjson: 'JSON 복사', save: 'JSON 저장', jcopied: 'JSON을 복사했습니다', saved: 'JSON 파일을 저장했습니다',
+    err: '도해를 그리다가 잘 안 되는 곳이 있었습니다. JSON을 확인하세요.'
+  }
+};
+const $ = (i) => document.getElementById(i);
+const SAMPLES = JSON.parse($('samplesdata').textContent);
+const SAMPLE_MODE = { ahmed: 'work', psample: 'paper' };
+const st = { lang: 'ja', mode: 'work', view: 'all', tab: 'all', sel: {}, show: { work: 'ahmed', paper: 'psample' } };
+try { const o = JSON.parse(localStorage.getItem('archify12-app') || '{}'); for (const k of ['lang', 'mode', 'view']) if (o[k]) st[k] = o[k]; } catch (e) { /* 保存なし */ }
+if (!/^(ja|ko)$/.test(st.lang)) st.lang = 'ja';
+if (!/^(work|paper)$/.test(st.mode)) st.mode = 'work';
+if (!/^(all|one|cmp)$/.test(st.view)) st.view = 'all';
+const save = () => { try { localStorage.setItem('archify12-app', JSON.stringify({ lang: st.lang, mode: st.mode, view: st.view })); } catch (e) { /* 保存できない */ } };
+const mine = { work: null, paper: null };   // 自分で作ったデータ（ページの中だけ。保存しない）
+const input = { work: { title: '', body: '', file: '', pdf: false, withBody: true }, paper: { title: '', body: '', file: '', pdf: false, withBody: true } };
+const U = () => S[st.lang];
+const T = (o) => (o && typeof o === 'object') ? (o[st.lang] != null ? o[st.lang] : o.ja) : (o == null ? '' : String(o));
+const msg = (id, t, cls) => { const e = $(id); e.textContent = t || ''; e.className = 'msg' + (cls ? ' ' + cls : ''); };
+
+// 貼られたJSONを、エンジンが描ける形にととのえる
+function normalize(d, mode) {
+  if (!d || typeof d !== 'object' || Array.isArray(d)) throw { key: 'bad' };
+  const u = U(), need = [];
+  const arr = (k) => { if (!Array.isArray(d[k])) d[k] = []; return d[k]; };
+  ['characters', 'groups', 'relations', 'stages', 'events', 'actions', 'unverified', 'notes', 'source'].forEach(arr);
+  if (!d.characters.length) need.push('characters');
+  if (mode === 'work') { if (!d.stages.length) need.push('stages'); if (!d.events.length) need.push('events'); }
+  else if (!d.relations.length) need.push('relations');
+  if (need.length) throw { key: 'miss', w: need.map((k) => u.missW[k]).join('、') };
+  if (d.ui && (typeof d.ui !== 'object' || Array.isArray(d.ui))) delete d.ui;
+  if (d.ui) for (const l of Object.keys(d.ui)) { const o = d.ui[l]; if (!o || typeof o !== 'object') { delete d.ui[l]; continue; } for (const k of Object.keys(o)) if (['t', 'legend'].includes(k) ? !Array.isArray(o[k]) : (typeof o[k] !== 'string' && (typeof o[k] !== 'object' || Array.isArray(o[k])))) delete o[k]; }
+  const seen = new Set();
+  d.characters = d.characters.filter((c) => c && c.id != null && !seen.has(String(c.id)) && seen.add(String(c.id)));
+  d.characters.forEach((c) => { c.id = String(c.id); if (!c.name) c.name = c.id; if (!['hero', 'partner', 'group', 'unk', 'other'].includes(c.type)) c.type = 'other'; if (!['up', 'down', 'unknown'].includes(c.ending)) delete c.ending; if (!Array.isArray(c.lifecycle)) c.lifecycle = []; });
+  const gids = new Set(d.groups.filter((g) => g && g.id != null).map((g) => String(g.id)));
+  d.groups = d.groups.filter((g) => g && g.id != null);
+  if (d.characters.some((c) => !gids.has(String(c.group)))) {
+    d.characters.forEach((c) => { if (!gids.has(String(c.group))) c.group = 'g_rest'; });
+    d.groups.push({ id: 'g_rest', name: { ja: '（そのほか）', ko: '(그 밖)' } });
+  }
+  const ids = new Set(d.characters.map((c) => c.id));
+  let dropped = 0;
+  const keep = (a, b) => { const ok = ids.has(String(a)) && ids.has(String(b)); if (!ok) dropped++; return ok; };
+  d.relations = d.relations.filter((r) => r && keep(r.a, r.b));
+  d.actions = d.actions.filter((a) => a && keep(a.from, a.to));
+  if (mode === 'paper') { d.mode = 'paper'; d.relations.forEach((r) => { r.kind = { same: 'family', judge: 'love', family: 'family', love: 'love' }[r.kind] || 'other'; }); }
+  else { delete d.mode; }
+  const sname = Object.fromEntries(d.stages.filter((s) => s && s.id != null).map((s) => [String(s.id), s.name]));
+  d.stages = d.stages.filter((s) => s && s.id != null);
+  d.events = d.events.filter((e) => e && sname[String(e.stage)] !== undefined);
+  d.events.forEach((e) => {
+    if (!e.ch) e.ch = sname[String(e.stage)];
+    if (!e.f || typeof e.f !== 'object') e.f = {};
+    for (const k of Object.keys(e.f)) { const v = Number(e.f[k]); if (!ids.has(k) || !isFinite(v)) delete e.f[k]; else e.f[k] = Math.max(-1, Math.min(1, v)); }
+    if (!e.acts || typeof e.acts !== 'object') e.acts = {};
+    for (const k of Object.keys(e.acts)) if (!ids.has(k)) delete e.acts[k];
+  });
+  if (mode === 'work' && !d.characters.some((c) => c.role === 'main')) d.characters.slice(0, 8).forEach((c) => { c.role = 'main'; });
+  d.source = d.source.filter((x) => x && x.label);
+  return { data: d, dropped };
+}
+
+for (const k of Object.keys(SAMPLES)) SAMPLES[k] = normalize(SAMPLES[k], SAMPLE_MODE[k]).data;
+const cur = () => { const s = st.show[st.mode]; return s === 'mine' ? mine[st.mode] : SAMPLES[s]; };
+const pickKey = () => st.mode + ':' + st.show[st.mode];
+function pick() {
+  const data = cur(), k = pickKey();
+  if (!st.sel[k]) { const m = data.characters.filter((c) => c.role === 'main'); const l = m.length ? m : data.characters; st.sel[k] = [l[0].id, (l[1] || l[0]).id]; }
+  return st.sel[k];
+}
+function fillSelects() {
+  const data = cur(), s = pick();
+  ['p1', 'p2'].forEach((id, i) => {
+    const el = $(id);
+    el.replaceChildren(...data.characters.map((c) => { const o = document.createElement('option'); o.value = c.id; o.textContent = T(c.name); return o; }));
+    if (!data.characters.some((c) => c.id === s[i])) s[i] = data.characters[Math.min(i, data.characters.length - 1)].id;
+    el.value = s[i];
+  });
+}
+const li = (arr, f) => arr.map((x) => { const el = document.createElement('li'); f(el, x); return el; });
+
+function drawInputs() {
+  const u = U(), m = st.mode, inp = input[m];
+  $('s1').textContent = u.s1[m]; $('l-title').textContent = u.ltitle[m]; $('l-file').textContent = u.lfile[m];
+  $('types').textContent = u.types; $('l-body').textContent = u.lbody; $('l-with').textContent = u.lwith;
+  $('title').value = inp.title; $('body').value = inp.body; $('withbody').checked = inp.withBody;
+  $('filename').textContent = inp.file;
+  const n = inp.body.length;
+  $('count').textContent = n ? u.count(n) : u.nobody;
+  $('withbody').disabled = !n;
+  $('longmsg').textContent = n > LIMIT ? (inp.withBody ? u.longOn(n) : u.long(n)) : '';
+  $('s2').textContent = u.s2; $('b-prompt').textContent = u.bprompt; $('l-pview').textContent = u.lpview;
+  $('s3').textContent = u.s3; $('b-draw').textContent = u.draw; $('l-jfile').textContent = u.ljfile; $('b-clear').textContent = u.clear;
+}
+
+function draw() {
+  const u = U(), m = st.mode, data = cur();
+  document.documentElement.lang = st.lang;
+  document.body.classList.toggle('ko', st.lang === 'ko');
+  document.title = u.ttl + ' — ' + u.mode[m];
+  $('ttl').textContent = u.ttl; $('sub').textContent = u.sub;
+  $('modes').setAttribute('aria-label', u.ttl);
+  for (const k of ['work', 'paper']) { $('m-' + k).textContent = u.mode[k]; $('m-' + k).setAttribute('aria-pressed', m === k); }
+  $('l-ja').setAttribute('aria-pressed', st.lang === 'ja'); $('l-ko').setAttribute('aria-pressed', st.lang === 'ko');
+  $('modenote').textContent = u.modenote[m];
+  $('h-make').textContent = u.make; $('privacy').textContent = u.privacy;
+  drawInputs();
+  $('h-fig').textContent = u.fig + '（' + u.mode[m] + '）';
+  // 見本ボタン
+  const keys = (m === 'work' ? ['ahmed'] : ['psample']).concat(mine[m] ? ['mine'] : []);
+  const btns = keys.map((k) => { const b = document.createElement('button'); b.textContent = u.samples[k]; b.setAttribute('aria-pressed', st.show[m] === k); b.onclick = () => { st.show[m] = k; draw(); }; return b; });
+  if (m === 'work') { const a = document.createElement('a'); a.href = GENJI; a.textContent = u.genji; a.rel = 'noopener'; a.style.alignSelf = 'center'; btns.push(a); }
+  $('samples').replaceChildren(...btns);
+  $('samplenote').textContent = u.snote[st.show[m]];
+  $('figtitle').textContent = [T(data.title), T(data.author)].filter(Boolean).join('　');
+  $('v-all').textContent = u.all[m]; $('v-one').textContent = u.one[m]; $('v-cmp').textContent = u.cmp[m];
+  for (const v of ['all', 'one', 'cmp']) $('v-' + v).setAttribute('aria-pressed', st.view === v);
+  fillSelects();
+  $('p1').hidden = st.view === 'all'; $('p2').hidden = st.view !== 'cmp';
+  // タブ（論文版は 1・6・8・12 の4枚だけ）
+  const L = Object.assign({}, Archify.UI[st.lang], m === 'paper' ? Archify.PAPER[st.lang] : {}, (data.ui && data.ui[st.lang]) || {});
+  const tl = Array.isArray(L.t) ? L.t : Archify.UI[st.lang].t;
+  const idx = m === 'paper' ? Archify.PAPER_DIAGRAMS : tl.map((_, i) => i);
+  if (st.tab !== 'all' && !idx.includes(Number(st.tab))) st.tab = 'all';
+  const short = (i) => { const t = String(tl[i] || Archify.UI[st.lang].t[i]).replace(/[（(].*$/, ''); return i === 10 ? u.short11 : (i === 11 ? 12 : i + 1) + ' ' + t; };
+  const tabs = [['all', u.tabAll]].concat(idx.map((i) => [String(i), short(i)]));
+  $('tabs').replaceChildren(...tabs.map(([k, lab]) => { const b = document.createElement('button'); b.textContent = lab; b.setAttribute('aria-pressed', st.tab === k); b.onclick = () => { st.tab = k; draw(); }; return b; }));
+  const s = pick();
+  const ids = st.view === 'all' ? [] : st.view === 'one' ? [s[0]] : [s[0], s[1]].filter((v, i, a) => a.indexOf(v) === i);
+  try { $('fig').innerHTML = Archify.Engine(data, st.lang, { ids }).render(st.tab); }
+  catch (e) { $('fig').textContent = u.err; }
+  $('h-st').textContent = u.st; $('h-unv').textContent = u.unv; $('h-note').textContent = u.note; $('h-src').textContent = u.src;
+  $('h-st').hidden = $('stages').hidden = m === 'paper' || !(data.stages || []).length;
+  $('stages').replaceChildren(...li(data.stages || [], (e, x) => { const b = document.createElement('b'); b.textContent = T(x.name); e.append(b); if (x.summary) e.append(document.createElement('br'), document.createTextNode(T(x.summary))); }));
+  $('unv').replaceChildren(...li(data.unverified || [], (e, x) => { e.textContent = T(x); }));
+  $('notes').replaceChildren(...li(data.notes || [], (e, x) => { e.textContent = T(x); }));
+  $('src').replaceChildren(...li(data.source || [], (e, x) => {
+    if (/^https:\/\//.test(x.url || '')) { const a = document.createElement('a'); a.href = x.url; a.textContent = T(x.label); a.rel = 'noopener noreferrer'; a.target = '_blank'; e.append(a); }
+    else e.textContent = T(x.label);
+  }));
+  $('b-copyjson').textContent = u.copyjson; $('b-save').textContent = u.save;
+  const at = $('tabs').querySelector('[aria-pressed=true]'); if (at && at.scrollIntoView) at.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+}
+
+function promptText() {
+  const inp = input[st.mode];
+  return Prompt.build({ mode: st.mode, title: inp.title.trim(), body: inp.body, fileName: inp.file, withBody: inp.withBody && !!inp.body });
+}
+function copy(text, okId, okText, failText, onFail) {
+  const done = () => msg(okId, okText, 'ok');
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, () => { msg(okId, failText, 'warn'); if (onFail) onFail(); });
+  else { msg(okId, failText, 'warn'); if (onFail) onFail(); }
+}
+
+$('l-ja').onclick = () => { st.lang = 'ja'; save(); draw(); };
+$('l-ko').onclick = () => { st.lang = 'ko'; save(); draw(); };
+for (const k of ['work', 'paper']) $('m-' + k).onclick = () => { st.mode = k; st.tab = 'all'; save(); ['fmsg', 'pmsg', 'msg', 'smsg'].forEach((i) => msg(i, '')); $('pview').value = ''; draw(); };
+for (const v of ['all', 'one', 'cmp']) $('v-' + v).onclick = () => { st.view = v; save(); draw(); };
+$('p1').onchange = (e) => { pick()[0] = e.target.value; draw(); };
+$('p2').onchange = (e) => { pick()[1] = e.target.value; draw(); };
+$('title').oninput = (e) => { input[st.mode].title = e.target.value; };
+$('body').oninput = (e) => { const inp = input[st.mode], was = inp.body.length; inp.body = e.target.value; if (!was && inp.body.length) inp.withBody = inp.body.length <= LIMIT; drawInputs(); };
+$('withbody').onchange = (e) => { input[st.mode].withBody = e.target.checked; drawInputs(); };
+$('file').onchange = async (e) => {
+  const f = e.target.files && e.target.files[0]; e.target.value = '';
+  if (!f) return;
+  const u = U(), inp = input[st.mode];
+  const r = await Reader.read(f);
+  if (r.kind === 'json') { msg('fmsg', u.jsonFile, 'warn'); return; }
+  inp.file = f.name;
+  if (r.ok) {
+    inp.body = r.text.trim(); inp.pdf = false;
+    inp.withBody = inp.body.length <= LIMIT;
+    if (!inp.title) inp.title = f.name.replace(/\.[^.]+$/, '');
+    msg('fmsg', u.read[r.kind], 'ok');
+    $('bodybox').open = false;
+  } else {
+    inp.body = ''; inp.withBody = false; inp.pdf = r.kind === 'pdf';
+    if (r.kind !== 'pdf') inp.file = '';
+    msg('fmsg', r.kind === 'pdf' ? u.pdf : r.kind === 'docx' ? u.docxBad : u.other, 'warn');
+  }
+  drawInputs();
+};
+$('b-prompt').onclick = () => {
+  const u = U(), inp = input[st.mode];
+  if (!inp.title.trim() && !inp.body && !inp.file) { msg('pmsg', u.needInput[st.mode], 'warn'); return; }
+  const p = promptText();
+  $('pview').value = p;
+  const attachNote = inp.file && !(inp.withBody && inp.body) ? ' ' + u.attach(inp.file) : '';
+  copy(p, 'pmsg', u.copied + attachNote, u.copyFail, () => { $('pview').closest('details').open = true; $('pview').select(); });
+};
+function takeJSON(text) {
+  const u = U();
+  let raw = String(text || '').trim();
+  const fence = raw.match(/```(?:json)?\s*([\s\S]*?)```/i); if (fence) raw = fence[1];
+  const a = raw.indexOf('{'), b = raw.lastIndexOf('}'); if (a >= 0 && b > a) raw = raw.slice(a, b + 1);
+  let d;
+  try { d = JSON.parse(raw); } catch (e) { msg('msg', u.bad, 'warn'); return; }
+  let note = '';
+  const want = d && d.mode === 'paper' ? 'paper' : (d && Array.isArray(d.events) && d.events.length ? 'work' : st.mode);
+  if (want !== st.mode) { note = u.wrongMode[st.mode]; st.mode = want; save(); }
+  try {
+    const r = normalize(d, st.mode);
+    mine[st.mode] = r.data; st.show[st.mode] = 'mine'; delete st.sel[st.mode + ':mine']; st.tab = 'all';
+    draw();
+    msg('msg', [note, r.dropped ? u.warn(r.dropped) : u.drawn].filter(Boolean).join(' '), r.dropped ? 'warn' : 'ok');
+  } catch (e) { msg('msg', e && e.key === 'miss' ? u.miss(e.w) : u.bad, 'warn'); }
+}
+$('b-draw').onclick = () => takeJSON($('json').value);
+$('jfile').onchange = async (e) => { const f = e.target.files && e.target.files[0]; e.target.value = ''; if (!f) return; const t = Reader.decodeBest(await f.arrayBuffer()); $('json').value = t; takeJSON(t); };
+$('b-clear').onclick = () => { $('json').value = ''; msg('msg', ''); };
+$('b-copyjson').onclick = () => { const u = U(); copy(JSON.stringify(cur(), null, 1), 'smsg', u.jcopied, u.copyFail); };
+$('b-save').onclick = () => {
+  const u = U(), data = cur();
+  const name = (T(data.title) || 'archify12').replace(/[\\/:*?"<>|\s]+/g, '_').slice(0, 40) + '.json';
+  const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 1)], { type: 'application/json' }));
+  const a = document.createElement('a'); a.href = url; a.download = name; document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  msg('smsg', u.saved, 'ok');
+};
+draw();
+}
+
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
