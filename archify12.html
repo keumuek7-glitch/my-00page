@@ -30,6 +30,8 @@ main{padding:0 16px 48px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:18px}
 .card h2{margin-top:0}
 .step{display:grid;grid-template-columns:34px 1fr;gap:10px;margin:16px 0 0}
+#edition{margin-top:14px;padding:10px 14px;border-radius:10px;background:var(--band)}
+#edition p{margin:4px 0}#ed-name{background:var(--acc);color:#fff;margin-right:6px}
 .step>b{display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:var(--acc);color:#fff;font-size:17px}
 .step p{margin:2px 0 8px}
 label.file{display:inline-flex;align-items:center;min-height:46px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--band);cursor:pointer;font-weight:600}
@@ -73,6 +75,7 @@ textarea{width:100%;min-height:150px;font:15px/1.5 ui-monospace,monospace;border
 </div>
 </div></header>
 <main>
+<div id="edition"><p><span class="badge" id="ed-name"></span><span id="ed-desc"></span></p><p class="small"><a id="ed-link" href="https://claude.ai/artifact/XwzzsLJaTD3LE5KZn1X2Pu" target="_blank" rel="noopener"></a> <span id="ed-note"></span></p></div>
 <p id="modenote" class="small" style="margin-top:14px"></p>
 
 <section class="card" aria-labelledby="h-make">
@@ -1109,6 +1112,7 @@ const GENJI = 'https://keumuek7-glitch.github.io/my-00page/genji-all.html';
 const S = {
   ja: {
     ttl: 'アキファイ12', sub: '文学作品や論文を、図にして見るアプリ',
+    ed: { name: '汎用AI版', desc: '指示文をコピーして、Claude・ChatGPT・Geminiなど、どのAIのチャットにも貼れます。AIが返したJSONをこのページに貼ると図になります。ログインなしで、だれでも開けます。', link: 'Claude AI専用版（claude.aiで開く）', note: '「図を作る」ボタン一つで図ができる版です。共有された人だけが開けます。' },
     mode: { work: '文学作品版', paper: '論文版' },
     modenote: { work: '文学作品版：12枚の図（10種の図＋吉凶グラフ＋人物関係図）で見ます。', paper: '論文版：論文に合う4枚だけ（1 構成図・6 ER図・8 ツリー・12 関係図）で、話・資料・研究者のつながりを見ます。' },
     make: '自分の作品・論文で作る',
@@ -1161,6 +1165,7 @@ const S = {
   },
   ko: {
     ttl: '아키파이12', sub: '문학 작품이나 논문을 도해로 보는 앱',
+    ed: { name: '범용 AI 버전', desc: '지시문을 복사해서 Claude·ChatGPT·Gemini 등 어떤 AI 대화창에도 붙여 넣을 수 있습니다. AI가 돌려준 JSON을 이 페이지에 붙이면 도해가 됩니다. 로그인 없이 누구나 열 수 있습니다.', link: 'Claude AI 전용 버전(claude.ai에서 열기)', note: '「도해 만들기」 버튼 하나로 도해가 나오는 버전입니다. 공유받은 사람만 열 수 있습니다.' },
     mode: { work: '문학 작품판', paper: '논문판' },
     modenote: { work: '문학 작품판: 12장의 도해(10종 도해+길흉 그래프+인물 관계도)로 봅니다.', paper: '논문판: 논문에 맞는 4장만(1 구성도·6 ER도·8 트리·12 관계도)으로 이야기·자료·연구자의 연결을 봅니다.' },
     make: '내 작품·논문으로 만들기',
@@ -1312,6 +1317,7 @@ function draw() {
   $('modes').setAttribute('aria-label', u.ttl);
   for (const k of ['work', 'paper']) { $('m-' + k).textContent = u.mode[k]; $('m-' + k).setAttribute('aria-pressed', m === k); }
   $('l-ja').setAttribute('aria-pressed', st.lang === 'ja'); $('l-ko').setAttribute('aria-pressed', st.lang === 'ko');
+  $('ed-name').textContent = u.ed.name; $('ed-desc').textContent = u.ed.desc; $('ed-link').textContent = u.ed.link; $('ed-note').textContent = u.ed.note;
   $('modenote').textContent = u.modenote[m];
   $('h-make').textContent = u.make; $('privacy').textContent = u.privacy;
   drawInputs();
