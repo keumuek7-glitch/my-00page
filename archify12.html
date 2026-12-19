@@ -82,7 +82,7 @@ textarea{width:100%;min-height:150px;font:15px/1.5 ui-monospace,monospace;border
 <label for="title" id="l-title" class="small"></label>
 <input type="text" id="title" autocomplete="off">
 <div class="bar">
-<label class="file"><span id="l-file"></span><input type="file" id="file" accept=".txt,.text,.md,.csv,.tsv,.html,.htm,.docx,.pdf,text/plain,text/html"></label>
+<label class="file"><span id="l-file"></span><input type="file" id="file" accept=".txt,.text,.md,.csv,.tsv,.html,.htm,.docx,.hwpx,.hwp,.pdf,text/plain,text/html,application/pdf,application/hwp+zip,application/vnd.hancom.hwpx,application/haansofthwpx,application/x-hwp,application/haansofthwp"></label>
 <span class="small" id="filename"></span>
 </div>
 <p class="small" id="types"></p>
@@ -892,9 +892,10 @@ const Prompt = (() => {
 </script>
 <script>
 // ファイルを、このページの中だけで文字にする（どこにも送らない）。
-// 読める形: .txt .md .csv .tsv .html .htm .docx（.pdf などは読まずに、Claudeに直接添付してもらう）
+// 読める形: .txt .md .csv .tsv .html .htm .docx .hwpx .pdf（文字のあるPDF）
+// 古いハングル（.hwp）と、文字のないPDF（スキャンした絵）は読めないので、保存しなおすかClaudeに直接添付してもらう。
 const Reader = (() => {
-  const TEXT = /\.(txt|text|md|markdown|csv|tsv)$/i, HTML = /\.(html?|xhtml)$/i, DOCX = /\.docx$/i;
+  const TEXT = /\.(txt|text|md|markdown|csv|tsv)$/i, HTML = /\.(html?|xhtml)$/i, DOCX = /\.docx$/i, HWPX = /\.hwpx$/i, HWP = /\.hwp$/i, PDF = /\.pdf$/i;
 
   function decodeBest(buf) {
     const u8 = new Uint8Array(buf);
@@ -927,42 +928,104 @@ const Reader = (() => {
     return new Uint8Array(await new Response(out).arrayBuffer());
   }
 
-  // .docx（中身は zip）から word/document.xml を取り出して文字にする
-  async function docxToText(buf) {
+  // zip の中から、want(名前) が true のファイルを取り出す（zip の中の順番で返す）。.docx と .hwpx に使う。
+  async function unzip(buf, want) {
     const u8 = new Uint8Array(buf), dv = new DataView(buf);
     let eocd = -1;
     for (let i = u8.length - 22; i >= Math.max(0, u8.length - 65557); i--) { if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; } }
     if (eocd < 0) throw new Error('zip');
     const count = dv.getUint16(eocd + 10, true);
     let p = dv.getUint32(eocd + 16, true);
-    const dec = new TextDecoder('utf-8');
+    const dec = new TextDecoder('utf-8'), out = [];
     for (let k = 0; k < count; k++) {
       if (dv.getUint32(p, true) !== 0x02014b50) throw new Error('zip');
       const method = dv.getUint16(p + 10, true), csize = dv.getUint32(p + 20, true);
       const nlen = dv.getUint16(p + 28, true), xlen = dv.getUint16(p + 30, true), clen = dv.getUint16(p + 32, true);
       const off = dv.getUint32(p + 42, true);
       const name = dec.decode(u8.subarray(p + 46, p + 46 + nlen));
-      if (name === 'word/document.xml') {
+      if (want(name)) {
         const start = off + 30 + dv.getUint16(off + 26, true) + dv.getUint16(off + 28, true);
         const raw = u8.subarray(start, start + csize);
-        const data = method === 0 ? raw : await inflate(raw);
-        return xmlToText(dec.decode(data));
+        out.push({ name, text: dec.decode(method === 0 ? raw : await inflate(raw)) });
       }
       p += 46 + nlen + xlen + clen;
     }
-    throw new Error('zip');
+    return out;
+  }
+
+  // .docx（中身は zip）から word/document.xml を取り出して文字にする
+  async function docxToText(buf) {
+    const f = await unzip(buf, (n) => n === 'word/document.xml');
+    if (!f.length) throw new Error('zip');
+    return xmlToText(f[0].text);
+  }
+
+  // .hwpx（新しいハングルの形。中身は zip）から Contents/section0.xml, section1.xml … を順に取り出して文字にする
+  async function hwpxToText(buf) {
+    const num = (n) => parseInt(n.match(/(\d+)\.xml$/i)[1], 10);
+    const f = await unzip(buf, (n) => /^Contents\/section\d+\.xml$/i.test(n));
+    if (!f.length) throw new Error('hwpx');
+    f.sort((a, b) => num(a.name) - num(b.name));
+    return f.map((x) => hwpxXmlToText(x.text)).filter(Boolean).join('\n\n');
+  }
+
+  function decodeEnt(t) {
+    const ent = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'" };
+    return t.replace(/&(#x[0-9a-f]+|#\d+|\w+);/gi, (m, e) => e[0] === '#' ? String.fromCodePoint(e[1] === 'x' || e[1] === 'X' ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10)) : (ent[e] != null ? ent[e] : m));
   }
 
   function xmlToText(x) {
-    const ent = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'" };
-    return x
+    return decodeEnt(x
       .replace(/<w:tab\/>/g, '\t').replace(/<w:br[^>]*\/>/g, '\n').replace(/<\/w:p>/g, '\n')
-      .replace(/<[^>]+>/g, '')
-      .replace(/&(#x[0-9a-f]+|#\d+|\w+);/gi, (m, e) => e[0] === '#' ? String.fromCodePoint(e[1] === 'x' || e[1] === 'X' ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10)) : (ent[e] != null ? ent[e] : m))
+      .replace(/<[^>]+>/g, ''))
       .replace(/\n{3,}/g, '\n\n').trim();
   }
 
-  // 返り値: { ok, text?, kind: 'text'|'html'|'docx'|'pdf'|'other'|'json' }
+  // ハングルの本文は <hp:t> の中だけにある。段落（<hp:p>）の終わりで改行する。
+  function hwpxXmlToText(x) {
+    x = x.replace(/<(?:[\w-]+:)?t(?:\s[^>]*)?\/>/g, ''); // 中身のない <hp:t/> を消す
+    const re = /<(?:[\w-]+:)?t(?:\s[^>]*)?>([\s\S]*?)<\/(?:[\w-]+:)?t>|<\/(?:[\w-]+:)?p>/g;
+    let out = '', m;
+    while ((m = re.exec(x))) {
+      if (m[1] === undefined) out += '\n';
+      else out += decodeEnt(m[1].replace(/<(?:[\w-]+:)?tab\b[^>]*>/g, '\t').replace(/<(?:[\w-]+:)?lineBreak\b[^>]*>/g, '\n').replace(/<[^>]+>/g, ''));
+    }
+    return out.replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+  }
+
+  // PDF は pdf.js で文字を取り出す。pdf.js は PDF を選んだときだけインターネット（jsDelivr）から取ってくる。
+  // PDF の中身はこのページの中だけで読み、どこにも送らない。
+  const PDFJS = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/';
+  let pdfLib = null;
+  async function loadPdfLib() {
+    if (!pdfLib) pdfLib = import(PDFJS + 'legacy/build/pdf.min.mjs').then((m) => { m.GlobalWorkerOptions.workerSrc = PDFJS + 'legacy/build/pdf.worker.min.mjs'; return m; });
+    try { return await pdfLib; } catch (e) { pdfLib = null; throw e; }
+  }
+  async function pdfToText(buf, lib) {
+    const doc = await lib.getDocument({ data: new Uint8Array(buf), cMapUrl: PDFJS + 'cmaps/', cMapPacked: true, isEvalSupported: false, disableFontFace: true }).promise;
+    const pages = [];
+    try {
+      for (let i = 1; i <= doc.numPages; i++) {
+        const page = await doc.getPage(i);
+        const tc = await page.getTextContent();
+        let t = '';
+        for (const it of tc.items) { if (typeof it.str !== 'string') continue; t += it.str; if (it.hasEOL) t += '\n'; }
+        pages.push(t.replace(/[ \t]+\n/g, '\n').trim());
+        page.cleanup();
+      }
+    } finally { doc.destroy(); }
+    return { text: pages.filter(Boolean).join('\n\n'), pages: doc.numPages };
+  }
+  // 文字がほとんどない（スキャンした絵）か、こわれた文字ばかりなら、読めなかったことにする
+  function pdfLooksEmpty(text, pages) {
+    const chars = text.replace(/\s/g, '');
+    if (chars.length < Math.max(20, pages * 10)) return true;
+    const bad = (chars.match(/[\uFFFD\uE000-\uF8FF\u0000-\u001F]/g) || []).length;
+    return bad / chars.length > 0.3;
+  }
+
+  // 返り値: { ok, text?, kind: 'text'|'html'|'docx'|'hwpx'|'hwp'|'pdf'|'pdfScan'|'pdfNet'|'pdfBad'|'other'|'json' }
+  // kind が 'pdf' で始まって ok が false のときは、PDF を Claude に直接添付してもらう。
   async function read(file) {
     const n = file.name || '';
     if (/\.json$/i.test(n)) return { ok: true, kind: 'json', text: decodeBest(await file.arrayBuffer()) };
@@ -972,10 +1035,23 @@ const Reader = (() => {
       try { return { ok: true, kind: 'docx', text: await docxToText(await file.arrayBuffer()) }; }
       catch (e) { return { ok: false, kind: 'docx' }; }
     }
-    if (/\.pdf$/i.test(n)) return { ok: false, kind: 'pdf' };
+    if (HWPX.test(n)) {
+      try { return { ok: true, kind: 'hwpx', text: await hwpxToText(await file.arrayBuffer()) }; }
+      catch (e) { return { ok: false, kind: 'hwpx' }; }
+    }
+    if (HWP.test(n)) return { ok: false, kind: 'hwp' };
+    if (PDF.test(n) || file.type === 'application/pdf') {
+      let lib;
+      try { lib = await loadPdfLib(); } catch (e) { return { ok: false, kind: 'pdfNet' }; }
+      try {
+        const r = await pdfToText(await file.arrayBuffer(), lib);
+        if (pdfLooksEmpty(r.text, r.pages)) return { ok: false, kind: 'pdfScan' };
+        return { ok: true, kind: 'pdf', text: r.text };
+      } catch (e) { return { ok: false, kind: 'pdfBad' }; }
+    }
     return { ok: false, kind: 'other' };
   }
-  return { read, docxToText, xmlToText, decodeBest };
+  return { read, docxToText, hwpxToText, hwpxXmlToText, xmlToText, decodeBest, pdfToText, pdfLooksEmpty };
 })();
 
 </script>
@@ -993,15 +1069,20 @@ const S = {
     s1: { work: '作品名を書くか、作品のテキストファイルを選びます。どちらか一つでもかまいません。', paper: '論文の題を書いて、論文のファイルを選びます。' },
     ltitle: { work: '作品名', paper: '論文の題' },
     lfile: { work: '作品のファイルを選ぶ', paper: '論文のファイルを選ぶ' },
-    types: '読めるファイル：.txt .md .csv .html .docx（Word）。PDFはここでは読みません。PDFは指示文といっしょにClaudeに直接添付してください。',
+    types: '読めるファイル：.txt .md .csv .html .docx（Word）.hwpx（ハングル）.pdf（文字のあるPDF）。古いハングル（.hwp）は、ハングルで .hwpx か .docx に保存しなおしてください。PDFを選んだときだけ、読むための道具（pdf.js）をインターネットから取ってきます。ファイルはどこにも送りません。',
     lbody: '読んだ本文を見る・直す（ここに貼ってもかまいません）',
     count: (n) => '本文 ' + n.toLocaleString() + '字',
     nobody: '本文なし',
     lwith: '本文を指示文に入れる',
     long: (n) => '本文が長い（' + n.toLocaleString() + '字）ので、指示文に入れると、Claudeが一度に読みきれないことがあります。いまは本文を入れない形にしました。指示文といっしょに、ファイルをClaudeに直接添付してください。',
     longOn: (n) => '本文が長い（' + n.toLocaleString() + '字）です。うまくいかないときは、「本文を指示文に入れる」をはずして、ファイルを直接添付してください。',
-    read: { text: '読みました', html: 'ウェブページの文字だけを読みました', docx: 'Wordの文字だけを読みました（図や表の形は入りません）' },
-    pdf: 'PDFはここでは読みません。指示文はファイルを添付する形にしました。手順2の指示文といっしょに、PDFをClaudeに添付してください。',
+    read: { text: '読みました', html: 'ウェブページの文字だけを読みました', docx: 'Wordの文字だけを読みました（図や表の形は入りません）', hwpx: 'ハングルの文字だけを読みました（図や表の形は入りません）', pdf: 'PDFの文字だけを読みました（図や表の形は入りません。2段組みや縦書きは、文の順番がずれることがあります。「読んだ本文を見る・直す」で確かめてください）' },
+    reading: '読んでいます…',
+    pdfScan: 'このPDFは、文字ではなく絵（スキャンした紙など）のようで、文字を読めませんでした。指示文はファイルを添付する形にしました。手順2の指示文といっしょに、PDFをClaudeに添付してください。',
+    pdfNet: 'PDFを読むための道具をインターネットから取ってこられませんでした。インターネットにつながっているか確かめて、もう一度選んでください。または、手順2の指示文といっしょに、PDFをClaudeに添付してください。',
+    pdfBad: 'PDFを読めませんでした（パスワードがかかっているか、ファイルがこわれています）。手順2の指示文といっしょに、PDFをClaudeに添付してください。',
+    hwp: '古いハングルの形（.hwp）は読めません。ハングルで「다른 이름으로 저장」を選び、「HWPX 문서（*.hwpx）」か「MS 워드 문서（*.docx）」で保存しなおしてから選んでください。',
+    hwpxBad: 'ハングルファイルを読めませんでした。ハングルで .docx か .txt に保存しなおすか、本文を下の欄に貼ってください。',
     other: 'この形のファイルは読めません。テキスト（.txt）かWord（.docx）で保存しなおすか、本文を下の欄に貼ってください。',
     docxBad: 'Wordファイルを読めませんでした。テキスト（.txt）で保存しなおすか、本文を下の欄に貼ってください。',
     jsonFile: 'これはJSONファイルです。手順3の「JSONファイルを読む」から読んでください。',
@@ -1036,15 +1117,20 @@ const S = {
     s1: { work: '작품 이름을 쓰거나 작품 텍스트 파일을 고릅니다. 둘 중 하나만 해도 됩니다.', paper: '논문 제목을 쓰고 논문 파일을 고릅니다.' },
     ltitle: { work: '작품 이름', paper: '논문 제목' },
     lfile: { work: '작품 파일 고르기', paper: '논문 파일 고르기' },
-    types: '읽을 수 있는 파일: .txt .md .csv .html .docx(워드). PDF는 여기서 읽지 않습니다. PDF는 지시문과 함께 Claude에 직접 첨부하세요.',
+    types: '읽을 수 있는 파일: .txt .md .csv .html .docx(워드) .hwpx(한글) .pdf(글자가 있는 PDF). 예전 한글 파일(.hwp)은 한글에서 .hwpx나 .docx로 다시 저장하세요. PDF를 고를 때만 읽는 도구(pdf.js)를 인터넷에서 가져옵니다. 파일은 어디에도 보내지 않습니다.',
     lbody: '읽은 본문 보기·고치기(여기에 붙여 넣어도 됩니다)',
     count: (n) => '본문 ' + n.toLocaleString() + '자',
     nobody: '본문 없음',
     lwith: '본문을 지시문에 넣기',
     long: (n) => '본문이 길어서(' + n.toLocaleString() + '자) 지시문에 넣으면 Claude가 한 번에 다 못 읽을 수 있습니다. 지금은 본문을 넣지 않는 형태로 했습니다. 지시문과 함께 파일을 Claude에 직접 첨부하세요.',
     longOn: (n) => '본문이 깁니다(' + n.toLocaleString() + '자). 잘 안 되면 「본문을 지시문에 넣기」를 끄고 파일을 직접 첨부하세요.',
-    read: { text: '읽었습니다', html: '웹 페이지의 글자만 읽었습니다', docx: '워드의 글자만 읽었습니다(그림·표 모양은 들어가지 않습니다)' },
-    pdf: 'PDF는 여기서 읽지 않습니다. 지시문은 파일을 첨부하는 형태로 했습니다. 2단계 지시문과 함께 PDF를 Claude에 첨부하세요.',
+    read: { text: '읽었습니다', html: '웹 페이지의 글자만 읽었습니다', docx: '워드의 글자만 읽었습니다(그림·표 모양은 들어가지 않습니다)', hwpx: '한글 파일의 글자만 읽었습니다(그림·표 모양은 들어가지 않습니다)', pdf: 'PDF의 글자만 읽었습니다(그림·표 모양은 들어가지 않습니다. 2단 편집이나 세로쓰기는 문장 순서가 어긋날 수 있습니다. 「읽은 본문 보기·고치기」에서 확인하세요)' },
+    reading: '읽고 있습니다…',
+    pdfScan: '이 PDF는 글자가 아니라 그림(스캔한 종이 등)인 것 같아 글자를 읽지 못했습니다. 지시문은 파일을 첨부하는 형태로 했습니다. 2단계 지시문과 함께 PDF를 Claude에 첨부하세요.',
+    pdfNet: 'PDF를 읽는 도구를 인터넷에서 가져오지 못했습니다. 인터넷에 연결되어 있는지 확인하고 다시 고르세요. 아니면 2단계 지시문과 함께 PDF를 Claude에 첨부하세요.',
+    pdfBad: 'PDF를 읽지 못했습니다(비밀번호가 걸려 있거나 파일이 망가졌습니다). 2단계 지시문과 함께 PDF를 Claude에 첨부하세요.',
+    hwp: '예전 한글 형식(.hwp)은 읽을 수 없습니다. 한글에서 「다른 이름으로 저장」을 골라 「HWPX 문서(*.hwpx)」나 「MS 워드 문서(*.docx)」로 다시 저장한 뒤 고르세요.',
+    hwpxBad: '한글 파일을 읽지 못했습니다. 한글에서 .docx나 .txt로 다시 저장하거나, 본문을 아래 칸에 붙여 넣으세요.',
     other: '이 형식의 파일은 읽을 수 없습니다. 텍스트(.txt)나 워드(.docx)로 다시 저장하거나, 본문을 아래 칸에 붙여 넣으세요.',
     docxBad: '워드 파일을 읽지 못했습니다. 텍스트(.txt)로 다시 저장하거나, 본문을 아래 칸에 붙여 넣으세요.',
     jsonFile: '이것은 JSON 파일입니다. 3단계의 「JSON 파일 읽기」로 읽으세요.',
@@ -1234,6 +1320,7 @@ $('file').onchange = async (e) => {
   const f = e.target.files && e.target.files[0]; e.target.value = '';
   if (!f) return;
   const u = U(), inp = input[st.mode];
+  msg('fmsg', u.reading);
   const r = await Reader.read(f);
   if (r.kind === 'json') { msg('fmsg', u.jsonFile, 'warn'); return; }
   inp.file = f.name;
@@ -1244,9 +1331,10 @@ $('file').onchange = async (e) => {
     msg('fmsg', u.read[r.kind], 'ok');
     $('bodybox').open = false;
   } else {
-    inp.body = ''; inp.withBody = false; inp.pdf = r.kind === 'pdf';
-    if (r.kind !== 'pdf') inp.file = '';
-    msg('fmsg', r.kind === 'pdf' ? u.pdf : r.kind === 'docx' ? u.docxBad : u.other, 'warn');
+    const isPdf = r.kind.startsWith('pdf');
+    inp.body = ''; inp.withBody = false; inp.pdf = isPdf;
+    if (!isPdf) inp.file = '';
+    msg('fmsg', isPdf ? u[r.kind] : r.kind === 'docx' ? u.docxBad : r.kind === 'hwpx' ? u.hwpxBad : r.kind === 'hwp' ? u.hwp : u.other, 'warn');
   }
   drawInputs();
 };
