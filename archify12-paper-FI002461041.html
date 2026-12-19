@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>アキファイ12 論文版 — 한일 고전 빅 데이터를 이용한 오방색 십이지 동물 상징성 비교연구 ‒ 말（금영진 2019）</title>
+<meta name="claude:search" content="アキファイ12の論文版ページ。금영진「한일 고전 빅 데이터를 이용한 오방색 십이지 동물 상징성 비교연구 ‒ 말(馬)을 중심으로」（東洋學 第75輯、2019、KCI FI002461041）の、白馬・黒馬・青馬・赤馬・黄馬の韓日の意味のちがいを、構成図・ER図・ツリー・関係図の4枚で見る。日本語と韓国語の切りかえつき。">
+<meta name="description" content="アキファイ12：作品名・作品のテキストファイル・論文ファイルから、文学作品は12種の図、論文は4種の図にするアプリ。ファイルはページの中だけで読み、どこにも送りません。日本語と韓国語。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600&family=Noto+Sans+KR:wght@400;600&family=Shippori+Mincho:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f1ea,#1b1622);--ink:light-dark(#241d2b,#eee8f2);--sub:light-dark(#5b5162,#b9afc2);--acc:#7a3b8f;--line:light-dark(#d9cfe0,#3b3245);--card:light-dark(#fff,#262030);--band:light-dark(#efe7f2,#221b2b);--ok:light-dark(#1d7a5a,#6fd3ac);--warn:light-dark(#8a4b00,#f0b860)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Noto Sans JP","Noto Sans KR",sans-serif;overflow-x:clip}
+body.ko{font-family:"Noto Sans KR","Noto Sans JP",sans-serif}
+header{background:#4a2559;color:#f7eefa;padding:22px 16px 18px}
+header .in,main{max-width:760px;margin:0 auto}
+h1{font:600 32px/1.15 "Shippori Mincho",serif;margin:0 0 6px}
+header p{margin:4px 0 0;color:#e3d3ea;font-size:16px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+button,select,input[type=text]{font:inherit;font-size:17px;min-height:46px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 14px}
+button,select{cursor:pointer}
+input[type=text]{width:100%;cursor:text}
+header button{background:transparent;color:#f7eefa;border-color:#9b73ab}
+header button[aria-pressed=true]{background:#f7eefa;color:#4a2559;font-weight:600}
+.mode button{font-size:19px;padding:0 18px}
+button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible,label.file:focus-within{outline:3px solid #e0892b;outline-offset:2px}
+button.main{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:600}
+main{padding:0 16px 48px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:18px}
+.card h2{margin-top:0}
+.step{display:grid;grid-template-columns:34px 1fr;gap:10px;margin:16px 0 0}
+.step>b{display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:var(--acc);color:#fff;font-size:17px}
+.step p{margin:2px 0 8px}
+label.file{display:inline-flex;align-items:center;min-height:46px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--band);cursor:pointer;font-weight:600}
+label.file input{position:absolute;opacity:0;width:1px;height:1px}
+.views{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 8px;align-items:center}
+.views button[aria-pressed=true],.samples button[aria-pressed=true]{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:600}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:6px 0 10px;scroll-snap-type:x mandatory;position:sticky;top:0;background:var(--bg);z-index:2}
+.tabs button{flex:none;scroll-snap-align:start;font-size:15px}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:600}
+#fig{max-width:520px;margin:0 auto;display:grid;gap:14px}
+#fig>svg{display:block;background:#fff;border-radius:10px;border:1px solid var(--line);height:auto;width:100%}
+h2{font:600 22px/1.3 "Shippori Mincho",serif;margin:28px 0 8px}
+h3{font-size:18px;margin:22px 0 6px}
+ul{padding-left:1.2em;margin:0}li{margin:6px 0}
+a{color:var(--acc)}
+@media(prefers-color-scheme:dark){a{color:#d6a8e8}}
+.small{font-size:15px;color:var(--sub)}
+.msg{min-height:1.5em;font-weight:600}
+.msg.ok{color:var(--ok)}.msg.warn{color:var(--warn)}
+details{margin-top:12px}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
+textarea{width:100%;min-height:150px;font:15px/1.5 ui-monospace,monospace;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px}
+#body{font-family:inherit}
+.chk{display:flex;gap:8px;align-items:center;min-height:44px}
+.chk input{width:22px;height:22px}
+.badge{display:inline-block;background:var(--band);border-radius:6px;padding:2px 10px;font-size:15px;font-weight:600}
+#stages li small{color:var(--sub)}
+</style>
+</head>
+<body>
+<header><div class="in">
+<h1 id="ttl"></h1>
+<p id="sub"></p>
+<div class="bar mode" role="group" id="modes">
+<button id="m-work" aria-pressed="true"></button><button id="m-paper" aria-pressed="false"></button>
+</div>
+<div class="bar">
+<button id="l-ja" aria-pressed="true">日本語</button><button id="l-ko" aria-pressed="false">한국어</button>
+</div>
+</div></header>
+<main>
+<p id="modenote" class="small" style="margin-top:14px"></p>
+
+<section class="card" aria-labelledby="h-make">
+<h2 id="h-make"></h2>
+<p class="small" id="privacy"></p>
+
+<div class="step"><b>1</b><div>
+<p id="s1"></p>
+<label for="title" id="l-title" class="small"></label>
+<input type="text" id="title" autocomplete="off">
+<div class="bar">
+<label class="file"><span id="l-file"></span><input type="file" id="file" accept=".txt,.text,.md,.csv,.tsv,.html,.htm,.docx,.pdf,text/plain,text/html"></label>
+<span class="small" id="filename"></span>
+</div>
+<p class="small" id="types"></p>
+<p class="msg" id="fmsg" aria-live="polite"></p>
+<details id="bodybox"><summary id="l-body"></summary>
+<textarea id="body" aria-labelledby="l-body"></textarea>
+</details>
+<p><span class="badge" id="count"></span></p>
+<label class="chk"><input type="checkbox" id="withbody" checked><span id="l-with"></span></label>
+<p class="msg warn" id="longmsg" aria-live="polite"></p>
+</div></div>
+
+<div class="step"><b>2</b><div>
+<p id="s2"></p>
+<div class="bar"><button class="main" id="b-prompt"></button></div>
+<p class="msg" id="pmsg" aria-live="polite"></p>
+<details><summary id="l-pview"></summary><textarea id="pview" readonly aria-labelledby="l-pview"></textarea></details>
+</div></div>
+
+<div class="step"><b>3</b><div>
+<p id="s3"></p>
+<textarea id="json" spellcheck="false" aria-labelledby="s3"></textarea>
+<div class="bar">
+<button class="main" id="b-draw"></button>
+<label class="file"><span id="l-jfile"></span><input type="file" id="jfile" accept=".json,application/json"></label>
+<button id="b-clear"></button>
+</div>
+<p class="msg" id="msg" aria-live="polite"></p>
+</div></div>
+</section>
+
+<section aria-labelledby="h-fig">
+<h2 id="h-fig"></h2>
+<div class="bar samples" id="samples"></div>
+<p class="small" id="samplenote"></p>
+<p id="figtitle" style="font-weight:600;margin:12px 0 0"></p>
+<div class="views">
+<button id="v-all" aria-pressed="true"></button><button id="v-one" aria-pressed="false"></button><button id="v-cmp" aria-pressed="false"></button>
+<select id="p1" aria-label="1"></select><select id="p2" aria-label="2"></select>
+</div>
+<nav class="tabs" id="tabs"></nav>
+<div id="fig"></div>
+<h3 id="h-st"></h3>
+<ul id="stages"></ul>
+<h3 id="h-unv"></h3>
+<ul id="unv"></ul>
+<h3 id="h-note"></h3>
+<ul id="notes"></ul>
+<h3 id="h-src"></h3>
+<ul id="src"></ul>
+<div class="bar">
+<button id="b-copyjson"></button><button id="b-save"></button>
+</div>
+<p class="msg" id="smsg" aria-live="polite"></p>
+</section>
+</main>
+<script id="samplesdata" type="application/json">{"ahmed":{"title":{"ja":"アフマド王子と妖精パリ・バヌー（千夜一夜物語）","ko":"아흐마드 왕자와 요정 파리바누(천일야화)"},"author":{"ja":"ガラン版『千一夜物語』に入った話（語り手ハンナ・ディヤーブ）","ko":"갈랑판 『천일야화』에 들어간 이야기(구술자 한나 디야브)"},"note":{"ja":"図はLangの英訳本文で確かめた","ko":"도해는 Lang 영역 본문으로 확인"},"source":[{"label":{"ja":"Andrew Lang『The Blue Fairy Book』「The Story of Prince Ahmed and the Fairy Paribanou」本文（sacred-texts）","ko":"Andrew Lang 『The Blue Fairy Book』 「The Story of Prince Ahmed and the Fairy Paribanou」 본문(sacred-texts)"},"url":"https://sacred-texts.com/neu/lfb/bl/blfb35.htm"},{"label":{"ja":"Wikipedia「Ahmed and Paribanou」（話の型 ATU 653A・465、ガランとハンナ・ディヤーブ）","ko":"Wikipedia 「Ahmed and Paribanou」(이야기 유형 ATU 653A·465, 갈랑과 한나 디야브)"},"url":"https://en.wikipedia.org/wiki/Ahmed_and_Paribanou"}],"stages":[{"id":"s1","name":{"ja":"宝さがしの約束","ko":"보물찾기 약속"},"summary":{"ja":"三人の王子が同じ姫を妻にしたいと願い、父は「いちばん珍しい物を持ち帰った者に」と決める。","ko":"세 왕자가 같은 공주를 아내로 원하자, 아버지는 「가장 진귀한 물건을 가져온 자에게」라고 정한다."}},{"id":"s2","name":{"ja":"三つの宝","ko":"세 가지 보물"},"summary":{"ja":"空飛ぶ絨毯、のぞくと見たい物が見える象牙の筒、かぐと病が治るりんご。","ko":"나는 양탄자, 들여다보면 보고 싶은 것이 보이는 상아 통, 냄새를 맡으면 병이 낫는 사과."}},{"id":"s3","name":{"ja":"姫を救う","ko":"공주를 구함"},"summary":{"ja":"筒で姫の重い病を知り、絨毯で飛んで帰り、りんごで治す。","ko":"통으로 공주의 중병을 알고, 양탄자로 날아 돌아와, 사과로 고친다."}},{"id":"s4","name":{"ja":"弓くらべ","ko":"활쏘기 겨루기"},"summary":{"ja":"父は決められず弓くらべに。アリが勝って姫と結婚し、フサインは隠者になる。アフマドの矢は消える。","ko":"아버지는 정하지 못해 활쏘기로. 알리가 이겨 공주와 결혼하고, 후사인은 은자가 된다. 아흐마드의 화살은 사라진다."}},{"id":"s5","name":{"ja":"妖精との結婚","ko":"요정과의 결혼"},"summary":{"ja":"アフマドは矢をさがして妖精パリ・バヌーに会い、結婚する。","ko":"아흐마드는 화살을 찾다가 요정 파리바누를 만나 결혼한다."}},{"id":"s6","name":{"ja":"スルタンの難題","ko":"술탄의 난제"},"summary":{"ja":"父はアフマドを疑い、天幕・獅子の泉の水・シャイバールを求める。","ko":"아버지는 아흐마드를 의심하여 천막·사자 샘의 물·샤이바르를 요구한다."}},{"id":"s7","name":{"ja":"結末","ko":"결말"},"summary":{"ja":"シャイバールがスルタンを打ち殺し、アフマドがスルタンになる。","ko":"샤이바르가 술탄을 때려 죽이고, 아흐마드가 술탄이 된다."}}],"groups":[{"id":"g_court","name":{"ja":"インドのスルタンの宮廷","ko":"인도 술탄의 궁정"}},{"id":"g_fairy","name":{"ja":"妖精の国","ko":"요정의 나라"}},{"id":"g_rest","name":{"ja":"（そのほか）","ko":"(그 밖)"}}],"characters":[{"id":"ahmed","name":{"ja":"アフマド王子","ko":"아흐마드 왕자"},"short":{"ja":"三男・りんご","ko":"셋째·사과"},"role":"main","group":"g_court","type":"hero","ending":"up","lifecycle":[{"ja":"三男の王子","ko":"셋째 왕자"},{"ja":"病を治すりんごを買う","ko":"병을 고치는 사과를 삼"},{"ja":"りんごで姫を治す","ko":"사과로 공주를 고침"},{"ja":"弓くらべで矢が消える","ko":"활쏘기에서 화살이 사라짐"},{"ja":"パリ・バヌーと結婚","ko":"파리바누와 결혼"},{"ja":"難題をこなす","ko":"난제를 해냄"},{"ja":"スルタンになる","ko":"술탄이 됨"}]},{"id":"paribanou","name":{"ja":"パリ・バヌー","ko":"파리바누"},"short":{"ja":"妖精（魔神の娘）","ko":"요정(정령의 딸)"},"role":"main","group":"g_fairy","type":"partner","ending":"up","lifecycle":[{"ja":"矢を受け止めてみちびく","ko":"화살을 받아 이끎"},{"ja":"アフマドと結婚","ko":"아흐마드와 결혼"},{"ja":"難題の品と行き方を用意","ko":"난제의 물건과 길을 마련"},{"ja":"スルタンの妃になる","ko":"술탄의 왕비가 됨"}]},{"id":"nouronnihar","name":{"ja":"ヌーロニハル姫","ko":"누로니하르 공주"},"short":{"ja":"スルタンの姪","ko":"술탄의 조카딸"},"role":"main","group":"g_court","type":"partner","ending":"up","lifecycle":[{"ja":"三王子に思われる","ko":"세 왕자의 사랑을 받음"},{"ja":"重い病で死にかける","ko":"중병으로 죽어 감"},{"ja":"りんごで治る","ko":"사과로 나음"},{"ja":"アリと結婚","ko":"알리와 결혼"},{"ja":"地方の都で暮らす","ko":"지방 도읍에서 삶"}]},{"id":"houssain","name":{"ja":"フサイン王子","ko":"후사인 왕자"},"short":{"ja":"長男・絨毯","ko":"장남·양탄자"},"role":"main","group":"g_court","type":"other","ending":"down","lifecycle":[{"ja":"長男の王子","ko":"장남 왕자"},{"ja":"空飛ぶ絨毯を買う","ko":"나는 양탄자를 삼"},{"ja":"絨毯で皆を運ぶ","ko":"양탄자로 모두를 나름"},{"ja":"弓くらべに負ける","ko":"활쏘기에서 짐"},{"ja":"王位をあきらめ隠者になる","ko":"왕위를 포기하고 은자가 됨"}]},{"id":"ali","name":{"ja":"アリ王子","ko":"알리 왕자"},"short":{"ja":"次男・遠めがね","ko":"차남·망원경"},"role":"main","group":"g_court","type":"other","ending":"up","lifecycle":[{"ja":"次男の王子","ko":"차남 왕자"},{"ja":"象牙の筒（遠めがね）を買う","ko":"상아 통(망원경)을 삼"},{"ja":"筒で姫の病を見る","ko":"통으로 공주의 병을 봄"},{"ja":"弓くらべで勝つ","ko":"활쏘기에서 이김"},{"ja":"姫と結婚し地方をもらう","ko":"공주와 결혼하고 지방을 받음"}]},{"id":"sultan","name":{"ja":"スルタン","ko":"술탄"},"short":{"ja":"三王子の父","ko":"세 왕자의 아버지"},"role":"main","group":"g_court","type":"other","ending":"down","lifecycle":[{"ja":"宝さがしを命じる","ko":"보물찾기를 명함"},{"ja":"弓くらべで決める","ko":"활쏘기로 정함"},{"ja":"アフマドを疑う","ko":"아흐마드를 의심함"},{"ja":"難題を出す","ko":"난제를 냄"},{"ja":"シャイバールに殺される","ko":"샤이바르에게 죽임당함"}]},{"id":"sorceress","name":{"ja":"女魔法使い","ko":"여자 마법사"},"short":{"ja":"スルタンの見張り役","ko":"술탄의 정탐꾼"},"role":"other","group":"g_rest","type":"other","ending":"down","lifecycle":[{"ja":"病人のふりをする","ko":"병자인 척함"},{"ja":"妖精の宮殿に入る","ko":"요정의 궁전에 들어감"},{"ja":"スルタンに知らせる","ko":"술탄에게 알림"},{"ja":"シャイバールに殺される","ko":"샤이바르에게 죽임당함"}]},{"id":"viziers","name":{"ja":"大臣たち","ko":"대신들"},"short":{"ja":"アフマドに逆らう側","ko":"아흐마드에 맞선 쪽"},"role":"other","group":"g_court","type":"other","ending":"down","lifecycle":[{"ja":"王位をねらうと吹きこむ","ko":"왕위를 노린다고 부추김"},{"ja":"シャイバールに殺される","ko":"샤이바르에게 죽임당함"}]},{"id":"grand_vizier","name":{"ja":"大宰相","ko":"대재상"},"short":{"ja":"アフマドをかばう","ko":"아흐마드를 감쌈"},"role":"other","group":"g_court","type":"other","ending":"up","lifecycle":[{"ja":"アフマドをかばう","ko":"아흐마드를 감쌈"},{"ja":"シャイバールに助けられる","ko":"샤이바르에게 살려짐"}]},{"id":"schaibar","name":{"ja":"シャイバール","ko":"샤이바르"},"short":{"ja":"パリ・バヌーの兄","ko":"파리바누의 오빠"},"role":"other","group":"g_fairy","type":"other","ending":"up","lifecycle":[{"ja":"呼び出される","ko":"불려 나옴"},{"ja":"スルタンたちを打ち殺す","ko":"술탄 등을 때려 죽임"},{"ja":"アフマドを王にさせる","ko":"아흐마드를 왕으로 세움"}]}],"events":[{"id":"e1","stage":"s1","text":{"ja":"三人の王子が、いとこのヌーロニハル姫を妻にしたいと願う。","ko":"세 왕자가 사촌 누로니하르 공주를 아내로 원한다."},"acts":{"ahmed":{"ja":"姫を思う","ko":"공주를 사모함"},"houssain":{"ja":"姫を思う","ko":"공주를 사모함"},"ali":{"ja":"姫を思う","ko":"공주를 사모함"},"nouronnihar":{"ja":"三人に思われる","ko":"세 사람의 사랑을 받음"}},"f":{"ahmed":0.3,"houssain":0.3,"ali":0.3,"nouronnihar":0.3}},{"id":"e2","stage":"s1","text":{"ja":"スルタンは「いちばん珍しい物を持ち帰った者に姫を」と決め、三人は一年後に宿で会う約束をして別々の国へ旅立つ。","ko":"술탄은 「가장 진귀한 물건을 가져온 자에게 공주를」이라고 정하고, 세 사람은 1년 뒤 여관에서 만나기로 하고 각기 다른 나라로 떠난다."},"acts":{"sultan":{"ja":"宝さがしを命じる","ko":"보물찾기를 명함"},"ahmed":{"ja":"サマルカンドへ","ko":"사마르칸트로"},"houssain":{"ja":"ビスナガルへ","ko":"비스나가르로"},"ali":{"ja":"ペルシアへ","ko":"페르시아로"}},"f":{"sultan":0.4}},{"id":"e3","stage":"s2","text":{"ja":"フサインはビスナガルで、座ると望む所へ運んでくれる絨毯を四十袋で買う。","ko":"후사인은 비스나가르에서 앉으면 원하는 곳으로 데려다주는 양탄자를 40자루에 산다."},"acts":{"houssain":{"ja":"空飛ぶ絨毯を買う","ko":"나는 양탄자를 삼"}},"f":{"houssain":0.6}},{"id":"e4","stage":"s2","text":{"ja":"アリはペルシアのシーラーズで、のぞくと見たい物が見える象牙の筒を三十袋で買う。","ko":"알리는 페르시아의 시라즈에서 들여다보면 보고 싶은 것이 보이는 상아 통을 30자루에 산다."},"acts":{"ali":{"ja":"象牙の筒を買う","ko":"상아 통을 삼"}},"f":{"ali":0.6}},{"id":"e5","stage":"s2","text":{"ja":"アフマドはサマルカンドで、かぐと病気が治る作り物のりんごを、病人で試してから四十袋で買う。","ko":"아흐마드는 사마르칸트에서 냄새를 맡으면 병이 낫는 인공 사과를, 병자에게 시험해 본 뒤 40자루에 산다."},"acts":{"ahmed":{"ja":"病を治すりんごを買う","ko":"병을 고치는 사과를 삼"}},"f":{"ahmed":0.6}},{"id":"e6","stage":"s3","text":{"ja":"宿で会い、アリの筒をのぞくと、姫が重い病で死にかけている。","ko":"여관에서 만나 알리의 통을 들여다보니, 공주가 중병으로 죽어 가고 있다."},"acts":{"ali":{"ja":"筒で姫の病を見る","ko":"통으로 공주의 병을 봄"},"nouronnihar":{"ja":"重い病で死にかける","ko":"중병으로 죽어 감"}},"f":{"nouronnihar":-0.8}},{"id":"e7","stage":"s3","text":{"ja":"三人は絨毯に乗って姫の部屋へ行き、アフマドがりんごをかがせると姫は治る。","ko":"세 사람은 양탄자를 타고 공주의 방으로 가고, 아흐마드가 사과 냄새를 맡게 하자 공주가 낫는다."},"acts":{"houssain":{"ja":"絨毯で皆を運ぶ","ko":"양탄자로 모두를 나름"},"ahmed":{"ja":"りんごで姫を治す","ko":"사과로 공주를 고침"},"nouronnihar":{"ja":"りんごで治る","ko":"사과로 나음"}},"f":{"nouronnihar":0.3,"ahmed":0.7,"houssain":0.6,"ali":0.6}},{"id":"e8","stage":"s4","text":{"ja":"スルタンは「三つの宝はどれも役に立った」として決められず、いちばん遠くへ矢を射た者に姫を与えると言う。","ko":"술탄은 「세 보물이 모두 도움이 되었다」며 정하지 못하고, 화살을 가장 멀리 쏜 자에게 공주를 주겠다고 한다."},"acts":{"sultan":{"ja":"弓くらべで決める","ko":"활쏘기로 정함"}},"f":{"sultan":0.4}},{"id":"e9","stage":"s4","text":{"ja":"フサインが射て、アリはもっと遠くへ。アフマドの矢は消えて見つからない。","ko":"후사인이 쏘고, 알리는 더 멀리. 아흐마드의 화살은 사라져 찾을 수 없다."},"acts":{"houssain":{"ja":"弓くらべに負ける","ko":"활쏘기에서 짐"},"ali":{"ja":"いちばん遠くへ射る","ko":"가장 멀리 쏨"},"ahmed":{"ja":"矢が消える","ko":"화살이 사라짐"}}},{"id":"e10","stage":"s4","text":{"ja":"姫はアリと結婚する。フサインは婚礼に出ず、王位をあきらめて隠者になる。","ko":"공주는 알리와 결혼한다. 후사인은 혼례에 나오지 않고, 왕위를 포기하고 은자가 된다."},"acts":{"ali":{"ja":"姫と結婚","ko":"공주와 결혼"},"nouronnihar":{"ja":"アリと結婚","ko":"알리와 결혼"},"houssain":{"ja":"隠者になる","ko":"은자가 됨"}},"f":{"ali":0.8,"nouronnihar":0.6,"houssain":-0.4,"ahmed":-0.5}},{"id":"e11","stage":"s5","text":{"ja":"アフマドは矢をさがして遠い岩場で見つけ、鉄の扉の奥で妖精パリ・バヌーに会う。矢は彼女が受け止めて岩場へ向けたものだった。","ko":"아흐마드는 화살을 찾다가 먼 바위 지대에서 발견하고, 쇠문 안쪽에서 요정 파리바누를 만난다. 화살은 그녀가 받아 바위 쪽으로 돌린 것이었다."},"acts":{"ahmed":{"ja":"矢をさがして妖精に会う","ko":"화살을 찾다 요정을 만남"},"paribanou":{"ja":"矢をみちびく","ko":"화살을 이끎"}},"f":{"ahmed":0.3,"paribanou":0.4}},{"id":"e12","stage":"s5","text":{"ja":"二人は結婚し、盛大な祝いをする。","ko":"두 사람은 결혼하고 성대한 잔치를 연다."},"acts":{"ahmed":{"ja":"パリ・バヌーと結婚","ko":"파리바누와 결혼"},"paribanou":{"ja":"アフマドと結婚","ko":"아흐마드와 결혼"}},"f":{"ahmed":0.8,"paribanou":0.8}},{"id":"e13","stage":"s6","text":{"ja":"アフマドは妻のことを言わない約束で、月に一度父をたずねる。大臣たちが「王位をねらっている」と吹きこみ、スルタンは女魔法使いにさぐらせる。","ko":"아흐마드는 아내 일을 말하지 않기로 하고 한 달에 한 번 아버지를 찾아간다. 대신들이 「왕위를 노린다」고 부추기고, 술탄은 여자 마법사에게 정탐시킨다."},"acts":{"ahmed":{"ja":"月に一度父をたずねる","ko":"한 달에 한 번 아버지를 찾음"},"sultan":{"ja":"アフマドを疑う","ko":"아흐마드를 의심함"},"viziers":{"ja":"王位をねらうと吹きこむ","ko":"왕위를 노린다고 부추김"},"sorceress":{"ja":"病人のふりで宮殿に入る","ko":"병자인 척 궁전에 들어감"}},"f":{"ahmed":0.5,"sultan":-0.2,"viziers":0.2,"sorceress":0.2}},{"id":"e14","stage":"s6","text":{"ja":"スルタンは、片手で持てるのに軍全体をおおえる天幕と、四頭の獅子が守る泉の水を求める。パリ・バヌーの助けで、アフマドはどちらも持ち帰る。","ko":"술탄은 한 손에 들리지만 군대 전체를 덮는 천막과, 사자 네 마리가 지키는 샘의 물을 요구한다. 파리바누의 도움으로 아흐마드는 둘 다 가져온다."},"acts":{"sultan":{"ja":"天幕と泉の水を求める","ko":"천막과 샘물을 요구함"},"paribanou":{"ja":"天幕と行き方を用意","ko":"천막과 길을 마련"},"ahmed":{"ja":"天幕と泉の水を持ち帰る","ko":"천막과 샘물을 가져옴"}},"f":{"ahmed":0.6,"paribanou":0.6,"sultan":-0.3}},{"id":"e15","stage":"s6","text":{"ja":"三つ目の難題は、パリ・バヌーの兄シャイバール（背は低く、鉄の棒を持つ）を連れて来ること。","ko":"세 번째 난제는 파리바누의 오빠 샤이바르(키가 작고 쇠막대를 든)를 데려오는 것."},"acts":{"sultan":{"ja":"シャイバールを求める","ko":"샤이바르를 요구함"},"schaibar":{"ja":"呼び出される","ko":"불려 나옴"},"ahmed":{"ja":"シャイバールを連れて行く","ko":"샤이바르를 데려감"}}},{"id":"e16","stage":"s7","text":{"ja":"シャイバールは鉄の棒でスルタンを打ち殺し、アフマドに逆らった大臣たちと女魔法使いも殺す。アフマドをかばった大宰相は助ける。","ko":"샤이바르는 쇠막대로 술탄을 때려 죽이고, 아흐마드에 맞선 대신들과 여자 마법사도 죽인다. 아흐마드를 감싼 대재상은 살려 둔다."},"acts":{"schaibar":{"ja":"スルタンたちを打ち殺す","ko":"술탄 등을 때려 죽임"},"sultan":{"ja":"殺される","ko":"죽임당함"},"viziers":{"ja":"殺される","ko":"죽임당함"},"sorceress":{"ja":"殺される","ko":"죽임당함"},"grand_vizier":{"ja":"助けられる","ko":"살려짐"}},"f":{"sultan":-1,"viziers":-1,"sorceress":-1,"grand_vizier":0.5}},{"id":"e17","stage":"s7","text":{"ja":"アフマドがスルタンになり、パリ・バヌーは妃になる。アリと姫は地方とその都をもらう。フサインは隠者のままでいたいと願う。","ko":"아흐마드가 술탄이 되고 파리바누는 왕비가 된다. 알리와 공주는 지방과 그 도읍을 받는다. 후사인은 은자로 남기를 바란다."},"acts":{"ahmed":{"ja":"スルタンになる","ko":"술탄이 됨"},"paribanou":{"ja":"妃になる","ko":"왕비가 됨"},"ali":{"ja":"地方をもらう","ko":"지방을 받음"},"nouronnihar":{"ja":"地方の都で暮らす","ko":"지방 도읍에서 삶"},"houssain":{"ja":"隠者のままでいる","ko":"은자로 남음"}},"f":{"ahmed":1,"paribanou":0.9,"ali":0.7,"nouronnihar":0.6,"houssain":-0.2}}],"actions":[{"from":"sultan","to":"ahmed","label":{"ja":"宝さがしを命じる","ko":"보물찾기를 명함"},"kind":"word"},{"from":"ali","to":"nouronnihar","label":{"ja":"筒で病を見つける","ko":"통으로 병을 발견"},"kind":"thing"},{"from":"houssain","to":"nouronnihar","label":{"ja":"絨毯でかけつける","ko":"양탄자로 달려감"},"kind":"thing"},{"from":"ahmed","to":"nouronnihar","label":{"ja":"りんごで治す","ko":"사과로 고침"},"kind":"thing"},{"from":"sultan","to":"ali","label":{"ja":"姫を与える","ko":"공주를 줌"},"kind":"thing"},{"from":"paribanou","to":"ahmed","label":{"ja":"矢をみちびく","ko":"화살을 이끎"},"kind":"bond"},{"from":"ahmed","to":"paribanou","label":{"ja":"結婚する","ko":"결혼함"},"kind":"bond"},{"from":"viziers","to":"sultan","label":{"ja":"疑いを吹きこむ","ko":"의심을 부추김"},"kind":"word"},{"from":"sultan","to":"sorceress","label":{"ja":"さぐらせる","ko":"정탐시킴"},"kind":"word"},{"from":"sultan","to":"ahmed","label":{"ja":"難題を出す","ko":"난제를 냄"},"kind":"harm"},{"from":"paribanou","to":"ahmed","label":{"ja":"天幕と行き方","ko":"천막과 길"},"kind":"thing"},{"from":"grand_vizier","to":"ahmed","label":{"ja":"かばう","ko":"감쌈"},"kind":"feeling"},{"from":"schaibar","to":"sultan","label":{"ja":"打ち殺す","ko":"때려 죽임"},"kind":"harm"}],"relations":[{"a":"sultan","b":"ahmed","label":{"ja":"父と三男","ko":"아버지와 셋째"},"kind":"family"},{"a":"sultan","b":"houssain","label":{"ja":"父と長男","ko":"아버지와 장남"},"kind":"family"},{"a":"sultan","b":"ali","label":{"ja":"父と次男","ko":"아버지와 차남"},"kind":"family"},{"a":"sultan","b":"nouronnihar","label":{"ja":"おじと姪","ko":"숙부와 조카딸"},"kind":"family"},{"a":"houssain","b":"ahmed","label":{"ja":"兄弟","ko":"형제"},"kind":"family"},{"a":"ali","b":"ahmed","label":{"ja":"兄弟","ko":"형제"},"kind":"family"},{"a":"ali","b":"nouronnihar","label":{"ja":"夫婦","ko":"부부"},"kind":"love"},{"a":"ahmed","b":"nouronnihar","label":{"ja":"思いを寄せたが結ばれない","ko":"사모했으나 맺어지지 못함"},"kind":"love","cut":true},{"a":"houssain","b":"nouronnihar","label":{"ja":"思いを寄せたが結ばれない","ko":"사모했으나 맺어지지 못함"},"kind":"love","cut":true},{"a":"ahmed","b":"paribanou","label":{"ja":"夫婦","ko":"부부"},"kind":"love"},{"a":"paribanou","b":"schaibar","label":{"ja":"妹と兄","ko":"여동생과 오빠"},"kind":"family"},{"a":"sultan","b":"sorceress","label":{"ja":"さぐらせる","ko":"정탐을 맡김"},"kind":"other"},{"a":"sultan","b":"viziers","label":{"ja":"王と大臣","ko":"왕과 대신"},"kind":"other"},{"a":"sultan","b":"grand_vizier","label":{"ja":"王と大宰相","ko":"왕과 대재상"},"kind":"other"},{"a":"schaibar","b":"sultan","label":{"ja":"打ち殺す","ko":"때려 죽임"},"kind":"other","cut":true}],"unverified":[{"ja":"ガランのフランス語の原文とは照らし合わせていません。名前の書き方と宝の値段（三十袋・四十袋）は、Langの英訳に合わせました。","ko":"갈랑의 프랑스어 원문과는 대조하지 않았습니다. 이름 표기와 보물 값(30자루·40자루)은 Lang 영역에 맞췄습니다."},{"ja":"Wikipediaのあらすじでは、絨毯と筒の持ち主が逆（アリ＝絨毯）になっています。本文（Lang版）に合わせて、フサイン＝絨毯、アリ＝筒にしました。論文の原稿もこちらと同じです。","ko":"Wikipedia 줄거리에서는 양탄자와 통의 주인이 반대(알리=양탄자)입니다. 본문(Lang판)에 맞춰 후사인=양탄자, 알리=통으로 했습니다. 논문 원고도 이쪽과 같습니다."},{"ja":"大臣たちの名前と人数、獅子の泉までの道のりのくわしい場面は入れていません。","ko":"대신들의 이름과 인원, 사자 샘까지 가는 길의 자세한 장면은 넣지 않았습니다."}],"notes":[{"ja":"姫は「死んだ」のではなく、病気で「死にかけていた」。りんごは病気を治した（死者をよみがえらせたのではない）。","ko":"공주는 「죽은」 것이 아니라 병으로 「죽어 가고」 있었다. 사과는 병을 고쳤다(죽은 사람을 되살린 것이 아님)."},{"ja":"弓くらべで勝ったのは次男のアリ。アフマドは負けたが、矢をさがして妖精に会う。","ko":"활쏘기에서 이긴 것은 차남 알리. 아흐마드는 졌지만 화살을 찾다가 요정을 만난다."},{"ja":"フサインの線が下がるのは「姫と王位を手放した」という意味。本人が不幸だとは書いていない。","ko":"후사인의 선이 내려가는 것은 「공주와 왕위를 내려놓았다」는 뜻. 본인이 불행하다고 쓰여 있지는 않다."},{"ja":"この話は二つの型をつないだもの：前半＝いちばん珍しい物（ATU 653A）、後半＝美しい妻のためにいじめられる男（ATU 465）。","ko":"이 이야기는 두 유형을 이은 것: 전반=가장 진귀한 물건(ATU 653A), 후반=아름다운 아내 때문에 괴롭힘당하는 남자(ATU 465)."}],"d9note":{"ja":"話の順。本文には年が書かれていない","ko":"이야기 순서. 본문에 연도는 적혀 있지 않음"},"ui":{"ja":{"d2":"{0}の歩み（話の段階ごと）","d7base":"千夜一夜物語の人々","d7m":"物語を生きる()"},"ko":{"d2":"{0}의 발자취(이야기 단계별)","d7base":"천일야화의 사람들","d7m":"이야기를 산다()"}}},"psample":{"mode":"paper","title":{"ja":"韓日古典ビッグデータを使った五方色十二支動物の象徴性の比較研究―馬を中心に―（한일 고전 빅 데이터를 이용한 오방색 십이지 동물 상징성 비교연구 ‒ 말(馬)을 중심으로 ‒）","ko":"한일 고전 빅 데이터를 이용한 오방색 십이지 동물 상징성 비교연구 ‒ 말(馬)을 중심으로 ‒"},"author":{"ja":"琴榮辰（금영진）／『東洋學』第75輯（2019年4月）pp.23–49 ／ KCI FI002461041","ko":"금영진 / 『동양학』 제75집(2019년 4월) pp.23–49 / KCI FI002461041"},"note":{"ja":"論文に書いてあることだけを図にした","ko":"논문에 적힌 것만 도해로 만듦"},"source":[{"label":{"ja":"論文PDF（KCI FI002461041）。檀國大學校 東洋學硏究院。投稿2019年2月21日、掲載決定2019年4月11日","ko":"논문 PDF(KCI FI002461041). 단국대학교 동양학연구원. 투고 2019년 2월 21일, 게재 결정 2019년 4월 11일"}}],"groups":[{"id":"g_m","name":{"ja":"考え方","ko":"생각"}},{"id":"g_c","name":{"ja":"五色の馬","ko":"다섯 색의 말"}},{"id":"g_x","name":{"ja":"話・行事・もの","ko":"이야기·행사·사물"}}],"characters":[{"id":"five","name":{"ja":"五方色の馬","ko":"오방색의 말"},"role":"main","group":"g_m","type":"hero","short":{"ja":"白・黒・黄・赤・青に分けて見る","ko":"백·흑·황·적·청으로 나누어 봄"}},{"id":"kr","name":{"ja":"韓国の古典","ko":"한국 고전"},"role":"main","group":"g_m","type":"partner","short":{"ja":"韓国古典ビッグデータ","ko":"한국 고전 빅 데이터"}},{"id":"jp","name":{"ja":"日本の古典","ko":"일본 고전"},"role":"main","group":"g_m","type":"partner","short":{"ja":"日本古典ビッグデータ","ko":"일본 고전 빅 데이터"}},{"id":"rank","name":{"ja":"白・黒・赤の順","ko":"백·흑·적의 서열"},"role":"other","group":"g_m","type":"other","short":{"ja":"日本に見られる上下の順番","ko":"일본에서 보이는 서열"}},{"id":"kotoba","name":{"ja":"言霊","ko":"고토다마"},"role":"other","group":"g_m","type":"other","short":{"ja":"ことばに吉凶の力があるという考え","ko":"말에 길흉의 힘이 있다는 생각"}},{"id":"tenchi","name":{"ja":"天地玄黄","ko":"천지현황"},"role":"other","group":"g_m","type":"other","short":{"ja":"黒と黄の組み合わせ（中国の古典）","ko":"검정과 노랑의 조합(중국 고전)"}},{"id":"white","name":{"ja":"白馬","ko":"백마"},"role":"main","group":"g_c","type":"other","short":{"ja":"韓3452件・日922件","ko":"한 3452건·일 922건"}},{"id":"black","name":{"ja":"黒馬","ko":"흑마"},"role":"other","group":"g_c","type":"other","short":{"ja":"韓35件・日129件","ko":"한 35건·일 129건"}},{"id":"blue","name":{"ja":"青馬","ko":"청마"},"role":"other","group":"g_c","type":"other","short":{"ja":"韓32件・日85件","ko":"한 32건·일 85건"}},{"id":"red","name":{"ja":"赤馬","ko":"적마"},"role":"other","group":"g_c","type":"other","short":{"ja":"韓55件・日103件","ko":"한 55건·일 103건"}},{"id":"yellow","name":{"ja":"黄馬","ko":"황마"},"role":"other","group":"g_c","type":"other","short":{"ja":"韓98件（日本は用例が見当たらない）","ko":"한 98건(일본은 용례가 잘 안 보임)"}},{"id":"taishi","name":{"ja":"聖徳太子の黒駒","ko":"쇼토쿠 태자의 흑마"},"role":"other","group":"g_x","type":"other","short":{"ja":"空を飛ぶ天馬","ko":"하늘을 나는 천마"}},{"id":"aouma","name":{"ja":"白馬節会","ko":"아오우마 세치에"},"role":"other","group":"g_x","type":"other","short":{"ja":"1月7日、白い馬を「あおうま」と読む","ko":"1월 7일, 흰 말을 「아오우마」라고 읽음"}},{"id":"sekito","name":{"ja":"赤兎馬","ko":"적토마"},"role":"other","group":"g_x","type":"other","short":{"ja":"関羽の名馬","ko":"관우의 명마"}},{"id":"haniwa","name":{"ja":"埴輪の馬","ko":"하니와 말"},"role":"other","group":"g_x","type":"other","short":{"ja":"古墳に入れた赤い馬","ko":"고분에 넣은 붉은 말"}},{"id":"hinoe","name":{"ja":"丙午（ひのえうま）","ko":"히노에 우마(병오)"},"role":"other","group":"g_x","type":"other","short":{"ja":"1966年に日本の女児の出生が25%減","ko":"1966년 일본 여아 출생 25% 감소"}},{"id":"keiba","name":{"ja":"競馬・競艇の色","ko":"경마·경정의 색"},"role":"other","group":"g_x","type":"other","short":{"ja":"今の日本の色の並び","ko":"오늘날 일본의 색 배열"}}],"relations":[{"a":"five","b":"white","label":{"ja":"5色の1つ。両国ともいちばん多い","ko":"다섯 색의 하나. 양국 모두 가장 많음"},"kind":"same"},{"a":"five","b":"black","label":{"ja":"5色の1つ","ko":"다섯 색의 하나"},"kind":"same"},{"a":"five","b":"blue","label":{"ja":"5色の1つ","ko":"다섯 색의 하나"},"kind":"same"},{"a":"five","b":"red","label":{"ja":"5色の1つ","ko":"다섯 색의 하나"},"kind":"same"},{"a":"five","b":"yellow","label":{"ja":"5色の1つ","ko":"다섯 색의 하나"},"kind":"same"},{"a":"white","b":"kr","label":{"ja":"神の乗り物・供え物・陽気のもの。英雄（救い手）も乗れる","ko":"신승물·제물·양기물. 영웅(구원자)도 탈 수 있음"},"kind":"same"},{"a":"white","b":"jp","label":{"ja":"神の乗り物・供え物・神仏の使い。人は乗れない1級の神馬","ko":"신승물·제물·신불의 사자. 사람은 탈 수 없는 1급 신마"},"kind":"same"},{"a":"black","b":"jp","label":{"ja":"白馬に次ぐ2級の神馬・甲斐の名馬・雨ごい","ko":"백마에 준하는 2급 신마·가이의 명마·기우제"},"kind":"same"},{"a":"black","b":"kr","label":{"ja":"供え物。白馬との上下は見られない","ko":"공물. 백마와의 우열은 보이지 않음"},"kind":"same"},{"a":"white","b":"black","label":{"ja":"日本では白が黒より上。白は雨止め、黒は雨ごい","ko":"일본에서는 백이 흑보다 위. 백은 지우, 흑은 기우"},"kind":"judge"},{"a":"taishi","b":"black","label":{"ja":"黒馬が空を飛ぶ天馬になる話","ko":"흑마가 하늘을 나는 천마가 되는 이야기"},"kind":"same"},{"a":"blue","b":"kr","label":{"ja":"青みがかった黒馬を指す","ko":"푸른 빛이 도는 흑마를 가리킴"},"kind":"same"},{"a":"blue","b":"jp","label":{"ja":"9世紀ごろまでは黒馬、10世紀はじめからは白馬を指す","ko":"9세기 무렵까지는 흑마, 10세기 초부터는 백마를 가리킴"},"kind":"same"},{"a":"aouma","b":"blue","label":{"ja":"白い馬なのに「あおうま」と呼びつづけた","ko":"흰 말인데도 「아오우마」라고 계속 부름"},"kind":"same"},{"a":"kotoba","b":"aouma","label":{"ja":"秋の色の白で春を表すジレンマを、ことばで解いたとする","ko":"가을 색인 흰색으로 봄을 나타내는 딜레마를 말로 해결했다고 봄"},"kind":"judge"},{"a":"red","b":"kr","label":{"ja":"不吉なしるし／名馬（赤兎馬）","ko":"흉조/명마(적토마)"},"kind":"same"},{"a":"red","b":"jp","label":{"ja":"火事・丙午・安い馬／埴輪・名馬","ko":"화재·병오·값싼 말/하니와·명마"},"kind":"same"},{"a":"sekito","b":"red","label":{"ja":"赤馬に名馬のイメージを与えたのではと想像する","ko":"적마에 명마의 이미지를 주었을 것이라고 상상함"},"kind":"judge","cut":true},{"a":"haniwa","b":"red","label":{"ja":"赤馬に名馬のイメージを与えたのではと想像する","ko":"적마에 명마의 이미지를 주었을 것이라고 상상함"},"kind":"judge","cut":true},{"a":"hinoe","b":"red","label":{"ja":"火事への迷信がからんで悪いイメージになったとする","ko":"화재에 대한 속신이 얽혀 부정적 이미지가 되었다고 봄"},"kind":"judge"},{"a":"yellow","b":"kr","label":{"ja":"貴い客を迎える馬・黒馬と組む","ko":"귀한 손님을 맞는 말·흑마와 짝을 이룸"},"kind":"same"},{"a":"tenchi","b":"yellow","label":{"ja":"黒と黄を組み合わせる東洋の考え","ko":"검정과 노랑을 조합하는 동양적 관념"},"kind":"same"},{"a":"yellow","b":"jp","label":{"ja":"日本の古典では用例が見つからない","ko":"일본 고전에서는 용례가 확인되지 않음"},"kind":"other","cut":true},{"a":"rank","b":"jp","label":{"ja":"日本では白・黒・赤の順に上下がある","ko":"일본에는 백·흑·적 순의 서열이 있음"},"kind":"judge"},{"a":"keiba","b":"rank","label":{"ja":"今の競馬・競艇の色の順にも出ているとする","ko":"오늘날 경마·경정의 색 순서에도 나타난다고 봄"},"kind":"judge"}],"notes":[{"ja":"馬は、韓日（中国も）の古典でいちばん多く出る十二支動物（韓国163622件・日本8144件で1位、2位は竜）。だから馬から始めた。","ko":"말은 한일(중국도) 고전에서 가장 많이 나오는 십이지 동물(한국 163622건·일본 8144건으로 1위, 2위는 용). 그래서 말부터 시작함."},{"ja":"【表3】五色の馬の件数：韓国 白3452・黒35・黄98・赤55・青32、日本 白922・黒129・黄31・赤103・青85。","ko":"【표3】 오방색 말의 건수: 한국 백 3452·흑 35·황 98·적 55·청 32, 일본 백 922·흑 129·황 31·적 103·청 85."},{"ja":"【表5】五方色の割合：韓国 白39.75%・黒4.37%・黄28.73%・赤6.02%・青21.10%、日本 白55.33%・黒11.40%・黄9.77%・赤11.06%・青12.42%。","ko":"【표5】 오방색 분포 비율: 한국 백 39.75%·흑 4.37%·황 28.73%·적 6.02%·청 21.10%, 일본 백 55.33%·흑 11.40%·황 9.77%·적 11.06%·청 12.42%."},{"ja":"丙午は日本では「ひのえうま」、韓国では「白馬の年」と呼ぶこともあるが、正しくは赤い馬（fire horse）と論文は書いている。","ko":"병오년은 일본에서는 「히노에 우마」, 한국에서는 「백말 띠 해」라고도 부르지만, 정확히는 붉은 말(fire horse)이라고 논문은 적고 있음."},{"ja":"馬の色の上下の考えを人間に当てはめるのは、はっきりしたまちがい（人種差別）だと論文は書いている。","ko":"말 색의 서열 관념을 사람에게 적용하는 것은 명백한 오류(인종 차별)라고 논문은 적고 있음."},{"ja":"1頭の馬に2つ以上の色がある場合は、次の論文の課題としている。","ko":"한 마리 말에 두 가지 이상의 색이 있는 경우는 후속 논문의 과제로 삼음."}],"unverified":[{"ja":"日本の白馬の数は、【表3】では922件、本文では「1,257件中912件（約72%）」。表の合計は1270件になり、本文と合わない。図には表の数を使った。","ko":"일본 백마 수는 【표3】에서는 922건, 본문에서는 「1,257건 중 912건(약 72%)」. 표의 합계는 1270건이 되어 본문과 맞지 않음. 도해에는 표의 수를 씀."},{"ja":"黄馬は【表3】に日本31件とあるが、本文と結論では「日本の古典では用例が見当たらない」。どちらが正しいかPDFだけではわからない。","ko":"황마는 【표3】에 일본 31건으로 되어 있으나 본문과 결론에서는 「일본 고전에서는 용례가 확인되지 않음」. 어느 쪽이 맞는지 PDF만으로는 알 수 없음."},{"ja":"赤兎馬・埴輪が赤馬のイメージをよくしたという点は、論文でも「想像」なので点線にした。","ko":"적토마·하니와가 적마의 이미지를 좋게 했다는 점은 논문에서도 「상상」이므로 점선으로 함."},{"ja":"論文の題は韓国語。日本語の題は図を作るときに訳したもの。","ko":"논문 제목은 한국어. 일본어 제목은 도해를 만들 때 번역한 것."}]}}</script>
+<script>
+// アキファイ12 表示エンジン（作品データJSON → SVG）
+// アキファイ12 アプリ版。文学作品版（12枚）と論文版（1・6・8・12の4枚）を描く。data.ui でことばを上書きできる。ブラウザでもNodeでも動く。
+(function (root) {
+  const W = 380, P = 16;
+  const COL = {
+    hero: { f: '#FAECE7', s: '#D85A30', t: '#712B13' },
+    partner: { f: '#E1F5EE', s: '#1D9E75', t: '#085041' },
+    group: { f: '#EEEDFE', s: '#7F77DD', t: '#3C3489' },
+    unk: { f: '#FAEEDA', s: '#BA7517', t: '#633806' },
+    other: { f: '#F1EFE8', s: '#888780', t: '#444441' }
+  };
+  const LINE_COL = ['#D85A30', '#1D9E75', '#7F77DD', '#BA7517', '#3B7DD8', '#C2417A', '#5E8C31', '#8A5A2B', '#2A9DB0', '#9B59B6', '#E0892B', '#4A6572', '#B83B3B', '#6D7F1E', '#555'];
+  const REL_COL = { family: '#7F77DD', love: '#D85A30', other: '#888780' };
+
+  const UI = {
+    ja: {
+      legend: [['hero', '主人公'], ['partner', '相手'], ['group', '家・集団'], ['unk', '未確認(?)'], ['other', 'その他']],
+      t: ['構成図（Architecture）', 'ワークフロー（Workflow）', 'シーケンス（Sequence）', 'データフロー（Data flow）', 'ライフサイクル（Lifecycle）', 'ER図（Entity Relationship）', 'クラス図（Class）', 'ツリー（Tree）', 'タイムライン（Timeline）', 'ウォーターフォール（Waterfall）', '+1 吉凶・喜怒哀楽グラフ', '人物関係図（Relationship map）'],
+      ratio: '箱の色の比', of: { hero: '主人公', partner: '相手', group: '家', unk: '?', other: 'その他' },
+      d1: '家・集団ごとに人物をまとめた図', d2: (n) => n + 'の歩み（段階ごと）', d2s: (n) => n + 'の歩み（場面ごと）', none: '（ここでは出てこない）',
+      d3: '人と人のあいだで、だれが先に何をしたか', d3more: 'ほかのやりとり', d4k: { feeling: '想い', word: 'ことば', thing: 'もの・位', harm: '害', bond: 'きずな' },
+      d4: '何が、だれからだれへ流れたか', d4none: 'この人の出てくる流れはない',
+      d5end: { up: '上がって終わる', down: '下がって終わる', unknown: 'その後はわからない（?）' },
+      d6: '関係の数（1:1 ひとりとひとり、1:N ひとりと多数）', d7base: 'この作品の人々', d7m: '物語を生きる()',
+      d8: (n) => n + 'から見た人のつながり', d9: '話の順（年は出典にあるときだけ）',
+      d10: (n) => n + 'が得たもの・失ったものの形のイメージ（実際の量ではない）', d10s: 'はじめ', d10up: '得る', d10dn: '失う',
+      g1: '吉・喜び', g0: 'ふつう', gm: '凶・悲しみ',
+      gnote: '線の高さは、話の形のイメージ（数をはかったものではない）。点線と?は、その後がわからないところ。',
+      gratio: (u, d, x) => '上がって終わる' + u + '対 下がって終わる' + d + '対 わからない' + x,
+      d12: 'だれとだれが、どんな間柄かを線で結んだ図。線の上の番号は、下の一覧の番号です。',
+      d12k: { family: '親子・きょうだい・親せき', love: '恋・結婚', other: 'そのほか（世話・頼みごとなど）' },
+      d12cut: '点線＝切れた・こわれた関係', d12none: 'この人の出てくる関係はない',
+      d12ratio: (a, b, c) => '線の種類の比（親子・親せき：恋・結婚：そのほか）＝' + a + '対' + b + '対' + c,
+      archify: 'Archify本体ではなく、同じ10種の形で描いたもの。', boxesNone: '箱なし'
+    },
+    ko: {
+      legend: [['hero', '주인공'], ['partner', '상대'], ['group', '집·집단'], ['unk', '미확인(?)'], ['other', '기타']],
+      t: ['구성도(Architecture)', '워크플로(Workflow)', '시퀀스(Sequence)', '데이터 플로(Data flow)', '라이프사이클(Lifecycle)', 'ER도(Entity Relationship)', '클래스도(Class)', '트리(Tree)', '타임라인(Timeline)', '워터폴(Waterfall)', '+1 길흉·희로애락 그래프', '인물 관계도(Relationship map)'],
+      ratio: '상자 색의 비', of: { hero: '주인공', partner: '상대', group: '집', unk: '?', other: '기타' },
+      d1: '집안·집단별로 인물을 묶은 그림', d2: (n) => n + '의 발자취(단계별)', d2s: (n) => n + '의 발자취(장면별)', none: '(여기서는 나오지 않음)',
+      d3: '사람과 사람 사이에서 누가 먼저 무엇을 했는가', d3more: '그 밖의 주고받음', d4k: { feeling: '마음', word: '말', thing: '물건·지위', harm: '해', bond: '유대' },
+      d4: '무엇이 누구에게서 누구에게 흘렀는가', d4none: '이 사람이 나오는 흐름은 없음',
+      d5end: { up: '올라가며 끝남', down: '내려가며 끝남', unknown: '그 뒤는 모름(?)' },
+      d6: '관계의 수(1:1 한 사람과 한 사람, 1:N 한 사람과 여럿)', d7base: '이 작품의 사람들', d7m: '이야기를 산다()',
+      d8: (n) => n + '에게서 본 사람의 연결', d9: '이야기 순서(연도는 출처에 있을 때만)',
+      d10: (n) => n + '가 얻은 것·잃은 것의 모양 이미지(실제 양이 아님)', d10s: '처음', d10up: '얻음', d10dn: '잃음',
+      g1: '길·기쁨', g0: '보통', gm: '흉·슬픔',
+      gnote: '선의 높이는 이야기 모양의 이미지(수를 잰 것이 아님). 점선과 ?는 그 뒤를 모르는 곳.',
+      gratio: (u, d, x) => '올라가며 끝남 ' + u + '대 내려가며 끝남 ' + d + '대 모름 ' + x,
+      d12: '누구와 누가 어떤 사이인지 선으로 이은 그림. 선 위의 번호는 아래 목록의 번호입니다.',
+      d12k: { family: '부모·자식·형제·친척', love: '사랑·결혼', other: '그 밖(돌봄·부탁 등)' },
+      d12cut: '점선 = 끊어진·깨진 관계', d12none: '이 사람이 나오는 관계는 없음',
+      d12ratio: (a, b, c) => '선 종류의 비(부모·친척 : 사랑·결혼 : 그 밖) = ' + a + '대' + b + '대' + c,
+      archify: 'Archify 본체가 아니라 같은 10종 형태로 그린 것.', boxesNone: '상자 없음'
+    }
+  };
+
+
+  // 論文版のことば（data.mode === 'paper' のとき、上に重ねる）
+  const PAPER = {
+    ja: {
+      legend: [['hero', '中心の資料・話'], ['partner', '主な相手'], ['group', 'まとまり'], ['unk', '未確認(?)'], ['other', 'そのほか']],
+      of: { hero: '中心', partner: '主な相手', group: 'まとまり', unk: '?', other: 'そのほか' },
+      t: ['構成図（Architecture）', '', '', '', '', 'ER図（つながりの一覧）', '', 'ツリー（Tree）', '', '', '', '関係図（Relationship map）'],
+      d1: 'まとまり（地域・系統・章など）ごとに、話・資料・研究者を並べた図',
+      d6: 'つながりを1行ずつ（1:1 ひとつとひとつ、1:N ひとつと多数）',
+      d8: '{0}から見たつながり',
+      d12: '話・資料・研究者を、どんなつながりかで線で結んだ図。線の上の番号は、下の一覧の番号です。',
+      d12k: { family: '同じ系統・似ている', love: '研究者・著者の判断', other: 'くらべ・そのほか' },
+      d12cut: '点線＝否定された・確かでないつながり', d12none: 'これの出てくるつながりはない',
+      d12ratio: '線の種類の比（系統：判断：そのほか）＝{0}対{1}対{2}'
+    },
+    ko: {
+      legend: [['hero', '중심 자료·이야기'], ['partner', '주요 상대'], ['group', '묶음'], ['unk', '미확인(?)'], ['other', '그 밖']],
+      of: { hero: '중심', partner: '주요 상대', group: '묶음', unk: '?', other: '그 밖' },
+      t: ['구성도(Architecture)', '', '', '', '', 'ER도(연결 목록)', '', '트리(Tree)', '', '', '', '관계도(Relationship map)'],
+      d1: '묶음(지역·계통·장 등)별로 이야기·자료·연구자를 늘어놓은 그림',
+      d6: '연결을 한 줄씩(1:1 하나와 하나, 1:N 하나와 여럿)',
+      d8: '{0}에게서 본 연결',
+      d12: '이야기·자료·연구자를 어떤 연결인지에 따라 선으로 이은 그림. 선 위의 번호는 아래 목록의 번호입니다.',
+      d12k: { family: '같은 계통·닮음', love: '연구자·저자의 판단', other: '비교·그 밖' },
+      d12cut: '점선 = 부정된·확실하지 않은 연결', d12none: '이것이 나오는 연결은 없음',
+      d12ratio: '선 종류의 비(계통 : 판단 : 그 밖) = {0}대{1}대{2}'
+    }
+  };
+  const PAPER_DIAGRAMS = [0, 5, 7, 11];
+
+  // 間柄の種類（データに kind がなければ、ことばから決める）
+  function relKind(r) {
+    if (r.kind) return r.kind;
+    const s = (r.label && (r.label.ja || '')) || '';
+    if (/夫婦|恋|密通|密会|結ば|妻|縁談|思いを寄せ|ひそかな関係|后|女御|更衣/.test(s)) return 'love';
+    if (/父|母|娘|子|きょうだい|姉妹|姉|弟|兄|おば|姪|いとこ/.test(s)) return 'family';
+    return 'other';
+  }
+
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const tw = (s, size) => { let w = 0; for (const ch of String(s)) w += ch.codePointAt(0) > 0x2E80 ? size : size * 0.58; return w; };
+  function wrap(s, maxW, size) {
+    const out = []; let line = '';
+    for (const ch of String(s)) {
+      if (tw(line + ch, size) > maxW && line) { out.push(line); line = ''; }
+      line += ch;
+    }
+    if (line) out.push(line);
+    return out;
+  }
+
+  function Engine(data, lang, view) {
+    // 作品データの ui で、ことばを上書きできる（論文などに読みかえるため）
+    const L = Object.assign({}, UI[lang] || UI.ja);
+    const layer = (ov) => { for (const k of Object.keys(ov || {})) {
+      const v = ov[k];
+      if (typeof L[k] === 'function' && typeof v === 'string') L[k] = (...a) => v.replace(/\{(\d)\}/g, (_, i) => a[Number(i)]);
+      else if (v && typeof v === 'object' && !Array.isArray(v) && L[k] && typeof L[k] === 'object' && !Array.isArray(L[k])) L[k] = Object.assign({}, L[k], v);
+      else L[k] = v;
+    } };
+    if (data.mode === 'paper') layer(PAPER[lang] || PAPER.ja);
+    layer(data.ui && data.ui[lang]);
+    const T = (o) => (o && typeof o === 'object') ? (o[lang] != null ? o[lang] : o.ja) : (o || '');
+    const chars = data.characters || [];
+    const byId = Object.fromEntries(chars.map((c) => [c.id, c]));
+    const groupsById = Object.fromEntries((data.groups || []).map((g) => [g.id, g]));
+    const stages = data.stages || [];
+    const events = data.events || [];
+    const main = chars.filter((c) => c.role === 'main');
+    const sel = (view && view.ids && view.ids.length) ? view.ids.filter((id) => byId[id]) : [];
+    const focus = sel.length ? sel : [(main.find((c) => c.type === 'hero') || chars[0] || {}).id].filter(Boolean);
+    const nm = (id) => byId[id] ? T(byId[id].name) : id;
+    let tally;
+    const resetTally = () => { tally = { hero: 0, partner: 0, group: 0, unk: 0, other: 0 }; };
+    const kindOf = (id) => byId[id] ? (COL[byId[id].type] ? byId[id].type : 'other') : 'other';
+
+    function box(x, y, w, h, kind, lines, opt) {
+      opt = opt || {};
+      const c = COL[kind] || COL.other; tally[kind] = (tally[kind] || 0) + 1;
+      let s = `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="${c.f}" stroke="${c.s}" stroke-width="${opt.bold ? 1.2 : 0.6}"${opt.dash ? ' stroke-dasharray="4 3"' : ''}/>`;
+      const ls = Array.isArray(lines) ? lines : [lines];
+      const lh = opt.size === 12 ? 15 : 17;
+      const y0 = y + h / 2 - (ls.length - 1) * lh / 2;
+      ls.forEach((t, i) => {
+        const big = i === 0 && !opt.small;
+        const size = big ? 14 : 12;
+        let tt = String(t);
+        while (tw(tt, size) > w - 8 && tt.length > 1) tt = tt.slice(0, -2) + '…';
+        s += `<text x="${x + w / 2}" y="${y0 + i * lh}" text-anchor="middle" dominant-baseline="central" font-size="${size}" ${big ? 'font-weight="600"' : ''} fill="${c.t}">${esc(tt)}</text>`;
+      });
+      return s;
+    }
+    const text = (x, y, s, o) => { o = o || {}; return `<text x="${x}" y="${y}" font-size="${o.size || 12}" fill="${o.fill || '#555'}"${o.anchor ? ` text-anchor="${o.anchor}"` : ''}${o.bold ? ' font-weight="600"' : ''} dominant-baseline="central">${esc(s)}</text>`; };
+    const para = (x, y, s, maxW, o) => { const ls = wrap(s, maxW, (o && o.size) || 12); return { svg: ls.map((l, i) => text(x, y + i * 17, l, o)).join(''), h: ls.length * 17 }; };
+    const arrow = (x1, y1, x2, y2, col, dash) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${col || '#666'}" stroke-width="1" marker-end="url(#ar)"${dash ? ' stroke-dasharray="3 3"' : ''}/>`;
+    const sep = (y) => `<line x1="${P}" y1="${y}" x2="${W - P}" y2="${y}" stroke="#999" stroke-width="0.5" stroke-dasharray="3 3"/>`;
+
+    function ratioLine(y) {
+      const parts = Object.keys(L.of).filter((k) => tally[k]).map((k) => ({ k, n: tally[k] }));
+      const s = parts.length ? L.ratio + '（' + parts.map((p) => L.of[p.k]).join('：') + '）＝' + parts.map((p) => p.n).join('対') : L.boxesNone;
+      return para(P, y, lang === 'ko' ? s.replace(/対/g, '대').replace('（', '(').replace('）', ')').replace('＝', ' = ') : s, W - 2 * P, { fill: '#555' });
+    }
+
+    function section(i, body) {
+      resetTally();
+      let y = 0, s = '';
+      const num = i < 10 ? (i + 1) + '. ' : i === 11 ? '12. ' : '';
+      s += sep(10); s += text(P, 30, num + L.t[i], { size: 15, bold: true, fill: '#222' });
+      y = 52;
+      const b = body(y);
+      s += b.svg; y = b.y + 8;
+      if (i < 10 || i === 11) { const r = ratioLine(y + 4); s += r.svg; y += r.h + 8; }
+      return { svg: s, h: y + 6 };
+    }
+
+    // 1 構成図
+    function d1(y0) {
+      let s = '', y = y0;
+      const d = para(P, y, L.d1, W - 2 * P); s += d.svg; y += d.h + 6;
+      for (const g of (data.groups || [])) {
+        const mem = chars.filter((c) => c.group === g.id);
+        if (!mem.length) continue;
+        const cols = 3, bw = 106, bh = 40, gap = 8;
+        const rows = Math.ceil(mem.length / cols);
+        const gh = 28 + rows * (bh + gap) + 4;
+        s += `<rect x="${P}" y="${y}" width="${W - 2 * P}" height="${gh}" rx="4" fill="none" stroke="#7F77DD" stroke-width="0.6" stroke-dasharray="4 3"/>`;
+        tally.group++;
+        s += text(P + 8, y + 14, T(g.name), { fill: '#3C3489', bold: true });
+        mem.forEach((c, k) => {
+          const x = P + 8 + (k % cols) * (bw + gap), yy = y + 28 + Math.floor(k / cols) * (bh + gap);
+          const hl = sel.includes(c.id);
+          s += box(x, yy, bw, bh, kindOf(c.id), T(c.short) && T(c.short) !== T(c.name) ? [T(c.name), T(c.short)] : [T(c.name)], { bold: hl, dash: c.ending === 'unknown' });
+        });
+        y += gh + 8;
+      }
+      return { svg: s, y };
+    }
+
+    // 2 ワークフロー
+    function d2(y0) {
+      let s = '', y = y0;
+      for (const id of focus) {
+        const d = para(P, y, (data.scene ? L.d2s : L.d2)(nm(id)), W - 2 * P, { bold: true, fill: '#222' }); s += d.svg; y += d.h + 4;
+        stages.forEach((st, k) => {
+          const acts = events.filter((e) => e.stage === st.id && e.acts && e.acts[id]).map((e) => T(e.acts[id]));
+          const sl = wrap(T(st.name), 86, 12);
+          sl.forEach((l, j) => { s += text(P, y + 18 + j * 15, l, { size: 12, fill: '#555' }); });
+          const bx = 110, bw = W - P - bx;
+          const ls = acts.length ? acts.slice(0, 4) : [L.none];
+          const bh = Math.max(14 + ls.length * 17, 8 + sl.length * 15 + 12);
+          s += box(bx, y, bw, bh, acts.length ? kindOf(id) : 'other', ls, { small: true });
+          if (k < stages.length - 1) s += arrow(bx + bw / 2, y + bh + 1, bx + bw / 2, y + bh + 13);
+          y += bh + 16;
+        });
+        y += 6;
+      }
+      return { svg: s, y };
+    }
+
+    // 3 シーケンス
+    function d3(y0) {
+      let s = '', y = y0;
+      const acts = data.actions || [];
+      const cnt = {};
+      acts.forEach((a) => { if (focus.includes(a.from) || focus.includes(a.to)) { cnt[a.from] = (cnt[a.from] || 0) + 1; cnt[a.to] = (cnt[a.to] || 0) + 1; } });
+      const lanes = [...focus];
+      Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a]).forEach((id) => { if (lanes.length < 4 && !lanes.includes(id) && byId[id]) lanes.push(id); });
+      const d = para(P, y, L.d3, W - 2 * P); s += d.svg; y += d.h + 6;
+      const lw = (W - 2 * P) / lanes.length, cx = (i) => P + lw * i + lw / 2;
+      lanes.forEach((id, i) => { s += box(P + lw * i + 3, y, lw - 6, 30, kindOf(id), [nm(id)]); });
+      const top = y + 32; y += 46;
+      const inLane = acts.filter((a) => lanes.includes(a.from) && lanes.includes(a.to) && a.from !== a.to);
+      const rest = acts.filter((a) => !inLane.includes(a) && (focus.includes(a.from) || focus.includes(a.to)));
+      const kc = { feeling: '#1D9E75', word: '#7F77DD', thing: '#D85A30', harm: '#B83B3B', bond: '#BA7517' };
+      let body = '';
+      inLane.forEach((a) => {
+        const i1 = lanes.indexOf(a.from), i2 = lanes.indexOf(a.to);
+        const x1 = cx(i1), x2 = cx(i2);
+        body += text((x1 + x2) / 2, y, T(a.label), { anchor: 'middle', size: 11 });
+        body += arrow(x1 + (x2 > x1 ? 2 : -2), y + 10, x2 + (x2 > x1 ? -3 : 3), y + 10, kc[a.kind]);
+        y += 30;
+      });
+      lanes.forEach((id, i) => { s += `<line x1="${cx(i)}" y1="${top}" x2="${cx(i)}" y2="${y}" stroke="#999" stroke-width="0.5" stroke-dasharray="3 3"/>`; });
+      s += body;
+      if (rest.length) {
+        y += 6; s += text(P, y, L.d3more, { bold: true, fill: '#222' }); y += 18;
+        rest.forEach((a) => { const p = para(P, y, nm(a.from) + ' → ' + nm(a.to) + '：' + T(a.label), W - 2 * P); s += p.svg; y += p.h; });
+      }
+      if (!acts.length) { s += text(P, y, L.d4none); y += 18; }
+      return { svg: s, y };
+    }
+
+    // 4 データフロー
+    function d4(y0) {
+      let s = '', y = y0;
+      const d = para(P, y, L.d4, W - 2 * P); s += d.svg; y += d.h + 6;
+      const acts = (data.actions || []).filter((a) => !sel.length || sel.includes(a.from) || sel.includes(a.to));
+      if (!acts.length) { s += text(P, y + 8, L.d4none); return { svg: s, y: y + 20 }; }
+      for (const k of ['feeling', 'word', 'thing', 'harm', 'bond']) {
+        const as = acts.filter((a) => a.kind === k);
+        if (!as.length) continue;
+        s += text(P, y + 8, L.d4k[k] + '（' + as.length + '）', { bold: true, fill: '#222' }); y += 22;
+        as.forEach((a) => {
+          s += box(P, y, 96, 30, kindOf(a.from), [nm(a.from)]);
+          s += box(W - P - 96, y, 96, 30, kindOf(a.to), [nm(a.to)]);
+          s += text(W / 2, y + 6, T(a.label), { anchor: 'middle', size: 11 });
+          s += arrow(P + 98, y + 20, W - P - 99, y + 20);
+          y += 38;
+        });
+      }
+      return { svg: s, y };
+    }
+
+    // 5 ライフサイクル
+    function d5(y0) {
+      let s = '', y = y0;
+      for (const id of focus) {
+        const c = byId[id]; if (!c) continue;
+        s += text(P, y + 8, nm(id), { bold: true, fill: '#222' }); y += 22;
+        const steps = c.lifecycle || [];
+        const cols = 3, bw = 100, gap = 24;
+        steps.forEach((st, k) => {
+          const x = P + (k % cols) * (bw + gap), yy = y + Math.floor(k / cols) * 54;
+          s += box(x, yy, bw, 36, st.uncertain ? 'unk' : kindOf(id), [T(st)], { dash: !!st.uncertain, small: true });
+          if (k < steps.length - 1) {
+            if (k % cols < cols - 1) s += arrow(x + bw + 2, yy + 18, x + bw + gap - 3, yy + 18);
+            else s += `<path d="M${x + bw / 2} ${yy + 37} L${x + bw / 2} ${yy + 45} L${P + bw / 2} ${yy + 45} L${P + bw / 2} ${yy + 51}" fill="none" stroke="#666" stroke-width="1" marker-end="url(#ar)"/>`;
+          }
+        });
+        y += Math.ceil(steps.length / cols) * 54;
+        if (L.d5end[c.ending || 'unknown']) { s += text(P, y + 2, '→ ' + L.d5end[c.ending || 'unknown'], { fill: c.ending === 'unknown' ? '#BA7517' : '#555' }); y += 24; } else y += 8;
+      }
+      return { svg: s, y };
+    }
+
+    // 6 ER図
+    function d6(y0) {
+      let s = '', y = y0;
+      const d = para(P, y, L.d6, W - 2 * P); s += d.svg; y += d.h + 6;
+      const rs = (data.relations || []).filter((r) => !sel.length || sel.includes(r.a) || sel.includes(r.b));
+      rs.forEach((r) => {
+        s += box(P, y, 100, 34, kindOf(r.a), [nm(r.a)]);
+        s += box(W - P - 100, y, 100, 34, kindOf(r.b), [nm(r.b)]);
+        s += `<line x1="${P + 101}" y1="${y + 17}" x2="${W - P - 101}" y2="${y + 17}" stroke="#444" stroke-width="1"${r.cut ? ' stroke-dasharray="4 3"' : ''}/>`;
+        let lb = T(r.label); while (tw(lb, 11) > 140 && lb.length > 2) lb = lb.slice(0, -2) + '…';
+        s += text(W / 2, y + 8, lb, { anchor: 'middle', size: 11 });
+        if (typeof r.card === 'string') s += text(W / 2, y + 27, r.card, { anchor: 'middle', size: 11, fill: '#888' });
+        y += 42;
+      });
+      return { svg: s, y };
+    }
+
+    // 7 クラス図
+    function d7(y0) {
+      let s = '', y = y0;
+      s += box(W / 2 - 80, y, 160, 30, 'other', [L.d7base]);
+      const baseY = y + 30; y += 50;
+      const gs = (data.groups || []).filter((g) => chars.some((c) => c.group === g.id));
+      gs.forEach((g, k) => {
+        const mem = chars.filter((c) => c.group === g.id);
+        const h = 30 + mem.length * 17 + 8 + 20;
+        const c = COL.group; tally.group++;
+        s += `<rect x="${P + 40}" y="${y}" width="${W - 2 * P - 40}" height="${h}" rx="4" fill="${c.f}" stroke="${c.s}" stroke-width="0.6"/>`;
+        s += text(P + 50, y + 15, T(g.name), { bold: true, fill: c.t, size: 13 });
+        s += `<line x1="${P + 40}" y1="${y + 28}" x2="${W - P}" y2="${y + 28}" stroke="${c.s}" stroke-width="0.5"/>`;
+        mem.forEach((m, i) => {
+          let row = '+ ' + T(m.name) + (T(m.short) && T(m.short) !== T(m.name) ? '：' + T(m.short) : '');
+          while (tw(row, 12) > W - 2 * P - 56 && row.length > 2) row = row.slice(0, -2) + '…';
+          s += text(P + 50, y + 40 + i * 17, row, { fill: m.ending === 'unknown' ? '#BA7517' : '#333' });
+        });
+        const my = y + 30 + mem.length * 17 + 4;
+        s += `<line x1="${P + 40}" y1="${my}" x2="${W - P}" y2="${my}" stroke="${c.s}" stroke-width="0.5"/>`;
+        s += text(P + 50, my + 12, L.d7m, { fill: '#333' });
+        s += `<path d="M${P + 40} ${y + 15} L${P + 20} ${y + 15} L${P + 20} ${baseY - 4} L${W / 2 - 80} ${baseY - 4}" fill="none" stroke="#888" stroke-width="0.8"${k ? '' : ' marker-end="url(#tri)"'}/>`;
+        y += h + 10;
+      });
+      return { svg: s, y };
+    }
+
+    // 8 ツリー
+    function d8(y0) {
+      let s = '', y = y0;
+      for (const id of focus) {
+        const d = para(P, y, L.d8(nm(id)), W - 2 * P); s += d.svg; y += d.h + 6;
+        s += box(P, y, 130, 32, kindOf(id), [nm(id)], { bold: true });
+        const rootY = y + 32; y += 44;
+        const rel = (data.relations || []).filter((r) => r.a === id || r.b === id).map((r) => ({ other: r.a === id ? r.b : r.a, label: T(r.label) })).filter((r) => byId[r.other]);
+        const groupIds = [...new Set(rel.map((r) => byId[r.other].group))];
+        let lastG = rootY;
+        groupIds.forEach((gid) => {
+          const gy = y;
+          s += `<path d="M${P + 14} ${lastG} L${P + 14} ${gy + 15} L${P + 30} ${gy + 15}" fill="none" stroke="#444" stroke-width="0.8"/>`;
+          s += box(P + 30, gy, 150, 30, 'group', [T((groupsById[gid] || {}).name || gid)]);
+          lastG = gy + 15; y += 38;
+          let lastL = gy + 30;
+          rel.filter((r) => byId[r.other].group === gid).forEach((r) => {
+            s += `<path d="M${P + 50} ${lastL} L${P + 50} ${y + 14} L${P + 66} ${y + 14}" fill="none" stroke="#444" stroke-width="0.8"/>`;
+            s += box(P + 66, y, 120, 28, kindOf(r.other), [nm(r.other)], { dash: byId[r.other].ending === 'unknown' });
+            let lb = r.label; while (tw(lb, 11) > W - P - (P + 194) && lb.length > 2) lb = lb.slice(0, -2) + '…';
+            s += text(P + 194, y + 14, lb, { size: 11 });
+            lastL = y + 14; y += 34;
+          });
+          y += 4;
+        });
+        y += 6;
+      }
+      return { svg: s, y };
+    }
+
+    // 9 タイムライン
+    function d9(y0) {
+      let s = '', y = y0;
+      const d = para(P, y, data.d9note ? T(data.d9note) : L.d9, W - 2 * P); s += d.svg; y += d.h + 6;
+      const evs = events.filter((e) => !sel.length || sel.some((id) => e.acts && e.acts[id]));
+      const top = y; let body = '';
+      let lastStage = null;
+      evs.forEach((e) => {
+        if (e.stage !== lastStage) {
+          const st = stages.find((x) => x.id === e.stage);
+          body += box(P + 24, y, 200, 24, 'group', [T(st ? st.name : e.stage)], { small: true }); y += 32; lastStage = e.stage;
+        }
+        const hero = e.acts && Object.keys(e.acts).some((k) => byId[k] && byId[k].type === 'hero');
+        const k = e.uncertain ? 'unk' : (hero ? 'hero' : 'other');
+        tally[k]++;
+        body += `<circle cx="${P + 8}" cy="${y + 8}" r="5" fill="${COL[k].f}" stroke="${COL[k].s}" stroke-width="0.8"/>`;
+        const head = [T(e.ch), T(e.year)].filter(Boolean).join('　');
+        if (head) { body += text(P + 24, y + 8, head, { bold: true, fill: '#222' }); y += 18; }
+        const p = para(P + 24, y + 8, T(e.text), W - P - 24 - P, { size: 12 }); body += p.svg;
+        y += 8 + p.h + 8;
+      });
+      s += `<line x1="${P + 8}" y1="${top}" x2="${P + 8}" y2="${y}" stroke="#666" stroke-width="1" marker-end="url(#ar)"/>` + body;
+      return { svg: s, y: y + 6 };
+    }
+
+    // 10 ウォーターフォール
+    function d10(y0) {
+      let s = '', y = y0;
+      for (const id of focus) {
+        const d = para(P, y, L.d10(nm(id)), W - 2 * P); s += d.svg; y += d.h + 6;
+        const lx = 120, rx = W - P, sc = (v) => lx + (v + 1) / 2 * (rx - lx);
+        const ax0 = y;
+        const pts = events.filter((e) => e.f && typeof e.f[id] === 'number');
+        let prev = 0;
+        s += text(P, y + 11, L.d10s, {}); s += box(sc(-0.02), y, 4, 22, 'other', ['']); y += 30;
+        pts.forEach((e) => {
+          const v = e.f[id];
+          const a = Math.min(prev, v), b = Math.max(prev, v);
+          const up = v >= prev;
+          let lab = T(e.acts && e.acts[id] ? e.acts[id] : e.ch);
+          while (tw(lab, 12) > lx - P - 6 && lab.length > 1) lab = lab.slice(0, -2) + '…';
+          s += text(P, y + 11, lab, {});
+          s += box(sc(a), y, Math.max(4, sc(b) - sc(a)), 22, up ? 'partner' : 'other', [''], {});
+          prev = v; y += 30;
+        });
+        s += `<line x1="${sc(0)}" y1="${ax0 - 4}" x2="${sc(0)}" y2="${y}" stroke="#999" stroke-width="0.5" stroke-dasharray="3 3"/>`;
+        s += text(sc(-1), y + 8, L.gm, { size: 11 }) + text(sc(1), y + 8, L.g1, { size: 11, anchor: 'end' });
+        s += `<rect x="${P}" y="${y + 22}" width="12" height="12" rx="3" fill="${COL.partner.f}" stroke="${COL.partner.s}"/>` + text(P + 16, y + 28, L.d10up, { size: 11 }) + `<rect x="${P + 70}" y="${y + 22}" width="12" height="12" rx="3" fill="${COL.other.f}" stroke="${COL.other.s}"/>` + text(P + 86, y + 28, L.d10dn, { size: 11 });
+        y += 46;
+      }
+      return { svg: s, y };
+    }
+
+    // +1 グラフ
+    function series(c) {
+      const pts = []; let last = null, dead = false;
+      stages.forEach((st, i) => {
+        const es = events.filter((e) => e.stage === st.id && e.f && typeof e.f[c.id] === 'number');
+        if (es.length) { const e = es[es.length - 1]; last = { i, v: e.f[c.id], unc: !!(e.uncertainFor && e.uncertainFor.includes(c.id)) }; pts.push(last); if (c.ending === 'down' && e.f[c.id] <= -1) dead = true; }
+        else if (last && !dead && c.ending !== 'unknown') pts.push({ i, v: last.v, carry: true });
+      });
+      if (c.ending === 'down') { while (pts.length && pts[pts.length - 1].carry) pts.pop(); }
+      return pts;
+    }
+    function g11(y0) {
+      let s = '', y = y0;
+      const list = sel.length ? sel.map((id) => byId[id]) : main;
+      const gx0 = P + 56, gx1 = W - P - 56, gh = sel.length ? 240 : 340;
+      const xs = (i) => gx0 + (stages.length > 1 ? i * (gx1 - gx0) / (stages.length - 1) : 0);
+      const ys = (v) => y + 10 + (1 - v) / 2 * (gh - 20);
+      s += `<rect x="${gx0 - 6}" y="${y}" width="${gx1 - gx0 + 12}" height="${gh}" fill="#fafaf7" stroke="#ddd" stroke-width="0.5"/>`;
+      s += `<line x1="${gx0 - 6}" y1="${ys(0)}" x2="${gx1 + 6}" y2="${ys(0)}" stroke="#bbb" stroke-width="0.5" stroke-dasharray="3 3"/>`;
+      s += text(P, ys(0.9), L.g1, { size: 11 }) + text(P, ys(0), L.g0, { size: 11 }) + text(P, ys(-0.9), L.gm, { size: 11 });
+      const ends = [];
+      list.forEach((c, k) => {
+        const col = sel.length ? (k === 0 ? '#D85A30' : '#1D9E75') : LINE_COL[k % LINE_COL.length];
+        const pts = series(c);
+        if (!pts.length) return;
+        for (let j = 1; j < pts.length; j++) {
+          const a = pts[j - 1], b = pts[j];
+          s += `<line x1="${xs(a.i)}" y1="${ys(a.v)}" x2="${xs(b.i)}" y2="${ys(b.v)}" stroke="${col}" stroke-width="${sel.length ? 2.2 : 1.6}"${(a.unc || b.unc) ? ' stroke-dasharray="4 3"' : ''}/>`;
+        }
+        pts.forEach((p) => { if (!p.carry) s += `<circle cx="${xs(p.i)}" cy="${ys(p.v)}" r="2.6" fill="${col}"/>`; });
+        let lp = pts[pts.length - 1], ex = xs(lp.i), ey = ys(lp.v);
+        if (c.ending === 'unknown') {
+          s += `<line x1="${ex}" y1="${ey}" x2="${gx1}" y2="${ey}" stroke="${col}" stroke-width="1.4" stroke-dasharray="3 3"/>`;
+          ex = gx1;
+          ends.push({ x: ex + 5, y: ey, t: '?' + (sel.length ? T(c.name) : String(k + 1)), col });
+        } else {
+          ends.push({ x: ex + 5, y: ey, t: sel.length ? T(c.name) + (c.ending === 'up' ? '↑' : '↓') : String(k + 1), col });
+        }
+      });
+      // 名前ラベル（全体表示では番号）が重ならないようにずらす
+      const byX = {};
+      ends.forEach((e) => { const k = Math.round(e.x); (byX[k] = byX[k] || []).push(e); });
+      Object.values(byX).forEach((arr) => {
+        arr.sort((a, b) => a.y - b.y);
+        for (let i = 1; i < arr.length; i++) if (arr[i].y - arr[i - 1].y < 13) arr[i].y = arr[i - 1].y + 13;
+        const over = arr.length ? arr[arr.length - 1].y - (y + gh - 6) : 0;
+        if (over > 0) arr.forEach((e) => { e.y -= over; });
+      });
+      ends.forEach((e) => {
+        const right = e.x + tw(e.t, 11) > W - 2;
+        const xx = right ? e.x - 8 : e.x, an = right ? ' text-anchor="end"' : '';
+        s += `<text x="${xx}" y="${e.y}" font-size="11" font-weight="600" fill="#fff" stroke="#fff" stroke-width="3" dominant-baseline="central"${an}>${esc(e.t)}</text>`;
+        s += `<text x="${xx}" y="${e.y}" font-size="11" font-weight="600" fill="${e.col}" dominant-baseline="central"${an}>${esc(e.t)}</text>`;
+      });
+      y += gh + 4;
+      const lw = stages.length > 1 ? Math.min(64, (gx1 - gx0) / (stages.length - 1) - 4) : 64;
+      stages.forEach((st, i) => {
+        const ls = wrap(T(st.name), lw, 10);
+        ls.forEach((l, j) => { s += `<text x="${xs(i)}" y="${y + 8 + j * 12}" font-size="10" fill="#555" text-anchor="middle" dominant-baseline="central">${esc(l)}</text>`; });
+      });
+      y += 36 + Math.max(0, Math.max(...stages.map((st) => wrap(T(st.name), lw, 10).length)) - 2) * 12;
+      const u = list.filter((c) => c.ending === 'up').length, dn = list.filter((c) => c.ending === 'down').length, x = list.filter((c) => !c.ending || c.ending === 'unknown').length;
+      let p = para(P, y, L.gratio(u, dn, x), W - 2 * P, { bold: true, fill: '#222' }); s += p.svg; y += p.h + 4;
+      p = para(P, y, L.gnote, W - 2 * P); s += p.svg; y += p.h + 4;
+      if (!sel.length) {
+        list.forEach((c, k) => {
+          const col = LINE_COL[k % LINE_COL.length];
+          const xx = P + (k % 2) * 174, yy = y + Math.floor(k / 2) * 18;
+          s += `<line x1="${xx}" y1="${yy + 8}" x2="${xx + 16}" y2="${yy + 8}" stroke="${col}" stroke-width="2"${c.ending === 'unknown' ? ' stroke-dasharray="3 2"' : ''}/>`;
+          let nmk = T(c.name); const mk = ' ' + (c.ending === 'up' ? '↑' : c.ending === 'down' ? '↓' : '?');
+          while (nmk.length > 2 && tw((k + 1) + ' ' + nmk + '…' + mk, 11) > 150) nmk = nmk.slice(0, -1);
+          if (nmk !== T(c.name)) nmk += '…';
+          s += text(xx + 22, yy + 8, (k + 1) + ' ' + nmk + mk, { size: 11, fill: '#333' });
+        });
+        y += Math.ceil(list.length / 2) * 18 + 4;
+      }
+      return { svg: s, y };
+    }
+
+    // 12 人物関係図
+    function d12(y0) {
+      let s = '', y = y0;
+      const d = para(P, y, L.d12, W - 2 * P); s += d.svg; y += d.h + 6;
+      const all = (data.relations || []).filter((r) => byId[r.a] && byId[r.b] && r.a !== r.b);
+      const rels = sel.length ? all.filter((r) => sel.includes(r.a) || sel.includes(r.b)) : all;
+      if (!rels.length) { s += text(P, y + 8, L.d12none); return { svg: s, y: y + 22 }; }
+      const deg = {};
+      rels.forEach((r) => { deg[r.a] = (deg[r.a] || 0) + 1; deg[r.b] = (deg[r.b] || 0) + 1; });
+      const ids = chars.map((c) => c.id).filter((id) => deg[id]);
+      let centers = sel.length ? sel.filter((id) => deg[id]) : [];
+      if (!centers.length) {
+        const h = main.find((c) => c.type === 'hero');
+        centers = [h && deg[h.id] ? h.id : ids.slice().sort((a, b) => deg[b] - deg[a])[0]];
+      }
+      const gorder = (id) => { const k = (data.groups || []).findIndex((g) => g.id === byId[id].group); return k < 0 ? 999 : k; };
+      const ring = ids.filter((id) => !centers.includes(id)).sort((a, b) => gorder(a) - gorder(b) || ids.indexOf(a) - ids.indexOf(b));
+      const n = ring.length, half = Math.ceil(n / 2);
+      const cx = W / 2, rx = W / 2 - P - 42;
+      const ry = Math.max(sel.length ? 70 : 100, half * 20);
+      const cy = y + ry + 22;
+      // 席（右の列は上から下、左の列は下から上）
+      const slots = [];
+      for (let k = 0; k < n; k++) {
+        const right = k < half;
+        const j = right ? k : (n - 1 - k);
+        const cnt = right ? half : n - half;
+        const yy = cy - ry + (j + 0.5) * (2 * ry / cnt);
+        const t = Math.min(1, Math.abs(yy - cy) / ry);
+        const xo = Math.max(82, rx * Math.sqrt(1 - t * t));
+        slots.push({ x: right ? cx + xo : cx - xo, y: yy });
+      }
+      const cpos = {};
+      if (centers.length === 1) cpos[centers[0]] = { x: cx, y: cy };
+      else centers.forEach((id, i) => { cpos[id] = { x: cx, y: cy + (i ? 34 : -34) }; });
+      // 線が交わらないように、席を入れかえて並べ直す
+      const order = ring.slice();
+      const posOf = (o) => { const p = Object.assign({}, cpos); o.forEach((id, k) => { p[id] = slots[k]; }); return p; };
+      const cross = (a, b, c, d) => {
+        const o = (p, q, r) => Math.sign((q.x - p.x) * (r.y - p.y) - (q.y - p.y) * (r.x - p.x));
+        return o(a, b, c) * o(a, b, d) < 0 && o(c, d, a) * o(c, d, b) < 0;
+      };
+      const near = (a, b, p) => {
+        const dx = b.x - a.x, dy = b.y - a.y, L2 = dx * dx + dy * dy || 1;
+        const t = Math.max(0, Math.min(1, ((p.x - a.x) * dx + (p.y - a.y) * dy) / L2));
+        return Math.hypot(a.x + t * dx - p.x, a.y + t * dy - p.y);
+      };
+      const cost = (o) => {
+        const p = posOf(o); let c = 0;
+        for (let i = 0; i < rels.length; i++) {
+          const r = rels[i], a = p[r.a], b = p[r.b];
+          c += Math.hypot(a.x - b.x, a.y - b.y) / 400;
+          if (!centers.includes(r.a) && !centers.includes(r.b)) centers.forEach((id) => { if (near(a, b, cpos[id]) < 46) c += 3; });
+          ids.forEach((id) => { if (id !== r.a && id !== r.b && !centers.includes(id) && near(a, b, p[id]) < 14) c += 2; });
+          for (let j = i + 1; j < rels.length; j++) {
+            const q = rels[j];
+            if (q.a === r.a || q.a === r.b || q.b === r.a || q.b === r.b) continue;
+            if (cross(a, b, p[q.a], p[q.b])) c += 1;
+          }
+        }
+        return c;
+      };
+      let best = cost(order);
+      for (let pass = 0; pass < 4; pass++) {
+        let improved = false;
+        for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) {
+          [order[i], order[j]] = [order[j], order[i]];
+          const c = cost(order);
+          if (c < best - 1e-9) { best = c; improved = true; } else [order[i], order[j]] = [order[j], order[i]];
+        }
+        if (!improved) break;
+      }
+      const pos = posOf(order);
+      const label = (id) => {
+        const t = nm(id).replace(/（.*?）|\(.*?\)/g, '');
+        return t || nm(id);
+      };
+      const boxW = (id) => { const fs = centers.includes(id) ? 13 : 11; let tt = label(id); while (tw(tt, fs) > 96 && tt.length > 1) tt = tt.slice(0, -2) + '…'; return Math.min(104, tw(tt, fs) + 14); };
+      // 線
+      const cnts = { family: 0, love: 0, other: 0 };
+      const badges = [];
+      rels.forEach((r, i) => {
+        const a = pos[r.a], b = pos[r.b], k = relKind(r); cnts[k]++;
+        const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+        const ring2 = !centers.includes(r.a) && !centers.includes(r.b);
+        const side = Math.abs(mx - cx) < 20 ? 0 : Math.sign(cx - mx);
+        const c = { x: mx + (ring2 ? side * Math.min(70, Math.abs(b.y - a.y) * 0.4) : 0), y: my };
+        const at = (t) => ({ x: (1 - t) * (1 - t) * a.x + 2 * (1 - t) * t * c.x + t * t * b.x, y: (1 - t) * (1 - t) * a.y + 2 * (1 - t) * t * c.y + t * t * b.y });
+        s += `<path d="M${a.x} ${a.y} Q${c.x} ${c.y} ${b.x} ${b.y}" fill="none" stroke="${REL_COL[k]}" stroke-width="1.3" stroke-opacity="0.85"${r.cut ? ' stroke-dasharray="5 3"' : ''}/>`;
+        const cands = [];
+        [0.5, 0.42, 0.58, 0.35, 0.65, 0.28, 0.72, 0.22, 0.78].forEach((t) => cands.push(at(t)));
+        const m = at(0.5), m2 = at(0.52), tx = m2.x - m.x, ty = m2.y - m.y, tl = Math.hypot(tx, ty) || 1;
+        [13, -13, 20, -20].forEach((o) => cands.push({ x: m.x - ty / tl * o, y: m.y + tx / tl * o }));
+        const score = (q) => (badges.some((z) => Math.abs(z.x - q.x) < 15 && Math.abs(z.y - q.y) < 13) ? 2 : 0) + ids.filter((id) => Math.abs(pos[id].x - q.x) < boxW(id) / 2 + 7 && Math.abs(pos[id].y - q.y) < (centers.includes(id) ? 14 : 11) + 7).length * 3 + (q.x < 10 || q.x > W - 10 ? 5 : 0);
+        let bestQ = cands[0], bs = 1e9;
+        for (const q of cands) { const sc = score(q); if (sc < bs) { bs = sc; bestQ = q; } if (sc === 0) break; }
+        badges.push({ x: bestQ.x, y: bestQ.y, n: i + 1, col: REL_COL[k] });
+      });
+      // 人の箱
+      ids.forEach((id) => {
+        const p = pos[id], t = label(id), isC = centers.includes(id);
+        const fs = isC ? 13 : 11;
+        let tt = t; while (tw(tt, fs) > 96 && tt.length > 1) tt = tt.slice(0, -2) + '…';
+        const w = Math.min(104, tw(tt, fs) + 14), h = isC ? 28 : 22;
+        const x = Math.min(Math.max(p.x - w / 2, 2), W - 2 - w);
+        const kd = kindOf(id), c = COL[kd]; tally[kd]++;
+        s += `<rect x="${x}" y="${p.y - h / 2}" width="${w}" height="${h}" rx="4" fill="${c.f}" stroke="${c.s}" stroke-width="${isC ? 1.4 : 0.7}"${byId[id].ending === 'unknown' && !isC ? ' stroke-dasharray="4 3"' : ''}/>`;
+        s += `<text x="${x + w / 2}" y="${p.y}" text-anchor="middle" dominant-baseline="central" font-size="${fs}"${isC ? ' font-weight="600"' : ''} fill="${c.t}">${esc(tt)}</text>`;
+      });
+      badges.forEach((q) => {
+        s += `<circle cx="${q.x}" cy="${q.y}" r="7.5" fill="#fff" stroke="${q.col}" stroke-width="1"/>`;
+        s += `<text x="${q.x}" y="${q.y}" text-anchor="middle" dominant-baseline="central" font-size="${q.n > 9 ? 8 : 9}" font-weight="600" fill="${q.col}">${q.n}</text>`;
+      });
+      y = cy + ry + 26;
+      // 線の見方
+      const keys = ['family', 'love', 'other'];
+      keys.forEach((k, i) => {
+        const yy = y + i * 18;
+        s += `<line x1="${P}" y1="${yy + 8}" x2="${P + 22}" y2="${yy + 8}" stroke="${REL_COL[k]}" stroke-width="2"/>` + text(P + 28, yy + 8, L.d12k[k], { size: 11, fill: '#333' });
+      });
+      y += 54;
+      s += `<line x1="${P}" y1="${y + 8}" x2="${P + 22}" y2="${y + 8}" stroke="#555" stroke-width="1.5" stroke-dasharray="5 3"/>` + text(P + 28, y + 8, L.d12cut, { size: 11, fill: '#333' });
+      y += 24;
+      let p = para(P, y, L.d12ratio(cnts.family, cnts.love, cnts.other), W - 2 * P, { bold: true, fill: '#222' }); s += p.svg; y += p.h + 6;
+      // 番号の一覧
+      rels.forEach((r, i) => {
+        const k = relKind(r);
+        s += `<circle cx="${P + 8}" cy="${y + 8}" r="7.5" fill="#fff" stroke="${REL_COL[k]}" stroke-width="1"/>` + `<text x="${P + 8}" y="${y + 8}" text-anchor="middle" dominant-baseline="central" font-size="${i + 1 > 9 ? 8 : 9}" font-weight="600" fill="${REL_COL[k]}">${i + 1}</text>`;
+        const q = para(P + 22, y + 8, nm(r.a) + ' ― ' + nm(r.b) + '：' + T(r.label), W - 2 * P - 22, { size: 12, fill: '#333' });
+        s += q.svg; y += Math.max(20, q.h + 3);
+      });
+      return { svg: s, y };
+    }
+
+    const DIAG = [d1, d2, d3, d4, d5, d6, d7, d8, d9, d10, g11, d12];
+
+    function legend() {
+      let s = '', x = P;
+      L.legend.forEach(([k, lab]) => {
+        const c = COL[k], w = tw(lab, 11) + 22;
+        if (x + w > W - P) { x = P; }
+        s += `<rect x="${x}" y="8" width="12" height="12" rx="3" fill="${c.f}" stroke="${c.s}" stroke-width="0.8"${k === 'unk' ? ' stroke-dasharray="3 2"' : ''}/>` + text(x + 16, 14, lab, { size: 11, fill: '#444' });
+        x += w + 4;
+      });
+      return s;
+    }
+
+    function render(which) {
+      const idx = which === 'all' ? (data.mode === 'paper' ? PAPER_DIAGRAMS : DIAG.map((_, i) => i)) : [Number(which)];
+      let y = 26, body = '';
+      for (const i of idx) {
+        const sec = section(i, DIAG[i]);
+        body += `<g transform="translate(0 ${y})">${sec.svg}</g>`;
+        y += sec.h;
+      }
+      const p = wrap(L.archify, W - 2 * P, 11);
+      p.forEach((l, i) => { body += `<text x="${P}" y="${y + 14 + i * 15}" font-size="11" fill="#888" dominant-baseline="central">${esc(l)}</text>`; });
+      y += 20 + p.length * 15;
+      const head = `<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5"/></marker><marker id="tri" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1L9 5L1 9Z" fill="#fff" stroke="#888" stroke-width="1"/></marker></defs>`;
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${Math.ceil(y)}" width="100%" role="img" font-family="'Noto Sans JP','Noto Sans KR','Hiragino Sans','IPAGothic',sans-serif" style="background:#fff"><title>${esc(T(data.title))} ${esc(which === 'all' ? '' : L.t[Number(which)])}</title>${head}${legend()}${body}</svg>`;
+    }
+    return { render };
+  }
+
+  const api = { Engine, UI, PAPER, PAPER_DIAGRAMS, relKind };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Archify = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>
+// Claude に渡す「指示文」を組み立てる。ブラウザの中だけで動き、どこにも送らない。
+const Prompt = (() => {
+  const RULES = [
+    '- 出典で確かめられないこと（名前・年・場面・研究者の主張）は、作らずに "unverified" に書く。',
+    '- 文字の欄は、すべて {"ja": "日本語", "ko": "한국어"} の形にする。',
+    '- id は半角英数字とアンダーバーだけ。同じ id を二度使わない。',
+    '- 答えは JSON だけを1つ、```json と ``` ではさんで返す。説明の文はJSONの外に書かない。'
+  ].join('\n');
+
+  const WORK = `【文学作品版のJSONの形】
+{
+ "title": {"ja":"","ko":""}, "author": {"ja":"","ko":""},
+ "source": [{"label":{"ja":"","ko":""}, "url":"https://..."}],
+ "stages": [{"id":"s1","name":{"ja":"","ko":""},"summary":{"ja":"","ko":""}}],   ← 話の段階を3〜7つ
+ "groups": [{"id":"g1","name":{"ja":"","ko":""}}],   ← 家・集団
+ "characters": [{"id":"","name":{},"short":{},"role":"main か other","group":"g1",
+   "type":"hero（主人公）/ partner（相手）/ other",
+   "ending":"up（上がって終わる）/ down（下がって終わる）/ unknown（わからない）",
+   "lifecycle":[{"ja":"","ko":""}]}],   ← role:"main" は多くて10人
+ "events": [{"id":"e1","stage":"s1","text":{"ja":"","ko":""},
+   "acts":{"人物id":{"ja":"その人がしたこと","ko":""}},
+   "f":{"人物id": -1〜1 の数（その場面での吉凶・喜怒哀楽。1=いちばん良い）},
+   "year":{"ja":"","ko":""}（出典に年があるときだけ）, "uncertain": true（確かでない場面だけ）}],
+ "actions": [{"from":"人物id","to":"人物id","label":{},"kind":"feeling / word / thing / harm / bond"}],
+ "relations": [{"a":"人物id","b":"人物id","label":{},"kind":"family / love / other","cut": true（切れた関係だけ）, "card":"1:1 や 1:N（わかるときだけ）"}],
+ "unverified": [{"ja":"","ko":""}],
+ "notes": [{"ja":"まちがえやすいところ","ko":""}],
+ "ui": {"ja":{"d7base":"この作品の人々を表すことば"},"ko":{"d7base":""}}
+}`;
+
+  const PAPER = `【論文版のJSONの形】（図は 1構成図・6ER図・8ツリー・12関係図 の4枚）
+{
+ "mode": "paper",
+ "title": {"ja":"論文の題","ko":""}, "author": {"ja":"著者","ko":""},
+ "source": [{"label":{"ja":"","ko":""}, "url":"https://...（公開されていなければ url は書かない）"}],
+ "groups": [{"id":"g1","name":{"ja":"地域・系統・章などのまとまり","ko":""}}],
+ "characters": [{"id":"","name":{},"short":{"ja":"ひとことの説明","ko":""},"role":"main か other","group":"g1",
+   "type":"hero（論文の中心の話・資料）/ partner（主にくらべる相手）/ unk（あるか確かでないもの）/ other"}],
+   ← 論文に出てくる話・本・資料・研究者を入れる。多くて20個
+ "relations": [{"a":"id","b":"id","label":{"ja":"どんなつながりか（だれの説かも）","ko":""},
+   "kind":"same（同じ系統・似ている）/ judge（研究者・著者の判断）/ other（くらべ・そのほか）",
+   "cut": true（否定された・確かでないつながりだけ）}],
+ "unverified": [{"ja":"","ko":""}],
+ "notes": [{"ja":"まちがえやすいところ（原稿の中で食いちがう所があれば、それも）","ko":""}]
+}`;
+
+  function build(o) {
+    // o: { mode:'work'|'paper', title, body, fileName, pdf, withBody }
+    const isPaper = o.mode === 'paper';
+    const lines = [];
+    lines.push(isPaper
+      ? 'アキファイ12（論文版）のデータを作ってください。論文に出てくる話・資料・研究者と、そのつながりを、下の形のJSONにします。'
+      : 'アキファイ12（文学作品版）のデータを作ってください。作品を、下の形のJSONにします。アプリはこのJSONから12枚の図を描きます。');
+    lines.push('');
+    if (o.title) lines.push((isPaper ? '論文の題：' : '作品名：') + o.title);
+    const hasBody = o.withBody && o.body;
+    if (hasBody) {
+      lines.push('下の【本文】だけをもとにしてください。本文にないことは入れないでください。');
+    } else if (o.fileName) {
+      lines.push('このメッセージに添付したファイル「' + o.fileName + '」を読んで、そこに書かれていることだけをもとにしてください。');
+    } else if (!isPaper) {
+      lines.push('本文はありません。作品名から、確かめられる出典（URL）にあることだけを使ってください。わからないことは作らずに unverified に書いてください。');
+    }
+    if (isPaper) lines.push('論文の文章をそのまま長く写さず、短い自分のことばでまとめてください。');
+    lines.push('');
+    lines.push(isPaper ? PAPER : WORK);
+    lines.push('');
+    lines.push('【守ること】');
+    lines.push(RULES);
+    if (hasBody) {
+      lines.push('');
+      lines.push('【本文】');
+      lines.push(o.body);
+      lines.push('【本文ここまで】');
+    }
+    return lines.join('\n');
+  }
+  return { build };
+})();
+
+</script>
+<script>
+// ファイルを、このページの中だけで文字にする（どこにも送らない）。
+// 読める形: .txt .md .csv .tsv .html .htm .docx（.pdf などは読まずに、Claudeに直接添付してもらう）
+const Reader = (() => {
+  const TEXT = /\.(txt|text|md|markdown|csv|tsv)$/i, HTML = /\.(html?|xhtml)$/i, DOCX = /\.docx$/i;
+
+  function decodeBest(buf) {
+    const u8 = new Uint8Array(buf);
+    if (u8[0] === 0xFF && u8[1] === 0xFE) return new TextDecoder('utf-16le').decode(u8);
+    if (u8[0] === 0xFE && u8[1] === 0xFF) return new TextDecoder('utf-16be').decode(u8);
+    try { return new TextDecoder('utf-8', { fatal: true }).decode(u8); } catch (e) { /* UTF-8 ではない */ }
+    // 日本語（Shift_JIS・EUC-JP）と韓国語（EUC-KR）を試し、まちがいの印が少ないものを使う
+    let best = null, bad = Infinity;
+    for (const enc of ['shift_jis', 'euc-kr', 'euc-jp']) {
+      try {
+        const t = new TextDecoder(enc).decode(u8);
+        // 読めない文字と、ふだんの文章にはほとんど出ない半角カナを、まちがいの印として数える
+        const n = (t.match(/\uFFFD/g) || []).length * 10 + (t.match(/[\uFF61-\uFF9F\uE000-\uF8FF]/g) || []).length;
+        if (n < bad) { best = t; bad = n; }
+      } catch (e) { /* この文字コードは使えない */ }
+    }
+    return best == null ? new TextDecoder('utf-8').decode(u8) : best;
+  }
+
+  function htmlToText(s) {
+    const doc = new DOMParser().parseFromString(s, 'text/html');
+    doc.querySelectorAll('script,style,noscript').forEach((n) => n.remove());
+    return (doc.body ? doc.body.innerText || doc.body.textContent : '') || '';
+  }
+
+  async function inflate(bytes) {
+    if (typeof DecompressionStream === 'undefined') throw new Error('nodecomp');
+    const ds = new DecompressionStream('deflate-raw');
+    const out = new Blob([bytes]).stream().pipeThrough(ds);
+    return new Uint8Array(await new Response(out).arrayBuffer());
+  }
+
+  // .docx（中身は zip）から word/document.xml を取り出して文字にする
+  async function docxToText(buf) {
+    const u8 = new Uint8Array(buf), dv = new DataView(buf);
+    let eocd = -1;
+    for (let i = u8.length - 22; i >= Math.max(0, u8.length - 65557); i--) { if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; } }
+    if (eocd < 0) throw new Error('zip');
+    const count = dv.getUint16(eocd + 10, true);
+    let p = dv.getUint32(eocd + 16, true);
+    const dec = new TextDecoder('utf-8');
+    for (let k = 0; k < count; k++) {
+      if (dv.getUint32(p, true) !== 0x02014b50) throw new Error('zip');
+      const method = dv.getUint16(p + 10, true), csize = dv.getUint32(p + 20, true);
+      const nlen = dv.getUint16(p + 28, true), xlen = dv.getUint16(p + 30, true), clen = dv.getUint16(p + 32, true);
+      const off = dv.getUint32(p + 42, true);
+      const name = dec.decode(u8.subarray(p + 46, p + 46 + nlen));
+      if (name === 'word/document.xml') {
+        const start = off + 30 + dv.getUint16(off + 26, true) + dv.getUint16(off + 28, true);
+        const raw = u8.subarray(start, start + csize);
+        const data = method === 0 ? raw : await inflate(raw);
+        return xmlToText(dec.decode(data));
+      }
+      p += 46 + nlen + xlen + clen;
+    }
+    throw new Error('zip');
+  }
+
+  function xmlToText(x) {
+    const ent = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'" };
+    return x
+      .replace(/<w:tab\/>/g, '\t').replace(/<w:br[^>]*\/>/g, '\n').replace(/<\/w:p>/g, '\n')
+      .replace(/<[^>]+>/g, '')
+      .replace(/&(#x[0-9a-f]+|#\d+|\w+);/gi, (m, e) => e[0] === '#' ? String.fromCodePoint(e[1] === 'x' || e[1] === 'X' ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10)) : (ent[e] != null ? ent[e] : m))
+      .replace(/\n{3,}/g, '\n\n').trim();
+  }
+
+  // 返り値: { ok, text?, kind: 'text'|'html'|'docx'|'pdf'|'other'|'json' }
+  async function read(file) {
+    const n = file.name || '';
+    if (/\.json$/i.test(n)) return { ok: true, kind: 'json', text: decodeBest(await file.arrayBuffer()) };
+    if (TEXT.test(n) || (!/\.[a-z0-9]+$/i.test(n) && /^text\//.test(file.type))) return { ok: true, kind: 'text', text: decodeBest(await file.arrayBuffer()) };
+    if (HTML.test(n)) return { ok: true, kind: 'html', text: htmlToText(decodeBest(await file.arrayBuffer())) };
+    if (DOCX.test(n)) {
+      try { return { ok: true, kind: 'docx', text: await docxToText(await file.arrayBuffer()) }; }
+      catch (e) { return { ok: false, kind: 'docx' }; }
+    }
+    if (/\.pdf$/i.test(n)) return { ok: false, kind: 'pdf' };
+    return { ok: false, kind: 'other' };
+  }
+  return { read, docxToText, xmlToText, decodeBest };
+})();
+
+</script>
+<script>
+{
+const LIMIT = 60000;
+const GENJI = 'https://keumuek7-glitch.github.io/my-00page/genji-all.html';
+const S = {
+  ja: {
+    ttl: 'アキファイ12', sub: '文学作品や論文を、図にして見るアプリ',
+    mode: { work: '文学作品版', paper: '論文版' },
+    modenote: { work: '文学作品版：12枚の図（10種の図＋吉凶グラフ＋人物関係図）で見ます。', paper: '論文版：論文に合う4枚だけ（1 構成図・6 ER図・8 ツリー・12 関係図）で、話・資料・研究者のつながりを見ます。' },
+    make: '自分の作品・論文で作る',
+    privacy: 'ファイルは、このページの中だけで読みます。どこにも送りません。ただし、指示文をClaudeに貼ると、その中身はClaudeに送られます。',
+    s1: { work: '作品名を書くか、作品のテキストファイルを選びます。どちらか一つでもかまいません。', paper: '論文の題を書いて、論文のファイルを選びます。' },
+    ltitle: { work: '作品名', paper: '論文の題' },
+    lfile: { work: '作品のファイルを選ぶ', paper: '論文のファイルを選ぶ' },
+    types: '読めるファイル：.txt .md .csv .html .docx（Word）。PDFはここでは読みません。PDFは指示文といっしょにClaudeに直接添付してください。',
+    lbody: '読んだ本文を見る・直す（ここに貼ってもかまいません）',
+    count: (n) => '本文 ' + n.toLocaleString() + '字',
+    nobody: '本文なし',
+    lwith: '本文を指示文に入れる',
+    long: (n) => '本文が長い（' + n.toLocaleString() + '字）ので、指示文に入れると、Claudeが一度に読みきれないことがあります。いまは本文を入れない形にしました。指示文といっしょに、ファイルをClaudeに直接添付してください。',
+    longOn: (n) => '本文が長い（' + n.toLocaleString() + '字）です。うまくいかないときは、「本文を指示文に入れる」をはずして、ファイルを直接添付してください。',
+    read: { text: '読みました', html: 'ウェブページの文字だけを読みました', docx: 'Wordの文字だけを読みました（図や表の形は入りません）' },
+    pdf: 'PDFはここでは読みません。指示文はファイルを添付する形にしました。手順2の指示文といっしょに、PDFをClaudeに添付してください。',
+    other: 'この形のファイルは読めません。テキスト（.txt）かWord（.docx）で保存しなおすか、本文を下の欄に貼ってください。',
+    docxBad: 'Wordファイルを読めませんでした。テキスト（.txt）で保存しなおすか、本文を下の欄に貼ってください。',
+    jsonFile: 'これはJSONファイルです。手順3の「JSONファイルを読む」から読んでください。',
+    s2: '「指示文をコピー」を押して、Claudeのチャットに貼って送ります。',
+    bprompt: '指示文をコピー', lpview: '指示文を見る',
+    copied: 'コピーしました。Claudeに貼って送ってください。', copyFail: 'コピーできませんでした。「指示文を見る」を開いて、全部えらんでコピーしてください。',
+    needInput: { work: '作品名か本文（ファイル）を入れてください。', paper: '論文の題か本文（ファイル）を入れてください。' },
+    attach: (f) => '「' + f + '」をClaudeに添付するのを忘れないでください。',
+    s3: 'Claudeが返したJSONを、下の欄に貼って「図を描く」を押します。',
+    draw: '図を描く', ljfile: 'JSONファイルを読む', clear: '欄を空にする',
+    drawn: '描きました。下の図を見てください。',
+    bad: 'JSONの形が正しくありません。Claudeの答えの ```json から ``` までを、そのまま貼ってください。',
+    miss: (w) => '足りないところがあります：' + w,
+    missW: { characters: '人物（characters）', stages: '段階（stages）', events: 'できごと（events）', relations: 'つながり（relations）' },
+    warn: (n) => '描きました。ただし、だれのことかわからない線を' + n + '本はずしました。',
+    wrongMode: { work: 'これは論文版のJSONなので、論文版に切りかえて描きました。', paper: 'これは文学作品版のJSONなので、文学作品版に切りかえて描きました。' },
+    fig: '図', samples: { ahmed: '見本：アフマド王子の話', psample: "論文：五方色の十二支動物―馬", mine: '作ったもの' },
+    genji: '見本：源氏物語（別のページ）',
+    snote: { ahmed: '見本は、千夜一夜物語「アフマド王子と妖精パリ・バヌー」（Langの英訳）から作りました。', psample: "琴榮辰（금영진）の論文（KCI FI002461041）を読んで、論文に書いてあることだけを4枚の図にしました。", mine: '自分で作った図です。ページを閉じると消えるので、残すときは「JSONを保存」を押してください。' },
+    all: { work: '全体', paper: '全体' }, one: { work: '1人', paper: '1つ' }, cmp: { work: '比較（2人）', paper: '比較（2つ）' },
+    tabAll: '全部', short11: '+1 吉凶グラフ',
+    st: '段階', unv: '図に入れなかったこと・確かめられないこと', note: 'まちがえやすいところ', src: '出典',
+    copyjson: 'JSONをコピー', save: 'JSONを保存', jcopied: 'JSONをコピーしました', saved: 'JSONファイルを保存しました',
+    err: '図を描くときに、うまくいかないところがありました。JSONを確かめてください。'
+  },
+  ko: {
+    ttl: '아키파이12', sub: '문학 작품이나 논문을 도해로 보는 앱',
+    mode: { work: '문학 작품판', paper: '논문판' },
+    modenote: { work: '문학 작품판: 12장의 도해(10종 도해+길흉 그래프+인물 관계도)로 봅니다.', paper: '논문판: 논문에 맞는 4장만(1 구성도·6 ER도·8 트리·12 관계도)으로 이야기·자료·연구자의 연결을 봅니다.' },
+    make: '내 작품·논문으로 만들기',
+    privacy: '파일은 이 페이지 안에서만 읽습니다. 어디에도 보내지 않습니다. 다만 지시문을 Claude에 붙여 넣으면 그 내용은 Claude로 갑니다.',
+    s1: { work: '작품 이름을 쓰거나 작품 텍스트 파일을 고릅니다. 둘 중 하나만 해도 됩니다.', paper: '논문 제목을 쓰고 논문 파일을 고릅니다.' },
+    ltitle: { work: '작품 이름', paper: '논문 제목' },
+    lfile: { work: '작품 파일 고르기', paper: '논문 파일 고르기' },
+    types: '읽을 수 있는 파일: .txt .md .csv .html .docx(워드). PDF는 여기서 읽지 않습니다. PDF는 지시문과 함께 Claude에 직접 첨부하세요.',
+    lbody: '읽은 본문 보기·고치기(여기에 붙여 넣어도 됩니다)',
+    count: (n) => '본문 ' + n.toLocaleString() + '자',
+    nobody: '본문 없음',
+    lwith: '본문을 지시문에 넣기',
+    long: (n) => '본문이 길어서(' + n.toLocaleString() + '자) 지시문에 넣으면 Claude가 한 번에 다 못 읽을 수 있습니다. 지금은 본문을 넣지 않는 형태로 했습니다. 지시문과 함께 파일을 Claude에 직접 첨부하세요.',
+    longOn: (n) => '본문이 깁니다(' + n.toLocaleString() + '자). 잘 안 되면 「본문을 지시문에 넣기」를 끄고 파일을 직접 첨부하세요.',
+    read: { text: '읽었습니다', html: '웹 페이지의 글자만 읽었습니다', docx: '워드의 글자만 읽었습니다(그림·표 모양은 들어가지 않습니다)' },
+    pdf: 'PDF는 여기서 읽지 않습니다. 지시문은 파일을 첨부하는 형태로 했습니다. 2단계 지시문과 함께 PDF를 Claude에 첨부하세요.',
+    other: '이 형식의 파일은 읽을 수 없습니다. 텍스트(.txt)나 워드(.docx)로 다시 저장하거나, 본문을 아래 칸에 붙여 넣으세요.',
+    docxBad: '워드 파일을 읽지 못했습니다. 텍스트(.txt)로 다시 저장하거나, 본문을 아래 칸에 붙여 넣으세요.',
+    jsonFile: '이것은 JSON 파일입니다. 3단계의 「JSON 파일 읽기」로 읽으세요.',
+    s2: '「지시문 복사」를 눌러 Claude 대화창에 붙여 넣고 보냅니다.',
+    bprompt: '지시문 복사', lpview: '지시문 보기',
+    copied: '복사했습니다. Claude에 붙여 넣고 보내세요.', copyFail: '복사하지 못했습니다. 「지시문 보기」를 열고 전부 골라 복사하세요.',
+    needInput: { work: '작품 이름이나 본문(파일)을 넣어 주세요.', paper: '논문 제목이나 본문(파일)을 넣어 주세요.' },
+    attach: (f) => '「' + f + '」를 Claude에 첨부하는 것을 잊지 마세요.',
+    s3: 'Claude가 돌려준 JSON을 아래 칸에 붙여 넣고 「그리기」를 누릅니다.',
+    draw: '그리기', ljfile: 'JSON 파일 읽기', clear: '칸 비우기',
+    drawn: '그렸습니다. 아래 도해를 보세요.',
+    bad: 'JSON 형식이 올바르지 않습니다. Claude 답의 ```json 부터 ``` 까지를 그대로 붙여 넣으세요.',
+    miss: (w) => '모자란 곳이 있습니다: ' + w,
+    missW: { characters: '인물(characters)', stages: '단계(stages)', events: '사건(events)', relations: '연결(relations)' },
+    warn: (n) => '그렸습니다. 다만 누구인지 알 수 없는 선 ' + n + '개를 뺐습니다.',
+    wrongMode: { work: '논문판 JSON이어서 논문판으로 바꿔 그렸습니다.', paper: '문학 작품판 JSON이어서 문학 작품판으로 바꿔 그렸습니다.' },
+    fig: '도해', samples: { ahmed: '견본: 아흐마드 왕자 이야기', psample: "논문: 오방색 십이지 동물―말", mine: '만든 것' },
+    genji: '견본: 겐지 이야기(다른 페이지)',
+    snote: { ahmed: '견본은 천일야화 「아흐마드 왕자와 요정 파리바누」(Lang 영역)로 만들었습니다.', psample: "금영진의 논문(KCI FI002461041)을 읽고, 논문에 적힌 것만 4장의 도해로 만들었습니다.", mine: '직접 만든 도해입니다. 페이지를 닫으면 사라지므로, 남기려면 「JSON 저장」을 누르세요.' },
+    all: { work: '전체', paper: '전체' }, one: { work: '1명', paper: '1개' }, cmp: { work: '비교(2명)', paper: '비교(2개)' },
+    tabAll: '전부', short11: '+1 길흉 그래프',
+    st: '단계', unv: '도해에 넣지 않은 것·확인할 수 없는 것', note: '헷갈리기 쉬운 점', src: '출처',
+    copyjson: 'JSON 복사', save: 'JSON 저장', jcopied: 'JSON을 복사했습니다', saved: 'JSON 파일을 저장했습니다',
+    err: '도해를 그리다가 잘 안 되는 곳이 있었습니다. JSON을 확인하세요.'
+  }
+};
+const $ = (i) => document.getElementById(i);
+const SAMPLES = JSON.parse($('samplesdata').textContent);
+const SAMPLE_MODE = { ahmed: 'work', psample: 'paper' };
+const st = { lang: 'ja', mode: 'work', view: 'all', tab: 'all', sel: {}, show: { work: 'ahmed', paper: 'psample' } };
+try { const o = JSON.parse(localStorage.getItem('archify12-app') || '{}'); for (const k of ['lang', 'mode', 'view']) if (o[k]) st[k] = o[k]; } catch (e) { /* 保存なし */ }
+if (!/^(ja|ko)$/.test(st.lang)) st.lang = 'ja';
+if (!/^(work|paper)$/.test(st.mode)) st.mode = 'work';
+st.mode = 'paper'; // このページは論文版で開く
+if (!/^(all|one|cmp)$/.test(st.view)) st.view = 'all';
+const save = () => { try { localStorage.setItem('archify12-app', JSON.stringify({ lang: st.lang, mode: st.mode, view: st.view })); } catch (e) { /* 保存できない */ } };
+const mine = { work: null, paper: null };   // 自分で作ったデータ（ページの中だけ。保存しない）
+const input = { work: { title: '', body: '', file: '', pdf: false, withBody: true }, paper: { title: '', body: '', file: '', pdf: false, withBody: true } };
+const U = () => S[st.lang];
+const T = (o) => (o && typeof o === 'object') ? (o[st.lang] != null ? o[st.lang] : o.ja) : (o == null ? '' : String(o));
+const msg = (id, t, cls) => { const e = $(id); e.textContent = t || ''; e.className = 'msg' + (cls ? ' ' + cls : ''); };
+
+// 貼られたJSONを、エンジンが描ける形にととのえる
+function normalize(d, mode) {
+  if (!d || typeof d !== 'object' || Array.isArray(d)) throw { key: 'bad' };
+  const u = U(), need = [];
+  const arr = (k) => { if (!Array.isArray(d[k])) d[k] = []; return d[k]; };
+  ['characters', 'groups', 'relations', 'stages', 'events', 'actions', 'unverified', 'notes', 'source'].forEach(arr);
+  if (!d.characters.length) need.push('characters');
+  if (mode === 'work') { if (!d.stages.length) need.push('stages'); if (!d.events.length) need.push('events'); }
+  else if (!d.relations.length) need.push('relations');
+  if (need.length) throw { key: 'miss', w: need.map((k) => u.missW[k]).join('、') };
+  if (d.ui && (typeof d.ui !== 'object' || Array.isArray(d.ui))) delete d.ui;
+  if (d.ui) for (const l of Object.keys(d.ui)) { const o = d.ui[l]; if (!o || typeof o !== 'object') { delete d.ui[l]; continue; } for (const k of Object.keys(o)) if (['t', 'legend'].includes(k) ? !Array.isArray(o[k]) : (typeof o[k] !== 'string' && (typeof o[k] !== 'object' || Array.isArray(o[k])))) delete o[k]; }
+  const seen = new Set();
+  d.characters = d.characters.filter((c) => c && c.id != null && !seen.has(String(c.id)) && seen.add(String(c.id)));
+  d.characters.forEach((c) => { c.id = String(c.id); if (!c.name) c.name = c.id; if (!['hero', 'partner', 'group', 'unk', 'other'].includes(c.type)) c.type = 'other'; if (!['up', 'down', 'unknown'].includes(c.ending)) delete c.ending; if (!Array.isArray(c.lifecycle)) c.lifecycle = []; });
+  const gids = new Set(d.groups.filter((g) => g && g.id != null).map((g) => String(g.id)));
+  d.groups = d.groups.filter((g) => g && g.id != null);
+  if (d.characters.some((c) => !gids.has(String(c.group)))) {
+    d.characters.forEach((c) => { if (!gids.has(String(c.group))) c.group = 'g_rest'; });
+    d.groups.push({ id: 'g_rest', name: { ja: '（そのほか）', ko: '(그 밖)' } });
+  }
+  const ids = new Set(d.characters.map((c) => c.id));
+  let dropped = 0;
+  const keep = (a, b) => { const ok = ids.has(String(a)) && ids.has(String(b)); if (!ok) dropped++; return ok; };
+  d.relations = d.relations.filter((r) => r && keep(r.a, r.b));
+  d.actions = d.actions.filter((a) => a && keep(a.from, a.to));
+  if (mode === 'paper') { d.mode = 'paper'; d.relations.forEach((r) => { r.kind = { same: 'family', judge: 'love', family: 'family', love: 'love' }[r.kind] || 'other'; }); }
+  else { delete d.mode; }
+  const sname = Object.fromEntries(d.stages.filter((s) => s && s.id != null).map((s) => [String(s.id), s.name]));
+  d.stages = d.stages.filter((s) => s && s.id != null);
+  d.events = d.events.filter((e) => e && sname[String(e.stage)] !== undefined);
+  d.events.forEach((e) => {
+    if (!e.ch) e.ch = sname[String(e.stage)];
+    if (!e.f || typeof e.f !== 'object') e.f = {};
+    for (const k of Object.keys(e.f)) { const v = Number(e.f[k]); if (!ids.has(k) || !isFinite(v)) delete e.f[k]; else e.f[k] = Math.max(-1, Math.min(1, v)); }
+    if (!e.acts || typeof e.acts !== 'object') e.acts = {};
+    for (const k of Object.keys(e.acts)) if (!ids.has(k)) delete e.acts[k];
+  });
+  if (mode === 'work' && !d.characters.some((c) => c.role === 'main')) d.characters.slice(0, 8).forEach((c) => { c.role = 'main'; });
+  d.source = d.source.filter((x) => x && x.label);
+  return { data: d, dropped };
+}
+
+for (const k of Object.keys(SAMPLES)) SAMPLES[k] = normalize(SAMPLES[k], SAMPLE_MODE[k]).data;
+const cur = () => { const s = st.show[st.mode]; return s === 'mine' ? mine[st.mode] : SAMPLES[s]; };
+const pickKey = () => st.mode + ':' + st.show[st.mode];
+function pick() {
+  const data = cur(), k = pickKey();
+  if (!st.sel[k]) { const m = data.characters.filter((c) => c.role === 'main'); const l = m.length ? m : data.characters; st.sel[k] = [l[0].id, (l[1] || l[0]).id]; }
+  return st.sel[k];
+}
+function fillSelects() {
+  const data = cur(), s = pick();
+  ['p1', 'p2'].forEach((id, i) => {
+    const el = $(id);
+    el.replaceChildren(...data.characters.map((c) => { const o = document.createElement('option'); o.value = c.id; o.textContent = T(c.name); return o; }));
+    if (!data.characters.some((c) => c.id === s[i])) s[i] = data.characters[Math.min(i, data.characters.length - 1)].id;
+    el.value = s[i];
+  });
+}
+const li = (arr, f) => arr.map((x) => { const el = document.createElement('li'); f(el, x); return el; });
+
+function drawInputs() {
+  const u = U(), m = st.mode, inp = input[m];
+  $('s1').textContent = u.s1[m]; $('l-title').textContent = u.ltitle[m]; $('l-file').textContent = u.lfile[m];
+  $('types').textContent = u.types; $('l-body').textContent = u.lbody; $('l-with').textContent = u.lwith;
+  $('title').value = inp.title; $('body').value = inp.body; $('withbody').checked = inp.withBody;
+  $('filename').textContent = inp.file;
+  const n = inp.body.length;
+  $('count').textContent = n ? u.count(n) : u.nobody;
+  $('withbody').disabled = !n;
+  $('longmsg').textContent = n > LIMIT ? (inp.withBody ? u.longOn(n) : u.long(n)) : '';
+  $('s2').textContent = u.s2; $('b-prompt').textContent = u.bprompt; $('l-pview').textContent = u.lpview;
+  $('s3').textContent = u.s3; $('b-draw').textContent = u.draw; $('l-jfile').textContent = u.ljfile; $('b-clear').textContent = u.clear;
+}
+
+function draw() {
+  const u = U(), m = st.mode, data = cur();
+  document.documentElement.lang = st.lang;
+  document.body.classList.toggle('ko', st.lang === 'ko');
+  document.title = u.ttl + ' — ' + u.mode[m];
+  $('ttl').textContent = u.ttl; $('sub').textContent = u.sub;
+  $('modes').setAttribute('aria-label', u.ttl);
+  for (const k of ['work', 'paper']) { $('m-' + k).textContent = u.mode[k]; $('m-' + k).setAttribute('aria-pressed', m === k); }
+  $('l-ja').setAttribute('aria-pressed', st.lang === 'ja'); $('l-ko').setAttribute('aria-pressed', st.lang === 'ko');
+  $('modenote').textContent = u.modenote[m];
+  $('h-make').textContent = u.make; $('privacy').textContent = u.privacy;
+  drawInputs();
+  $('h-fig').textContent = u.fig + '（' + u.mode[m] + '）';
+  // 見本ボタン
+  const keys = (m === 'work' ? ['ahmed'] : ['psample']).concat(mine[m] ? ['mine'] : []);
+  const btns = keys.map((k) => { const b = document.createElement('button'); b.textContent = u.samples[k]; b.setAttribute('aria-pressed', st.show[m] === k); b.onclick = () => { st.show[m] = k; draw(); }; return b; });
+  if (m === 'work') { const a = document.createElement('a'); a.href = GENJI; a.textContent = u.genji; a.rel = 'noopener'; a.style.alignSelf = 'center'; btns.push(a); }
+  $('samples').replaceChildren(...btns);
+  $('samplenote').textContent = u.snote[st.show[m]];
+  $('figtitle').textContent = [T(data.title), T(data.author)].filter(Boolean).join('　');
+  $('v-all').textContent = u.all[m]; $('v-one').textContent = u.one[m]; $('v-cmp').textContent = u.cmp[m];
+  for (const v of ['all', 'one', 'cmp']) $('v-' + v).setAttribute('aria-pressed', st.view === v);
+  fillSelects();
+  $('p1').hidden = st.view === 'all'; $('p2').hidden = st.view !== 'cmp';
+  // タブ（論文版は 1・6・8・12 の4枚だけ）
+  const L = Object.assign({}, Archify.UI[st.lang], m === 'paper' ? Archify.PAPER[st.lang] : {}, (data.ui && data.ui[st.lang]) || {});
+  const tl = Array.isArray(L.t) ? L.t : Archify.UI[st.lang].t;
+  const idx = m === 'paper' ? Archify.PAPER_DIAGRAMS : tl.map((_, i) => i);
+  if (st.tab !== 'all' && !idx.includes(Number(st.tab))) st.tab = 'all';
+  const short = (i) => { const t = String(tl[i] || Archify.UI[st.lang].t[i]).replace(/[（(].*$/, ''); return i === 10 ? u.short11 : (i === 11 ? 12 : i + 1) + ' ' + t; };
+  const tabs = [['all', u.tabAll]].concat(idx.map((i) => [String(i), short(i)]));
+  $('tabs').replaceChildren(...tabs.map(([k, lab]) => { const b = document.createElement('button'); b.textContent = lab; b.setAttribute('aria-pressed', st.tab === k); b.onclick = () => { st.tab = k; draw(); }; return b; }));
+  const s = pick();
+  const ids = st.view === 'all' ? [] : st.view === 'one' ? [s[0]] : [s[0], s[1]].filter((v, i, a) => a.indexOf(v) === i);
+  try { $('fig').innerHTML = Archify.Engine(data, st.lang, { ids }).render(st.tab); }
+  catch (e) { $('fig').textContent = u.err; }
+  $('h-st').textContent = u.st; $('h-unv').textContent = u.unv; $('h-note').textContent = u.note; $('h-src').textContent = u.src;
+  $('h-st').hidden = $('stages').hidden = m === 'paper' || !(data.stages || []).length;
+  $('stages').replaceChildren(...li(data.stages || [], (e, x) => { const b = document.createElement('b'); b.textContent = T(x.name); e.append(b); if (x.summary) e.append(document.createElement('br'), document.createTextNode(T(x.summary))); }));
+  $('unv').replaceChildren(...li(data.unverified || [], (e, x) => { e.textContent = T(x); }));
+  $('notes').replaceChildren(...li(data.notes || [], (e, x) => { e.textContent = T(x); }));
+  $('src').replaceChildren(...li(data.source || [], (e, x) => {
+    if (/^https:\/\//.test(x.url || '')) { const a = document.createElement('a'); a.href = x.url; a.textContent = T(x.label); a.rel = 'noopener noreferrer'; a.target = '_blank'; e.append(a); }
+    else e.textContent = T(x.label);
+  }));
+  $('b-copyjson').textContent = u.copyjson; $('b-save').textContent = u.save;
+  const at = $('tabs').querySelector('[aria-pressed=true]'); if (at && at.scrollIntoView) at.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+}
+
+function promptText() {
+  const inp = input[st.mode];
+  return Prompt.build({ mode: st.mode, title: inp.title.trim(), body: inp.body, fileName: inp.file, withBody: inp.withBody && !!inp.body });
+}
+function copy(text, okId, okText, failText, onFail) {
+  const done = () => msg(okId, okText, 'ok');
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, () => { msg(okId, failText, 'warn'); if (onFail) onFail(); });
+  else { msg(okId, failText, 'warn'); if (onFail) onFail(); }
+}
+
+$('l-ja').onclick = () => { st.lang = 'ja'; save(); draw(); };
+$('l-ko').onclick = () => { st.lang = 'ko'; save(); draw(); };
+for (const k of ['work', 'paper']) $('m-' + k).onclick = () => { st.mode = k; st.tab = 'all'; save(); ['fmsg', 'pmsg', 'msg', 'smsg'].forEach((i) => msg(i, '')); $('pview').value = ''; draw(); };
+for (const v of ['all', 'one', 'cmp']) $('v-' + v).onclick = () => { st.view = v; save(); draw(); };
+$('p1').onchange = (e) => { pick()[0] = e.target.value; draw(); };
+$('p2').onchange = (e) => { pick()[1] = e.target.value; draw(); };
+$('title').oninput = (e) => { input[st.mode].title = e.target.value; };
+$('body').oninput = (e) => { const inp = input[st.mode], was = inp.body.length; inp.body = e.target.value; if (!was && inp.body.length) inp.withBody = inp.body.length <= LIMIT; drawInputs(); };
+$('withbody').onchange = (e) => { input[st.mode].withBody = e.target.checked; drawInputs(); };
+$('file').onchange = async (e) => {
+  const f = e.target.files && e.target.files[0]; e.target.value = '';
+  if (!f) return;
+  const u = U(), inp = input[st.mode];
+  const r = await Reader.read(f);
+  if (r.kind === 'json') { msg('fmsg', u.jsonFile, 'warn'); return; }
+  inp.file = f.name;
+  if (r.ok) {
+    inp.body = r.text.trim(); inp.pdf = false;
+    inp.withBody = inp.body.length <= LIMIT;
+    if (!inp.title) inp.title = f.name.replace(/\.[^.]+$/, '');
+    msg('fmsg', u.read[r.kind], 'ok');
+    $('bodybox').open = false;
+  } else {
+    inp.body = ''; inp.withBody = false; inp.pdf = r.kind === 'pdf';
+    if (r.kind !== 'pdf') inp.file = '';
+    msg('fmsg', r.kind === 'pdf' ? u.pdf : r.kind === 'docx' ? u.docxBad : u.other, 'warn');
+  }
+  drawInputs();
+};
+$('b-prompt').onclick = () => {
+  const u = U(), inp = input[st.mode];
+  if (!inp.title.trim() && !inp.body && !inp.file) { msg('pmsg', u.needInput[st.mode], 'warn'); return; }
+  const p = promptText();
+  $('pview').value = p;
+  const attachNote = inp.file && !(inp.withBody && inp.body) ? ' ' + u.attach(inp.file) : '';
+  copy(p, 'pmsg', u.copied + attachNote, u.copyFail, () => { $('pview').closest('details').open = true; $('pview').select(); });
+};
+function takeJSON(text) {
+  const u = U();
+  let raw = String(text || '').trim();
+  const fence = raw.match(/```(?:json)?\s*([\s\S]*?)```/i); if (fence) raw = fence[1];
+  const a = raw.indexOf('{'), b = raw.lastIndexOf('}'); if (a >= 0 && b > a) raw = raw.slice(a, b + 1);
+  let d;
+  try { d = JSON.parse(raw); } catch (e) { msg('msg', u.bad, 'warn'); return; }
+  let note = '';
+  const want = d && d.mode === 'paper' ? 'paper' : (d && Array.isArray(d.events) && d.events.length ? 'work' : st.mode);
+  if (want !== st.mode) { note = u.wrongMode[st.mode]; st.mode = want; save(); }
+  try {
+    const r = normalize(d, st.mode);
+    mine[st.mode] = r.data; st.show[st.mode] = 'mine'; delete st.sel[st.mode + ':mine']; st.tab = 'all';
+    draw();
+    msg('msg', [note, r.dropped ? u.warn(r.dropped) : u.drawn].filter(Boolean).join(' '), r.dropped ? 'warn' : 'ok');
+  } catch (e) { msg('msg', e && e.key === 'miss' ? u.miss(e.w) : u.bad, 'warn'); }
+}
+$('b-draw').onclick = () => takeJSON($('json').value);
+$('jfile').onchange = async (e) => { const f = e.target.files && e.target.files[0]; e.target.value = ''; if (!f) return; const t = Reader.decodeBest(await f.arrayBuffer()); $('json').value = t; takeJSON(t); };
+$('b-clear').onclick = () => { $('json').value = ''; msg('msg', ''); };
+$('b-copyjson').onclick = () => { const u = U(); copy(JSON.stringify(cur(), null, 1), 'smsg', u.jcopied, u.copyFail); };
+$('b-save').onclick = () => {
+  const u = U(), data = cur();
+  const name = (T(data.title) || 'archify12').replace(/[\\/:*?"<>|\s]+/g, '_').slice(0, 40) + '.json';
+  const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 1)], { type: 'application/json' }));
+  const a = document.createElement('a'); a.href = url; a.download = name; document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  msg('smsg', u.saved, 'ok');
+};
+draw();
+}
+
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
