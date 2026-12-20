@@ -5,15 +5,15 @@
  },
  "source": [
   {
-   "label": "위키백과「이맹전」",
+   "label": {"ja": "韓国語版ウィキペディア「李孟専」", "ko": "위키백과「이맹전」"},
    "url": "https://ko.wikipedia.org/wiki/이맹전"
   },
   {
-   "label": "위키백과「조려」",
+   "label": {"ja": "韓国語版ウィキペディア「趙旅」", "ko": "위키백과「조려」"},
    "url": "https://ko.wikipedia.org/wiki/조려"
   },
   {
-   "label": "위키백과「성담수」",
+   "label": {"ja": "韓国語版ウィキペディア「成聃寿」", "ko": "위키백과「성담수」"},
    "url": "https://ko.wikipedia.org/wiki/성담수"
   }
  ],

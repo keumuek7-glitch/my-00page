@@ -5,15 +5,15 @@
  },
  "source": [
   {
-   "label": "위키백과「오세재」",
+   "label": {"ja": "韓国語版ウィキペディア「呉世才」", "ko": "위키백과「오세재」"},
    "url": "https://ko.wikipedia.org/wiki/오세재"
   },
   {
-   "label": "위키백과「조통 (고려)」",
+   "label": {"ja": "韓国語版ウィキペディア「趙通（高麗）」", "ko": "위키백과「조통 (고려)」"},
    "url": "https://ko.wikipedia.org/wiki/조통_(고려)"
   },
   {
-   "label": "위키백과「황보항」",
+   "label": {"ja": "韓国語版ウィキペディア「皇甫抗」", "ko": "위키백과「황보항」"},
    "url": "https://ko.wikipedia.org/wiki/황보항"
   }
  ],

@@ -5,11 +5,11 @@
  },
  "source": [
   {
-   "label": "위키백과「함순 (고려)」",
+   "label": {"ja": "韓国語版ウィキペディア「咸淳（高麗）」", "ko": "위키백과「함순 (고려)」"},
    "url": "https://ko.wikipedia.org/wiki/함순_(고려)"
   },
   {
-   "label": "위키백과「이담지」",
+   "label": {"ja": "韓国語版ウィキペディア「李湛之」", "ko": "위키백과「이담지」"},
    "url": "https://ko.wikipedia.org/wiki/이담지"
   }
  ],

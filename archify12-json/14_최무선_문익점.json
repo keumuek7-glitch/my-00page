@@ -5,11 +5,11 @@
  },
  "source": [
   {
-   "label": "위키백과「최무선」",
+   "label": {"ja": "韓国語版ウィキペディア「崔茂宣」", "ko": "위키백과「최무선」"},
    "url": "https://ko.wikipedia.org/wiki/최무선"
   },
   {
-   "label": "위키백과「문익점」",
+   "label": {"ja": "韓国語版ウィキペディア「文益漸」", "ko": "위키백과「문익점」"},
    "url": "https://ko.wikipedia.org/wiki/문익점"
   }
  ],

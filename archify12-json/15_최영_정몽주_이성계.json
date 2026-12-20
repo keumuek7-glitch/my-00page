@@ -5,15 +5,15 @@
  },
  "source": [
   {
-   "label": "위키백과「최영」",
+   "label": {"ja": "韓国語版ウィキペディア「崔瑩」", "ko": "위키백과「최영」"},
    "url": "https://ko.wikipedia.org/wiki/최영"
   },
   {
-   "label": "위키백과「정몽주」",
+   "label": {"ja": "韓国語版ウィキペディア「鄭夢周」", "ko": "위키백과「정몽주」"},
    "url": "https://ko.wikipedia.org/wiki/정몽주"
   },
   {
-   "label": "위키백과「조선 태조」",
+   "label": {"ja": "韓国語版ウィキペディア「朝鮮の太祖」", "ko": "위키백과「조선 태조」"},
    "url": "https://ko.wikipedia.org/wiki/조선_태조"
   }
  ],
