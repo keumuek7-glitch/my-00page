@@ -5,11 +5,11 @@
  },
  "source": [
   {
-   "label": "위키백과「세종」",
+   "label": {"ja": "韓国語版ウィキペディア「世宗」", "ko": "위키백과「세종」"},
    "url": "https://ko.wikipedia.org/wiki/세종"
   },
   {
-   "label": "위키백과「장영실」",
+   "label": {"ja": "韓国語版ウィキペディア「蔣英実」", "ko": "위키백과「장영실」"},
    "url": "https://ko.wikipedia.org/wiki/장영실"
   }
  ],

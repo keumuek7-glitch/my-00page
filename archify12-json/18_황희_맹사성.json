@@ -5,11 +5,11 @@
  },
  "source": [
   {
-   "label": "위키백과「황희」",
+   "label": {"ja": "韓国語版ウィキペディア「黄喜」", "ko": "위키백과「황희」"},
    "url": "https://ko.wikipedia.org/wiki/황희"
   },
   {
-   "label": "위키백과「맹사성」",
+   "label": {"ja": "韓国語版ウィキペディア「孟思誠」", "ko": "위키백과「맹사성」"},
    "url": "https://ko.wikipedia.org/wiki/맹사성"
   }
  ],

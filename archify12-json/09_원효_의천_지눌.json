@@ -5,19 +5,19 @@
  },
  "source": [
   {
-   "label": "위키백과「원효」",
+   "label": {"ja": "韓国語版ウィキペディア「元暁」", "ko": "위키백과「원효」"},
    "url": "https://ko.wikipedia.org/wiki/원효"
   },
   {
-   "label": "위키백과「의천」",
+   "label": {"ja": "韓国語版ウィキペディア「義天」", "ko": "위키백과「의천」"},
    "url": "https://ko.wikipedia.org/wiki/의천"
   },
   {
-   "label": "위키백과「지눌」",
+   "label": {"ja": "韓国語版ウィキペディア「知訥」", "ko": "위키백과「지눌」"},
    "url": "https://ko.wikipedia.org/wiki/지눌"
   },
   {
-   "label": "위키백과「정혜쌍수」",
+   "label": {"ja": "韓国語版ウィキペディア「定慧双修」", "ko": "위키백과「정혜쌍수」"},
    "url": "https://ko.wikipedia.org/wiki/정혜쌍수"
   }
  ],

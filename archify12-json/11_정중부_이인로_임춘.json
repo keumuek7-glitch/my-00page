@@ -5,15 +5,15 @@
  },
  "source": [
   {
-   "label": "위키백과「정중부」",
+   "label": {"ja": "韓国語版ウィキペディア「鄭仲夫」", "ko": "위키백과「정중부」"},
    "url": "https://ko.wikipedia.org/wiki/정중부"
   },
   {
-   "label": "위키백과「이인로」",
+   "label": {"ja": "韓国語版ウィキペディア「李仁老」", "ko": "위키백과「이인로」"},
    "url": "https://ko.wikipedia.org/wiki/이인로"
   },
   {
-   "label": "위키백과「임춘」",
+   "label": {"ja": "韓国語版ウィキペディア「林椿」", "ko": "위키백과「임춘」"},
    "url": "https://ko.wikipedia.org/wiki/임춘"
   }
  ],

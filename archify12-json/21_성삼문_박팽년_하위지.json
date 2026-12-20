@@ -5,15 +5,15 @@
  },
  "source": [
   {
-   "label": "위키백과「성삼문」",
+   "label": {"ja": "韓国語版ウィキペディア「成三問」", "ko": "위키백과「성삼문」"},
    "url": "https://ko.wikipedia.org/wiki/성삼문"
   },
   {
-   "label": "위키백과「박팽년」",
+   "label": {"ja": "韓国語版ウィキペディア「朴彭年」", "ko": "위키백과「박팽년」"},
    "url": "https://ko.wikipedia.org/wiki/박팽년"
   },
   {
-   "label": "위키백과「하위지」",
+   "label": {"ja": "韓国語版ウィキペディア「河緯地」", "ko": "위키백과「하위지」"},
    "url": "https://ko.wikipedia.org/wiki/하위지"
   }
  ],

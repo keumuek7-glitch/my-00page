@@ -5,27 +5,27 @@
  },
  "source": [
   {
-   "label": "위키백과「서희」",
+   "label": {"ja": "韓国語版ウィキペディア「徐熙」", "ko": "위키백과「서희」"},
    "url": "https://ko.wikipedia.org/wiki/서희"
   },
   {
-   "label": "위키백과「강감찬」",
+   "label": {"ja": "韓国語版ウィキペディア「姜邯賛」", "ko": "위키백과「강감찬」"},
    "url": "https://ko.wikipedia.org/wiki/강감찬"
   },
   {
-   "label": "위키백과「귀주 대첩」",
+   "label": {"ja": "韓国語版ウィキペディア「亀州大捷」", "ko": "위키백과「귀주 대첩」"},
    "url": "https://ko.wikipedia.org/wiki/귀주_대첩"
   },
   {
-   "label": "한국민족문화대백과사전「서희」",
+   "label": {"ja": "韓国民族文化大百科事典「徐熙」", "ko": "한국민족문화대백과사전「서희」"},
    "url": "https://encykorea.aks.ac.kr/Article/E0028321"
   },
   {
-   "label": "한국민족문화대백과사전「강감찬」",
+   "label": {"ja": "韓国民族文化大百科事典「姜邯賛」", "ko": "한국민족문화대백과사전「강감찬」"},
    "url": "https://encykorea.aks.ac.kr/Article/E0000954"
   },
   {
-   "label": "한국민족문화대백과사전「구주대첩」",
+   "label": {"ja": "韓国民族文化大百科事典「亀州大捷」", "ko": "한국민족문화대백과사전「구주대첩」"},
    "url": "https://encykorea.aks.ac.kr/Article/E0006043"
   }
  ],

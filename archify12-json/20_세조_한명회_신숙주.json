@@ -5,15 +5,15 @@
  },
  "source": [
   {
-   "label": "위키백과「세조 (조선)」",
+   "label": {"ja": "韓国語版ウィキペディア「世祖（朝鮮）」", "ko": "위키백과「세조 (조선)」"},
    "url": "https://ko.wikipedia.org/wiki/세조_(조선)"
   },
   {
-   "label": "위키백과「한명회」",
+   "label": {"ja": "韓国語版ウィキペディア「韓明澮」", "ko": "위키백과「한명회」"},
    "url": "https://ko.wikipedia.org/wiki/한명회"
   },
   {
-   "label": "위키백과「신숙주」",
+   "label": {"ja": "韓国語版ウィキペディア「申叔舟」", "ko": "위키백과「신숙주」"},
    "url": "https://ko.wikipedia.org/wiki/신숙주"
   }
  ],

@@ -5,15 +5,15 @@
  },
  "source": [
   {
-   "label": "위키백과「이개」",
+   "label": {"ja": "韓国語版ウィキペディア「李塏」", "ko": "위키백과「이개」"},
    "url": "https://ko.wikipedia.org/wiki/이개"
   },
   {
-   "label": "위키백과「유성원」",
+   "label": {"ja": "韓国語版ウィキペディア「柳誠源」", "ko": "위키백과「유성원」"},
    "url": "https://ko.wikipedia.org/wiki/유성원"
   },
   {
-   "label": "위키백과「유응부」",
+   "label": {"ja": "韓国語版ウィキペディア「兪応孚」", "ko": "위키백과「유응부」"},
    "url": "https://ko.wikipedia.org/wiki/유응부"
   }
  ],

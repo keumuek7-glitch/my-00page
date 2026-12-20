@@ -5,15 +5,15 @@
  },
  "source": [
   {
-   "label": "위키백과「김부식」",
+   "label": {"ja": "韓国語版ウィキペディア「金富軾」", "ko": "위키백과「김부식」"},
    "url": "https://ko.wikipedia.org/wiki/김부식"
   },
   {
-   "label": "위키백과「일연」",
+   "label": {"ja": "韓国語版ウィキペディア「一然」", "ko": "위키백과「일연」"},
    "url": "https://ko.wikipedia.org/wiki/일연"
   },
   {
-   "label": "위키백과「최충」",
+   "label": {"ja": "韓国語版ウィキペディア「崔沖」", "ko": "위키백과「최충」"},
    "url": "https://ko.wikipedia.org/wiki/최충"
   }
  ],

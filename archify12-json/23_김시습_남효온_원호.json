@@ -5,15 +5,15 @@
  },
  "source": [
   {
-   "label": "위키백과「김시습」",
+   "label": {"ja": "韓国語版ウィキペディア「金時習」", "ko": "위키백과「김시습」"},
    "url": "https://ko.wikipedia.org/wiki/김시습"
   },
   {
-   "label": "위키백과「남효온」",
+   "label": {"ja": "韓国語版ウィキペディア「南孝温」", "ko": "위키백과「남효온」"},
    "url": "https://ko.wikipedia.org/wiki/남효온"
   },
   {
-   "label": "위키백과「원호 (조선)」",
+   "label": {"ja": "韓国語版ウィキペディア「元昊（朝鮮）」", "ko": "위키백과「원호 (조선)」"},
    "url": "https://ko.wikipedia.org/wiki/원호_(조선)"
   }
  ],

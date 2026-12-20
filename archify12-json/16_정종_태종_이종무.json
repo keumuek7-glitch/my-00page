@@ -5,15 +5,15 @@
  },
  "source": [
   {
-   "label": "위키백과「정종 (조선)」",
+   "label": {"ja": "韓国語版ウィキペディア「定宗（朝鮮）」", "ko": "위키백과「정종 (조선)」"},
    "url": "https://ko.wikipedia.org/wiki/정종_(조선)"
   },
   {
-   "label": "위키백과「태종 (조선)」",
+   "label": {"ja": "韓国語版ウィキペディア「太宗（朝鮮）」", "ko": "위키백과「태종 (조선)」"},
    "url": "https://ko.wikipedia.org/wiki/태종_(조선)"
   },
   {
-   "label": "위키백과「이종무」",
+   "label": {"ja": "韓国語版ウィキペディア「李従茂」", "ko": "위키백과「이종무」"},
    "url": "https://ko.wikipedia.org/wiki/이종무"
   }
  ],
