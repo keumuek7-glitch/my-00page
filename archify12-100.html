@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>韓国を輝かせた100人 — アキファイ12</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f1ea,#1b1622);--ink:light-dark(#241d2b,#eee8f2);--line:light-dark(#d9cfe0,#3b3245);--card:light-dark(#fff,#262030)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Noto Sans JP","Noto Sans KR",sans-serif}
+header{background:#4a2559;color:#f7eefa;padding:20px 16px}
+.in,main{max-width:760px;margin:0 auto}
+h1{margin:0 0 6px;font-size:28px}
+header p{margin:4px 0 12px}
+button,input{font:inherit;min-height:46px;border-radius:8px;padding:0 14px}
+header button{background:transparent;color:#f7eefa;border:1px solid #9b73ab;cursor:pointer}
+header button[aria-pressed=true]{background:#f7eefa;color:#4a2559;font-weight:600}
+header a{color:#f7eefa}
+main{padding:16px 16px 48px}
+input{width:100%;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+li{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;display:flex;gap:8px;align-items:center;counter-increment:none}
+li::before{content:attr(value);min-width:2.2em;opacity:.65}
+li[hidden]{display:none}
+a{color:inherit;display:block;flex:1;min-height:44px}
+a span{display:block}
+body:not(.ko) a .ko,body.ko a .ja{font-size:14px;opacity:.65}
+body.ko a{display:flex;flex-direction:column-reverse;justify-content:flex-end}
+</style>
+</head>
+<body>
+<header><div class="in">
+<h1 id="ttl"></h1>
+<p id="sub"></p>
+<button id="l-ja">日本語</button> <button id="l-ko">한국어</button> <a id="back" href="archify12.html"></a>
+</div></header>
+<main>
+<input type="search" id="q" autocomplete="off">
+<ol id="list">
+<li value="1"><a href="archify12.html?json=01_%EB%8B%A8%EA%B5%B0_%EB%8F%99%EB%AA%85%EC%99%95_%EC%98%A8%EC%A1%B0.json&amp;who=dangun"><span class="ja" lang="ja">檀君（タングン）</span><span class="ko" lang="ko">단군</span></a></li>
+<li value="2"><a href="archify12.html?json=01_%EB%8B%A8%EA%B5%B0_%EB%8F%99%EB%AA%85%EC%99%95_%EC%98%A8%EC%A1%B0.json&amp;who=jumong"><span class="ja" lang="ja">東明王・朱蒙（チュモン）</span><span class="ko" lang="ko">동명왕</span></a></li>
+<li value="3"><a href="archify12.html?json=01_%EB%8B%A8%EA%B5%B0_%EB%8F%99%EB%AA%85%EC%99%95_%EC%98%A8%EC%A1%B0.json&amp;who=onjo"><span class="ja" lang="ja">温祚（オンジョ）</span><span class="ko" lang="ko">온조</span></a></li>
+<li value="4"><a href="archify12.html?json=02_%EB%B0%95%ED%98%81%EA%B1%B0%EC%84%B8_%EA%B4%91%EA%B0%9C%ED%86%A0%EB%8C%80%EC%99%95.json&amp;who=hyeok"><span class="ja" lang="ja">朴赫居世（パク・ヒョッコセ）</span><span class="ko" lang="ko">박혁거세</span></a></li>
+<li value="5"><a href="archify12.html?json=02_%EB%B0%95%ED%98%81%EA%B1%B0%EC%84%B8_%EA%B4%91%EA%B0%9C%ED%86%A0%EB%8C%80%EC%99%95.json&amp;who=gwang"><span class="ja" lang="ja">広開土王（クァンゲト）</span><span class="ko" lang="ko">광개토대왕</span></a></li>
+<li value="6"><a href="archify12.html?json=03_%EC%9D%B4%EC%82%AC%EB%B6%80_%EB%B0%B1%EA%B2%B0%EC%84%A0%EC%83%9D.json&amp;who=isabu"><span class="ja" lang="ja">異斯夫（イサブ）</span><span class="ko" lang="ko">이사부</span></a></li>
+<li value="7"><a href="archify12.html?json=03_%EC%9D%B4%EC%82%AC%EB%B6%80_%EB%B0%B1%EA%B2%B0%EC%84%A0%EC%83%9D.json&amp;who=baek"><span class="ja" lang="ja">百結（ペッキョル）先生</span><span class="ko" lang="ko">백결선생</span></a></li>
+<li value="8"><a href="archify12.html?json=04_%EC%9D%98%EC%9E%90%EC%99%95_%EA%B3%84%EB%B0%B1.json&amp;who=uija"><span class="ja" lang="ja">義慈王（ウィジャワン）</span><span class="ko" lang="ko">의자왕</span></a></li>
+<li value="9"><a href="archify12.html?json=04_%EC%9D%98%EC%9E%90%EC%99%95_%EA%B3%84%EB%B0%B1.json&amp;who=gye"><span class="ja" lang="ja">階伯（ケベク）</span><span class="ko" lang="ko">계백</span></a></li>
+<li value="10"><a href="archify12.html?json=05_%EA%B4%80%EC%B0%BD_%EA%B9%80%EC%9C%A0%EC%8B%A0.json&amp;who=gwan"><span class="ja" lang="ja">官昌（クァンチャン）</span><span class="ko" lang="ko">관창</span></a></li>
+<li value="11"><a href="archify12.html?json=05_%EA%B4%80%EC%B0%BD_%EA%B9%80%EC%9C%A0%EC%8B%A0.json&amp;who=yusin"><span class="ja" lang="ja">金庾信（キム・ユシン）</span><span class="ko" lang="ko">김유신</span></a></li>
+<li value="12"><a href="archify12.html?json=06_%EB%AC%B8%EB%AC%B4%EC%99%95_%ED%98%9C%EC%B4%88.json&amp;who=munmu"><span class="ja" lang="ja">文武王（ムンムワン）</span><span class="ko" lang="ko">문무왕</span></a></li>
+<li value="13"><a href="archify12.html?json=06_%EB%AC%B8%EB%AC%B4%EC%99%95_%ED%98%9C%EC%B4%88.json&amp;who=hyecho"><span class="ja" lang="ja">慧超（ヘチョ）</span><span class="ko" lang="ko">혜초</span></a></li>
+<li value="14"><a href="archify12.html?json=07_%EC%9E%A5%EB%B3%B4%EA%B3%A0_%EB%8C%80%EC%A1%B0%EC%98%81.json&amp;who=jang"><span class="ja" lang="ja">張保皐（チャン・ボゴ）</span><span class="ko" lang="ko">장보고</span></a></li>
+<li value="15"><a href="archify12.html?json=07_%EC%9E%A5%EB%B3%B4%EA%B3%A0_%EB%8C%80%EC%A1%B0%EC%98%81.json&amp;who=dae"><span class="ja" lang="ja">大祚栄（テ・ジョヨン）</span><span class="ko" lang="ko">대조영</span></a></li>
+<li value="16"><a href="archify12.html?json=08_%EC%84%9C%ED%9D%AC_%EA%B0%95%EA%B0%90%EC%B0%AC.json&amp;who=seohui"><span class="ja" lang="ja">徐熙</span><span class="ko" lang="ko">서희</span></a></li>
+<li value="17"><a href="archify12.html?json=08_%EC%84%9C%ED%9D%AC_%EA%B0%95%EA%B0%90%EC%B0%AC.json&amp;who=gangamchan"><span class="ja" lang="ja">姜邯賛</span><span class="ko" lang="ko">강감찬</span></a></li>
+<li value="18"><a href="archify12.html?json=09_%EC%9B%90%ED%9A%A8_%EC%9D%98%EC%B2%9C_%EC%A7%80%EB%88%8C.json&amp;who=wonhyo"><span class="ja" lang="ja">元暁</span><span class="ko" lang="ko">원효</span></a></li>
+<li value="19"><a href="archify12.html?json=09_%EC%9B%90%ED%9A%A8_%EC%9D%98%EC%B2%9C_%EC%A7%80%EB%88%8C.json&amp;who=uicheon"><span class="ja" lang="ja">義天</span><span class="ko" lang="ko">의천</span></a></li>
+<li value="20"><a href="archify12.html?json=09_%EC%9B%90%ED%9A%A8_%EC%9D%98%EC%B2%9C_%EC%A7%80%EB%88%8C.json&amp;who=jinul"><span class="ja" lang="ja">知訥</span><span class="ko" lang="ko">지눌</span></a></li>
+<li value="21"><a href="archify12.html?json=10_%EA%B9%80%EB%B6%80%EC%8B%9D_%EC%9D%BC%EC%97%B0_%EC%B5%9C%EC%B6%A9.json&amp;who=choechung"><span class="ja" lang="ja">崔沖</span><span class="ko" lang="ko">최충</span></a></li>
+<li value="22"><a href="archify12.html?json=10_%EA%B9%80%EB%B6%80%EC%8B%9D_%EC%9D%BC%EC%97%B0_%EC%B5%9C%EC%B6%A9.json&amp;who=kimbusik"><span class="ja" lang="ja">金富軾</span><span class="ko" lang="ko">김부식</span></a></li>
+<li value="23"><a href="archify12.html?json=10_%EA%B9%80%EB%B6%80%EC%8B%9D_%EC%9D%BC%EC%97%B0_%EC%B5%9C%EC%B6%A9.json&amp;who=iryeon"><span class="ja" lang="ja">一然</span><span class="ko" lang="ko">일연</span></a></li>
+<li value="24"><a href="archify12.html?json=11_%EC%A0%95%EC%A4%91%EB%B6%80_%EC%9D%B4%EC%9D%B8%EB%A1%9C_%EC%9E%84%EC%B6%98.json&amp;who=jungbu"><span class="ja" lang="ja">鄭仲夫</span><span class="ko" lang="ko">정중부</span></a></li>
+<li value="25"><a href="archify12.html?json=11_%EC%A0%95%EC%A4%91%EB%B6%80_%EC%9D%B4%EC%9D%B8%EB%A1%9C_%EC%9E%84%EC%B6%98.json&amp;who=iinro"><span class="ja" lang="ja">李仁老</span><span class="ko" lang="ko">이인로</span></a></li>
+<li value="26"><a href="archify12.html?json=11_%EC%A0%95%EC%A4%91%EB%B6%80_%EC%9D%B4%EC%9D%B8%EB%A1%9C_%EC%9E%84%EC%B6%98.json&amp;who=imchun"><span class="ja" lang="ja">林椿</span><span class="ko" lang="ko">임춘</span></a></li>
+<li value="27"><a href="archify12.html?json=12_%EC%98%A4%EC%84%B8%EC%9E%AC_%EC%A1%B0%ED%86%B5_%ED%99%A9%EB%B3%B4%ED%95%AD.json&amp;who=osejae"><span class="ja" lang="ja">呉世才</span><span class="ko" lang="ko">오세재</span></a></li>
+<li value="28"><a href="archify12.html?json=12_%EC%98%A4%EC%84%B8%EC%9E%AC_%EC%A1%B0%ED%86%B5_%ED%99%A9%EB%B3%B4%ED%95%AD.json&amp;who=jotong"><span class="ja" lang="ja">趙通</span><span class="ko" lang="ko">조통</span></a></li>
+<li value="29"><a href="archify12.html?json=12_%EC%98%A4%EC%84%B8%EC%9E%AC_%EC%A1%B0%ED%86%B5_%ED%99%A9%EB%B3%B4%ED%95%AD.json&amp;who=hwangbo"><span class="ja" lang="ja">皇甫抗</span><span class="ko" lang="ko">황보항</span></a></li>
+<li value="30"><a href="archify12.html?json=13_%ED%95%A8%EC%88%9C_%EC%9D%B4%EB%8B%B4%EC%A7%80.json&amp;who=hamsun"><span class="ja" lang="ja">咸淳</span><span class="ko" lang="ko">함순</span></a></li>
+<li value="31"><a href="archify12.html?json=13_%ED%95%A8%EC%88%9C_%EC%9D%B4%EB%8B%B4%EC%A7%80.json&amp;who=idamji"><span class="ja" lang="ja">李湛之</span><span class="ko" lang="ko">이담지</span></a></li>
+<li value="32"><a href="archify12.html?json=14_%EC%B5%9C%EB%AC%B4%EC%84%A0_%EB%AC%B8%EC%9D%B5%EC%A0%90.json&amp;who=choemuseon"><span class="ja" lang="ja">崔茂宣</span><span class="ko" lang="ko">최무선</span></a></li>
+<li value="33"><a href="archify12.html?json=14_%EC%B5%9C%EB%AC%B4%EC%84%A0_%EB%AC%B8%EC%9D%B5%EC%A0%90.json&amp;who=munikjeom"><span class="ja" lang="ja">文益漸</span><span class="ko" lang="ko">문익점</span></a></li>
+<li value="34"><a href="archify12.html?json=15_%EC%B5%9C%EC%98%81_%EC%A0%95%EB%AA%BD%EC%A3%BC_%EC%9D%B4%EC%84%B1%EA%B3%84.json&amp;who=choeyeong"><span class="ja" lang="ja">崔瑩</span><span class="ko" lang="ko">최영</span></a></li>
+<li value="35"><a href="archify12.html?json=15_%EC%B5%9C%EC%98%81_%EC%A0%95%EB%AA%BD%EC%A3%BC_%EC%9D%B4%EC%84%B1%EA%B3%84.json&amp;who=jeongmongju"><span class="ja" lang="ja">鄭夢周</span><span class="ko" lang="ko">정몽주</span></a></li>
+<li value="36"><a href="archify12.html?json=15_%EC%B5%9C%EC%98%81_%EC%A0%95%EB%AA%BD%EC%A3%BC_%EC%9D%B4%EC%84%B1%EA%B3%84.json&amp;who=yiseonggye"><span class="ja" lang="ja">李成桂</span><span class="ko" lang="ko">이성계</span></a></li>
+<li value="37"><a href="archify12.html?json=16_%EC%A0%95%EC%A2%85_%ED%83%9C%EC%A2%85_%EC%9D%B4%EC%A2%85%EB%AC%B4.json&amp;who=jeongjong"><span class="ja" lang="ja">定宗</span><span class="ko" lang="ko">정종</span></a></li>
+<li value="38"><a href="archify12.html?json=16_%EC%A0%95%EC%A2%85_%ED%83%9C%EC%A2%85_%EC%9D%B4%EC%A2%85%EB%AC%B4.json&amp;who=taejong"><span class="ja" lang="ja">太宗</span><span class="ko" lang="ko">태종</span></a></li>
+<li value="39"><a href="archify12.html?json=16_%EC%A0%95%EC%A2%85_%ED%83%9C%EC%A2%85_%EC%9D%B4%EC%A2%85%EB%AC%B4.json&amp;who=ijongmu"><span class="ja" lang="ja">李従茂</span><span class="ko" lang="ko">이종무</span></a></li>
+<li value="40"><a href="archify12.html?json=17_%EC%84%B8%EC%A2%85_%EC%9E%A5%EC%98%81%EC%8B%A4.json&amp;who=sejong"><span class="ja" lang="ja">世宗</span><span class="ko" lang="ko">세종</span></a></li>
+<li value="41"><a href="archify12.html?json=17_%EC%84%B8%EC%A2%85_%EC%9E%A5%EC%98%81%EC%8B%A4.json&amp;who=jangyeongsil"><span class="ja" lang="ja">蔣英実</span><span class="ko" lang="ko">장영실</span></a></li>
+<li value="42"><a href="archify12.html?json=18_%ED%99%A9%ED%9D%AC_%EB%A7%B9%EC%82%AC%EC%84%B1.json&amp;who=hwanghui"><span class="ja" lang="ja">黄喜</span><span class="ko" lang="ko">황희</span></a></li>
+<li value="43"><a href="archify12.html?json=18_%ED%99%A9%ED%9D%AC_%EB%A7%B9%EC%82%AC%EC%84%B1.json&amp;who=maengsaseong"><span class="ja" lang="ja">孟思誠</span><span class="ko" lang="ko">맹사성</span></a></li>
+<li value="44"><a href="archify12.html?json=19_%EB%AC%B8%EC%A2%85_%EB%8B%A8%EC%A2%85.json&amp;who=munjong"><span class="ja" lang="ja">文宗</span><span class="ko" lang="ko">문종</span></a></li>
+<li value="45"><a href="archify12.html?json=19_%EB%AC%B8%EC%A2%85_%EB%8B%A8%EC%A2%85.json&amp;who=danjong"><span class="ja" lang="ja">端宗</span><span class="ko" lang="ko">단종</span></a></li>
+<li value="46"><a href="archify12.html?json=20_%EC%84%B8%EC%A1%B0_%ED%95%9C%EB%AA%85%ED%9A%8C_%EC%8B%A0%EC%88%99%EC%A3%BC.json&amp;who=sejo"><span class="ja" lang="ja">世祖</span><span class="ko" lang="ko">세조</span></a></li>
+<li value="47"><a href="archify12.html?json=20_%EC%84%B8%EC%A1%B0_%ED%95%9C%EB%AA%85%ED%9A%8C_%EC%8B%A0%EC%88%99%EC%A3%BC.json&amp;who=hanmyeonghoe"><span class="ja" lang="ja">韓明澮</span><span class="ko" lang="ko">한명회</span></a></li>
+<li value="48"><a href="archify12.html?json=20_%EC%84%B8%EC%A1%B0_%ED%95%9C%EB%AA%85%ED%9A%8C_%EC%8B%A0%EC%88%99%EC%A3%BC.json&amp;who=sinsukju"><span class="ja" lang="ja">申叔舟</span><span class="ko" lang="ko">신숙주</span></a></li>
+<li value="49"><a href="archify12.html?json=21_%EC%84%B1%EC%82%BC%EB%AC%B8_%EB%B0%95%ED%8C%BD%EB%85%84_%ED%95%98%EC%9C%84%EC%A7%80.json&amp;who=seongsammun"><span class="ja" lang="ja">成三問</span><span class="ko" lang="ko">성삼문</span></a></li>
+<li value="50"><a href="archify12.html?json=21_%EC%84%B1%EC%82%BC%EB%AC%B8_%EB%B0%95%ED%8C%BD%EB%85%84_%ED%95%98%EC%9C%84%EC%A7%80.json&amp;who=parkpaengnyeon"><span class="ja" lang="ja">朴彭年</span><span class="ko" lang="ko">박팽년</span></a></li>
+<li value="51"><a href="archify12.html?json=21_%EC%84%B1%EC%82%BC%EB%AC%B8_%EB%B0%95%ED%8C%BD%EB%85%84_%ED%95%98%EC%9C%84%EC%A7%80.json&amp;who=hawiji"><span class="ja" lang="ja">河緯地</span><span class="ko" lang="ko">하위지</span></a></li>
+<li value="52"><a href="archify12.html?json=22_%EC%9D%B4%EA%B0%9C_%EC%9C%A0%EC%84%B1%EC%9B%90_%EC%9C%A0%EC%9D%91%EB%B6%80.json&amp;who=igae"><span class="ja" lang="ja">李塏</span><span class="ko" lang="ko">이개</span></a></li>
+<li value="53"><a href="archify12.html?json=22_%EC%9D%B4%EA%B0%9C_%EC%9C%A0%EC%84%B1%EC%9B%90_%EC%9C%A0%EC%9D%91%EB%B6%80.json&amp;who=yuseongwon"><span class="ja" lang="ja">柳誠源</span><span class="ko" lang="ko">유성원</span></a></li>
+<li value="54"><a href="archify12.html?json=22_%EC%9D%B4%EA%B0%9C_%EC%9C%A0%EC%84%B1%EC%9B%90_%EC%9C%A0%EC%9D%91%EB%B6%80.json&amp;who=yueungbu"><span class="ja" lang="ja">兪応孚</span><span class="ko" lang="ko">유응부</span></a></li>
+<li value="55"><a href="archify12.html?json=23_%EA%B9%80%EC%8B%9C%EC%8A%B5_%EB%82%A8%ED%9A%A8%EC%98%A8_%EC%9B%90%ED%98%B8.json&amp;who=gimsiseup"><span class="ja" lang="ja">金時習</span><span class="ko" lang="ko">김시습</span></a></li>
+<li value="56"><a href="archify12.html?json=23_%EA%B9%80%EC%8B%9C%EC%8A%B5_%EB%82%A8%ED%9A%A8%EC%98%A8_%EC%9B%90%ED%98%B8.json&amp;who=namhyoon"><span class="ja" lang="ja">南孝温</span><span class="ko" lang="ko">남효온</span></a></li>
+<li value="57"><a href="archify12.html?json=23_%EA%B9%80%EC%8B%9C%EC%8A%B5_%EB%82%A8%ED%9A%A8%EC%98%A8_%EC%9B%90%ED%98%B8.json&amp;who=wonho"><span class="ja" lang="ja">元昊</span><span class="ko" lang="ko">원호</span></a></li>
+<li value="58"><a href="archify12.html?json=24_%EC%9D%B4%EB%A7%B9%EC%A0%84_%EC%A1%B0%EB%A0%A4_%EC%84%B1%EB%8B%B4%EC%88%98.json&amp;who=imaengjeon"><span class="ja" lang="ja">李孟専</span><span class="ko" lang="ko">이맹전</span></a></li>
+<li value="59"><a href="archify12.html?json=24_%EC%9D%B4%EB%A7%B9%EC%A0%84_%EC%A1%B0%EB%A0%A4_%EC%84%B1%EB%8B%B4%EC%88%98.json&amp;who=joryeo"><span class="ja" lang="ja">趙旅</span><span class="ko" lang="ko">조려</span></a></li>
+<li value="60"><a href="archify12.html?json=24_%EC%9D%B4%EB%A7%B9%EC%A0%84_%EC%A1%B0%EB%A0%A4_%EC%84%B1%EB%8B%B4%EC%88%98.json&amp;who=seongdamsu"><span class="ja" lang="ja">成聃寿</span><span class="ko" lang="ko">성담수</span></a></li>
+<li value="61"><a href="archify12.html?json=25_%EC%9D%B4%ED%99%A9_%EC%9D%B4%EC%9D%B4_%EC%8B%A0%EC%82%AC%EC%9E%84%EB%8B%B9.json&amp;who=hwang"><span class="ja" lang="ja">李滉（イ・ファン）</span><span class="ko" lang="ko">이황</span></a></li>
+<li value="62"><a href="archify12.html?json=25_%EC%9D%B4%ED%99%A9_%EC%9D%B4%EC%9D%B4_%EC%8B%A0%EC%82%AC%EC%9E%84%EB%8B%B9.json&amp;who=yi"><span class="ja" lang="ja">李珥（イ・イ）</span><span class="ko" lang="ko">이이</span></a></li>
+<li value="63"><a href="archify12.html?json=25_%EC%9D%B4%ED%99%A9_%EC%9D%B4%EC%9D%B4_%EC%8B%A0%EC%82%AC%EC%9E%84%EB%8B%B9.json&amp;who=saimdang"><span class="ja" lang="ja">申師任堂（シン・サイムダン）</span><span class="ko" lang="ko">신사임당</span></a></li>
+<li value="64"><a href="archify12.html?json=26_%ED%99%8D%EA%B8%B8%EB%8F%99_%EC%9E%84%EA%BA%BD%EC%A0%95.json&amp;who=gildong"><span class="ja" lang="ja">洪吉童（ホン・ギルドン）</span><span class="ko" lang="ko">홍길동</span></a></li>
+<li value="65"><a href="archify12.html?json=26_%ED%99%8D%EA%B8%B8%EB%8F%99_%EC%9E%84%EA%BA%BD%EC%A0%95.json&amp;who=kkeokjeong"><span class="ja" lang="ja">林巨正（イム・コクチョン）</span><span class="ko" lang="ko">임꺽정</span></a></li>
+<li value="66"><a href="archify12.html?json=27_%ED%99%A9%EC%A7%84%EC%9D%B4_%ED%95%9C%ED%98%B8.json&amp;who=jini"><span class="ja" lang="ja">黄真伊（ファン・ジニ）</span><span class="ko" lang="ko">황진이</span></a></li>
+<li value="67"><a href="archify12.html?json=27_%ED%99%A9%EC%A7%84%EC%9D%B4_%ED%95%9C%ED%98%B8.json&amp;who=hanho"><span class="ja" lang="ja">韓濩（ハン・ホ）</span><span class="ko" lang="ko">한호</span></a></li>
+<li value="68"><a href="archify12.html?json=28_%EC%9D%B4%EC%88%9C%EC%8B%A0_%EA%B6%8C%EC%9C%A8.json&amp;who=sunshin"><span class="ja" lang="ja">李舜臣（イ・スンシン）</span><span class="ko" lang="ko">이순신</span></a></li>
+<li value="69"><a href="archify12.html?json=28_%EC%9D%B4%EC%88%9C%EC%8B%A0_%EA%B6%8C%EC%9C%A8.json&amp;who=gwon"><span class="ja" lang="ja">権慄（クォン・ユル）</span><span class="ko" lang="ko">권율</span></a></li>
+<li value="70"><a href="archify12.html?json=29_%EA%B3%BD%EC%9E%AC%EC%9A%B0_%EC%A1%B0%ED%97%8C.json&amp;who=cho"><span class="ja" lang="ja">趙憲（チョ・ホン）</span><span class="ko" lang="ko">조헌</span></a></li>
+<li value="71"><a href="archify12.html?json=29_%EA%B3%BD%EC%9E%AC%EC%9A%B0_%EC%A1%B0%ED%97%8C.json&amp;who=gwak"><span class="ja" lang="ja">郭再祐（クァク・ジェウ）</span><span class="ko" lang="ko">곽재우</span></a></li>
+<li value="72"><a href="archify12.html?json=30_%EA%B9%80%EC%8B%9C%EB%AF%BC_%EB%85%BC%EA%B0%9C.json&amp;who=gimsimin"><span class="ja" lang="ja">金時敏（キム・シミン）</span><span class="ko" lang="ko">김시민</span></a></li>
+<li value="73"><a href="archify12.html?json=30_%EA%B9%80%EC%8B%9C%EB%AF%BC_%EB%85%BC%EA%B0%9C.json&amp;who=nongae"><span class="ja" lang="ja">論介（ノンゲ）</span><span class="ko" lang="ko">논개</span></a></li>
+<li value="74"><a href="archify12.html?json=31_%ED%99%8D%EC%9D%B5%ED%95%9C_%EC%9C%A4%EC%A7%91_%EC%98%A4%EB%8B%AC%EC%A0%9C.json&amp;who=hong"><span class="ja" lang="ja">洪翼漢（ホン・イクハン）</span><span class="ko" lang="ko">홍익한</span></a></li>
+<li value="75"><a href="archify12.html?json=31_%ED%99%8D%EC%9D%B5%ED%95%9C_%EC%9C%A4%EC%A7%91_%EC%98%A4%EB%8B%AC%EC%A0%9C.json&amp;who=yun"><span class="ja" lang="ja">尹集（ユン・ジプ）</span><span class="ko" lang="ko">윤집</span></a></li>
+<li value="76"><a href="archify12.html?json=31_%ED%99%8D%EC%9D%B5%ED%95%9C_%EC%9C%A4%EC%A7%91_%EC%98%A4%EB%8B%AC%EC%A0%9C.json&amp;who=oh"><span class="ja" lang="ja">呉達済（オ・ダルジェ）</span><span class="ko" lang="ko">오달제</span></a></li>
+<li value="77"><a href="archify12.html?json=32_%EC%98%81%EC%A1%B0_%EB%B0%95%EB%AC%B8%EC%88%98.json&amp;who=yeongjo"><span class="ja" lang="ja">英祖（ヨンジョ）</span><span class="ko" lang="ko">영조</span></a></li>
+<li value="78"><a href="archify12.html?json=32_%EC%98%81%EC%A1%B0_%EB%B0%95%EB%AC%B8%EC%88%98.json&amp;who=bak"><span class="ja" lang="ja">朴文秀（パク・ムンス）</span><span class="ko" lang="ko">박문수</span></a></li>
+<li value="79"><a href="archify12.html?json=33_%EC%A0%95%EC%A1%B0_%EA%B9%80%ED%99%8D%EB%8F%84.json&amp;who=jeongjo"><span class="ja" lang="ja">正祖（チョンジョ）</span><span class="ko" lang="ko">정조</span></a></li>
+<li value="80"><a href="archify12.html?json=33_%EC%A0%95%EC%A1%B0_%EA%B9%80%ED%99%8D%EB%8F%84.json&amp;who=gim"><span class="ja" lang="ja">金弘道（キム・ホンド）</span><span class="ko" lang="ko">김홍도</span></a></li>
+<li value="81"><a href="archify12.html?json=34_%EC%A0%95%EC%95%BD%EC%9A%A9_%EA%B9%80%EB%8C%80%EA%B1%B4.json&amp;who=jeong"><span class="ja" lang="ja">丁若鏞（チョン・ヤギョン）</span><span class="ko" lang="ko">정약용</span></a></li>
+<li value="82"><a href="archify12.html?json=34_%EC%A0%95%EC%95%BD%EC%9A%A9_%EA%B9%80%EB%8C%80%EA%B1%B4.json&amp;who=kim"><span class="ja" lang="ja">金大建（キム・デゴン）</span><span class="ko" lang="ko">김대건</span></a></li>
+<li value="83"><a href="archify12.html?json=35_%EA%B9%80%EB%B3%91%EC%97%B0_%EA%B9%80%EC%A0%95%ED%98%B8.json&amp;who=byeongyeon"><span class="ja" lang="ja">金炳淵（キム・ビョンヨン）</span><span class="ko" lang="ko">김병연</span></a></li>
+<li value="84"><a href="archify12.html?json=35_%EA%B9%80%EB%B3%91%EC%97%B0_%EA%B9%80%EC%A0%95%ED%98%B8.json&amp;who=jeongho"><span class="ja" lang="ja">金正浩（キム・ジョンホ）</span><span class="ko" lang="ko">김정호</span></a></li>
+<li value="85"><a href="archify12.html?json=36_%ED%99%8D%EA%B2%BD%EB%9E%98_%EC%A0%84%EB%B4%89%EC%A4%80.json&amp;who=hong"><span class="ja" lang="ja">洪景来（ホン・ギョンネ）</span><span class="ko" lang="ko">홍경래</span></a></li>
+<li value="86"><a href="archify12.html?json=36_%ED%99%8D%EA%B2%BD%EB%9E%98_%EC%A0%84%EB%B4%89%EC%A4%80.json&amp;who=jeon"><span class="ja" lang="ja">全琫準（チョン・ボンジュン）</span><span class="ko" lang="ko">전봉준</span></a></li>
+<li value="87"><a href="archify12.html?json=37_%EA%B9%80%EC%98%A5%EA%B7%A0_%EC%A7%80%EC%84%9D%EC%98%81.json&amp;who=kim_okgyun"><span class="ja" lang="ja">金玉均</span><span class="ko" lang="ko">김옥균</span></a></li>
+<li value="88"><a href="archify12.html?json=37_%EA%B9%80%EC%98%A5%EA%B7%A0_%EC%A7%80%EC%84%9D%EC%98%81.json&amp;who=ji_seokyeong"><span class="ja" lang="ja">池錫永</span><span class="ko" lang="ko">지석영</span></a></li>
+<li value="89"><a href="archify12.html?json=38_%EC%95%88%EC%A4%91%EA%B7%BC_%EC%95%88%EC%B0%BD%ED%98%B8_%EC%9D%B4%EC%99%84%EC%9A%A9.json&amp;who=an_junggeun"><span class="ja" lang="ja">安重根</span><span class="ko" lang="ko">안중근</span></a></li>
+<li value="90"><a href="archify12.html?json=38_%EC%95%88%EC%A4%91%EA%B7%BC_%EC%95%88%EC%B0%BD%ED%98%B8_%EC%9D%B4%EC%99%84%EC%9A%A9.json&amp;who=an_changho"><span class="ja" lang="ja">安昌浩</span><span class="ko" lang="ko">안창호</span></a></li>
+<li value="91"><a href="archify12.html?json=38_%EC%95%88%EC%A4%91%EA%B7%BC_%EC%95%88%EC%B0%BD%ED%98%B8_%EC%9D%B4%EC%99%84%EC%9A%A9.json&amp;who=yi_wanyong"><span class="ja" lang="ja">李完用</span><span class="ko" lang="ko">이완용</span></a></li>
+<li value="92"><a href="archify12.html?json=39_%EC%86%90%EB%B3%91%ED%9D%AC_%EB%B0%A9%EC%A0%95%ED%99%98_%EC%9C%A0%EA%B4%80%EC%88%9C.json&amp;who=son_byeonghui"><span class="ja" lang="ja">孫秉熙</span><span class="ko" lang="ko">손병희</span></a></li>
+<li value="93"><a href="archify12.html?json=39_%EC%86%90%EB%B3%91%ED%9D%AC_%EB%B0%A9%EC%A0%95%ED%99%98_%EC%9C%A0%EA%B4%80%EC%88%9C.json&amp;who=bang_jeonghwan"><span class="ja" lang="ja">方定煥</span><span class="ko" lang="ko">방정환</span></a></li>
+<li value="94"><a href="archify12.html?json=39_%EC%86%90%EB%B3%91%ED%9D%AC_%EB%B0%A9%EC%A0%95%ED%99%98_%EC%9C%A0%EA%B4%80%EC%88%9C.json&amp;who=yu_gwansun"><span class="ja" lang="ja">柳寛順</span><span class="ko" lang="ko">유관순</span></a></li>
+<li value="95"><a href="archify12.html?json=40_%EC%9C%A4%EB%8F%99%EC%A3%BC_%EC%9D%B4%EC%83%81.json&amp;who=yun_dongju"><span class="ja" lang="ja">尹東柱</span><span class="ko" lang="ko">윤동주</span></a></li>
+<li value="96"><a href="archify12.html?json=40_%EC%9C%A4%EB%8F%99%EC%A3%BC_%EC%9D%B4%EC%83%81.json&amp;who=yi_sang"><span class="ja" lang="ja">李箱</span><span class="ko" lang="ko">이상</span></a></li>
+<li value="97"><a href="archify12.html?json=41_%EC%9D%B4%EC%A4%91%EC%84%AD_%EA%B9%80%EB%91%90%ED%95%9C.json&amp;who=yi_jungseop"><span class="ja" lang="ja">李仲燮</span><span class="ko" lang="ko">이중섭</span></a></li>
+<li value="98"><a href="archify12.html?json=41_%EC%9D%B4%EC%A4%91%EC%84%AD_%EA%B9%80%EB%91%90%ED%95%9C.json&amp;who=kim_duhan"><span class="ja" lang="ja">金斗漢</span><span class="ko" lang="ko">김두한</span></a></li>
+<li value="99"><a href="archify12.html?json=42_%EC%9D%B4%EC%88%98%EC%9D%BC_%EC%8B%AC%EC%88%9C%EC%95%A0.json&amp;who=yi_suil"><span class="ja" lang="ja">李守一</span><span class="ko" lang="ko">이수일</span></a></li>
+<li value="100"><a href="archify12.html?json=42_%EC%9D%B4%EC%88%98%EC%9D%BC_%EC%8B%AC%EC%88%9C%EC%95%A0.json&amp;who=sim_sunae"><span class="ja" lang="ja">沈順愛</span><span class="ko" lang="ko">심순애</span></a></li>
+</ol>
+</main>
+<script>
+const $ = (i) => document.getElementById(i);
+const S = {
+  ja: { ttl: '韓国を輝かせた100人', sub: '名前をおすと、その人の図が開きます。', back: 'アプリへ', q: '名前でさがす' },
+  ko: { ttl: '한국을 빛낸 100명', sub: '이름을 누르면 그 사람의 도해가 열립니다.', back: '앱으로', q: '이름으로 찾기' },
+};
+let saved = {};
+try { saved = JSON.parse(localStorage.getItem('archify12-app') || '{}'); } catch (e) { /* 保存なし */ }
+function show(lang) {
+  const u = S[lang];
+  document.documentElement.lang = lang;
+  document.body.classList.toggle('ko', lang === 'ko');
+  $('ttl').textContent = u.ttl; $('sub').textContent = u.sub; $('back').textContent = u.back;
+  $('q').placeholder = u.q; $('q').setAttribute('aria-label', u.q);
+  $('l-ja').setAttribute('aria-pressed', lang === 'ja'); $('l-ko').setAttribute('aria-pressed', lang === 'ko');
+}
+for (const l of ['ja', 'ko']) $('l-' + l).onclick = () => {
+  saved.lang = l; show(l);
+  try { localStorage.setItem('archify12-app', JSON.stringify(saved)); } catch (e) { /* 保存できない */ }
+};
+$('q').oninput = () => {
+  const q = $('q').value.trim();
+  for (const li of $('list').children) li.hidden = !li.textContent.includes(q);
+};
+show(saved.lang === 'ko' ? 'ko' : 'ja');
+</script>
+</body>
+</html>

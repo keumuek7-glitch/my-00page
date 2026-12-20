@@ -1325,7 +1325,8 @@ function draw() {
   // 見本ボタン
   const keys = (m === 'work' ? ['ahmed'] : ['psample']).concat(mine[m] ? ['mine'] : []);
   const btns = keys.map((k) => { const b = document.createElement('button'); b.textContent = u.samples[k]; b.setAttribute('aria-pressed', st.show[m] === k); b.onclick = () => { st.show[m] = k; draw(); }; return b; });
-  if (m === 'work') { const a = document.createElement('a'); a.href = GENJI; a.textContent = u.genji; a.rel = 'noopener'; a.style.alignSelf = 'center'; btns.push(a); }
+  if (m === 'work') { const a = document.createElement('a'); a.href = GENJI; a.textContent = u.genji; a.rel = 'noopener'; a.style.alignSelf = 'center'; btns.push(a);
+    const h = document.createElement('a'); h.href = 'archify12-100.html'; h.textContent = st.lang === 'ko' ? '한국을 빛낸 100명 목록' : '韓国を輝かせた100人の一覧'; h.style.alignSelf = 'center'; btns.push(h); }
   $('samples').replaceChildren(...btns);
   $('samplenote').textContent = u.snote[st.show[m]];
   $('figtitle').textContent = [T(data.title), T(data.author)].filter(Boolean).join('　');
@@ -1453,6 +1454,19 @@ $('b-save').onclick = () => {
   msg('smsg', u.saved, 'ok');
 };
 draw();
+// 一覧ページから来たとき：?json=ファイル名&who=人物id
+{
+  const q = new URLSearchParams(location.search), f = q.get('json');
+  if (f && /^\d\d_[^\/\\?#%]+\.json$/.test(f)) {
+    fetch('archify12-json/' + encodeURIComponent(f)).then((r) => { if (!r.ok) throw 0; return r.text(); }).then((t) => {
+      $('json').value = t; takeJSON(t);
+      const list = st.show[st.mode] === 'mine' ? cur().characters : [], who = q.get('who');
+      const me = list.find((c) => c.id === who);
+      if (me) { st.sel[pickKey()] = [me.id, (list.find((c) => c !== me) || me).id]; st.view = 'one'; draw(); }
+      $('h-fig').scrollIntoView();
+    }).catch(() => msg('msg', U().bad, 'warn'));
+  }
+}
 }
 
 </script>
