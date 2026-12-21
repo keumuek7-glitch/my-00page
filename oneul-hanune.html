@@ -85,7 +85,7 @@ var S=load();
 function load(){try{var s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.todos))return s}catch(e){}return{day:"",todos:[],next:1,unit:"c",w:null,err:false}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function dayKey(d){return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
-function newDay(){var k=dayKey(new Date());if(S.day!==k){S.day=k;S.todos=[];save()}}
+function newDay(){var k=dayKey(new Date());if(S.day!==k){S.day=k;save()}}   /* 날짜가 바뀌어도 할 일을 지우지 않는다: ×나 '완료한 것 지우기'를 누를 때까지 남는다 */
 /* 하늘 그림 */
 var CLOUD='<path d="M18 46h30a10 10 0 0 0 0-20 14 14 0 0 0-27-3A11 11 0 0 0 18 46z" fill="var(--paper)"/>';
 var MOON='<path d="M31.33 6.01A26 26 0 1 0 55.75 42.59A22 22 0 0 1 31.33 6.01Z" fill="var(--moon)"/>';
