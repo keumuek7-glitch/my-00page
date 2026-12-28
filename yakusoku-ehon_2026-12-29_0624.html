@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>빛나는 구슬과 세 가지 약속 2026-12-29 06:24</title>
-<meta name="claude:search" content="An illustrated children's picture book in Korean and Japanese about keeping promises, joining the Frog Prince, Princess Pyeonggang and Princess Fuse. The reader swipes through thirteen pictured scenes and switches between Korean, Japanese or both, with furigana. Also: bilingual fairy tale, storybook, 그림책, 絵本.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&family=Zen+Maru+Gothic:wght@500;700&display=swap">
+<meta name="claude:search" content="An illustrated children's picture book in Korean, Japanese, Chinese and English about keeping promises, joining the Frog Prince, Princess Pyeonggang and Princess Fuse. The reader swipes through thirteen pictured scenes and switches between the four languages, or reads Korean and Japanese together, with furigana. Also: multilingual fairy tale, storybook, 그림책, 絵本, 绘本.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&family=Zen+Maru+Gothic:wght@500;700&family=Noto+Sans+SC:wght@400;700&display=swap">
 <style>
 :root{color-scheme:light;--red:#d8432f;--ink:#2b2030}
 *{box-sizing:border-box;min-width:0}
@@ -10,9 +10,9 @@ html,body{height:100%}
 body{margin:0;background:#fff;color:var(--ink);font:20px/1.75 "Gowun Dodum","Zen Maru Gothic",sans-serif;display:flex;flex-direction:column;overflow:hidden}
 button{font:17px/1 "Jua","Zen Maru Gothic",sans-serif;min-height:44px;border:0;cursor:pointer;color:inherit;background:none;padding:0 14px;border-radius:22px}
 button:focus-visible{outline:3px solid #2b2030;outline-offset:-4px}
-header,footer{flex:none;display:flex;justify-content:center;align-items:center;gap:6px;background:var(--red);color:#fff;padding:5px 10px}
+header,footer{flex:none;display:flex;justify-content:center;align-items:center;gap:4px;background:var(--red);color:#fff;padding:5px 10px}
 header button[aria-pressed=true],footer button{background:#fff;color:#a52a1a}
-footer{justify-content:space-between}footer button:disabled{opacity:.35}
+header button{font-size:16px;padding:0 11px}header button:lang(zh){font-family:"Noto Sans SC",sans-serif}footer{justify-content:space-between}footer button:disabled{opacity:.35}
 #book{flex:1;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
 #book::-webkit-scrollbar{display:none}
 section{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;overflow-y:auto;height:100%}
@@ -24,13 +24,15 @@ h1{font-size:36px;text-align:center}
 h1:lang(ja),h2:lang(ja){font-weight:700}h1:lang(ja){font-size:30px}
 p{margin:0 0 .7em;word-break:keep-all;overflow-wrap:anywhere}p:lang(ja){word-break:normal;line-height:2.1}
 rt{font-size:.5em}
-.ko .j,.ja .k{display:none}.both .j{margin-top:18px;padding-top:16px;border-top:2px dashed currentColor}
+:lang(zh){font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}h1:lang(zh),h2:lang(zh){font-weight:700;word-break:normal}p:lang(zh){word-break:normal}
+:lang(en) p,p:lang(en){word-break:normal;line-height:1.6}h1:lang(en){font-size:32px}
+.k,.j,.z,.e{display:none}.ko .k,.ja .j,.zh .z,.en .e,.both .k,.both .j{display:block}.both .j{margin-top:18px;padding-top:16px;border-top:2px dashed currentColor}
 .night{color:#fff}
 .credit{margin-top:24px;font-size:17px;text-align:center}
 @media(min-width:700px){body{font-size:22px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body class="ko">
-<header><button id="ko" aria-pressed="true">한국어</button><button id="ja" aria-pressed="false">日本語</button><button id="both" aria-pressed="false">둘 다・両方</button></header>
+<header><button id="ko" aria-pressed="true">한국어</button><button id="ja" aria-pressed="false">日本語</button><button id="zh" lang="zh-Hans" aria-pressed="false">中文</button><button id="en" lang="en" aria-pressed="false">English</button><button id="both" aria-pressed="false" aria-label="한국어와 일본어 함께 보기">한+日</button></header>
 <main id="book" tabindex="0" aria-label="그림책"></main>
 <footer><button id="prev">이전・前</button><span id="n" aria-live="polite"></span><button id="next">다음・次</button></footer>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -110,16 +112,51 @@ const S=[
 {b:'#ffd9a0',k:['지킬 수 있는 약속','“소라야, 내일도 놀 수 있어?”','소라는 “응” 하려다가 잠깐 생각했어요.','“내일은 안 돼. 하지만 모레는 갈 수 있어. 약속할게.”','그리고 모레. 소라는 정말로 왔어요.','주머니 속에서 무언가가 살며시, 따뜻하게 빛났답니다.','끝'],kc:['기획·원안: AI로 일본R기 블로그 주인장','글·그림: 클로드 오퍼스 5.6'],j:['{守|まも}れる{約束|やくそく}','「ソラ、あしたも{遊|あそ}べる？」','ソラは「うん」と{言|い}いかけて、{少|すこ}し{考|かんが}えました。','「あしたはできない。でも、あさってなら{行|い}ける。{約束|やくそく}する」','そして、あさって。ソラは、ちゃんと{来|き}ました。','ポケットの{中|なか}で、{何|なに}かがぽっと、あたたかく{光|ひか}りました。','おしまい'],jc:['{企画|きかく}・{原案|げんあん}：「AI로 일본R기」ブログの{主|あるじ}','{文|ぶん}・{絵|え}：Claude Opus 5.6'],
  a:()=>sky('gold')+C(200,190,60,'#fff0c4')+cloud(75,60,.8)+cloud(325,85,.7)+hill(240,35,'#d98a5a')+hill(285,28,'#8a9a4f')+sora(150,302,1.35,{r:[37,-52],shut:1})+C(163,272,32,'url(#glow)')+C(163,272,6,'#fff')+man(250,302,1.35,{c:'#3f8fd0',l:[-37,-52],shut:1})}
 ];
+const Z=[
+['发光的珠子和三个约定','约定，是种在心里的种子'],
+['嗯，说定了！','小空有一句口头禅：“嗯，说定了！”','“星期天一起放风筝吧。”“嗯，说定了！”','“星期天来看我家的小狗吧。”“嗯，说定了！”','“星期天来地里帮帮忙吧。”“嗯，说定了！”','可是，星期天只有一个呀。'],
+['滚过来的珠子','星期六晚上，小空不知道该怎么办，一下子钻进了被窝。','这时，一颗白色的珠子骨碌碌地滚了过来。珠子里，一个“信”字闪闪发光。','小空追着珠子跑，“嗖”的一声，掉进了梦里。'],
+['第一个：泉水边的城堡','公主正对着一只青蛙噘着嘴。','“我是说过，你帮我捞起金球，我就和你做朋友。可没想到你真的来了！”','国王轻轻地说：','“遇到困难时许下的约定，得到帮助以后，也还是约定。”'],
+['坐在一起吃晚饭','公主很不情愿地让青蛙坐在了自己身边。','他们吃着同一个盘子里的菜，听着彼此的故事。不知不觉，公主笑了。','就在这时，青蛙变成了王子！','“谢谢你遵守了约定。”','白色的珠子又骨碌碌地向前滚去。'],
+['第二个：高句丽的王宫','“你再哭，就把你嫁给傻瓜温达！”','平冈公主小时候一哭，国王就这样笑着说。','公主长大了，国王说：“你嫁到一户好人家去吧。”','“父王总是说，要把我嫁给温达。”','“那是开玩笑的！”','“可是，我一直相信您说的话。”'],
+['山里的温达','公主离开王宫，到山里找到了温达。温达虽然穷，却有一颗善良的心。','公主教他认字和骑马，温达每天都努力练习。','后来，他终于成了保卫国家的了不起的将军。'],
+['窗边的国王','可是，小空还看到了另一幕。','王宫的窗边，国王想念着远去的女儿，孤单地望着远方的山。','就算是说来逗人笑的话，听的人也可能会当真。'],
+['第三个：里见家的城','城被敌人包围了，大家都饿着肚子。','城主对一只名叫八房的狗说：','“你要是能打败敌人的大将，我就把女儿伏姬嫁给你。”','这只是一句玩笑话。没想到，八房真的打败大将回来了。'],
+['没能遵守的话','“我不能把女儿嫁给一只狗。给你好吃的，你就算了吧。”','八房什么也不吃，只是静静地望着城主。','伏姬站了起来：“父亲，八房相信了您的话，连性命都豁出去了。”','伏姬和八房一起走进了雾蒙蒙的深山，再也没有回到城里。'],
+['八颗珠子','城主流下了眼泪：“做不到的事，我为什么要说出口呢？而且，我赌上的不是自己的东西，而是女儿的人生。”','这时，伏姬项链上的八颗珠子飞上了天空。其中一颗，就是小空手里的“信”字珠。','浓雾的那一边，传来了伏姬的声音：','“约定，就是在别人心里种下一颗种子。养不大的种子，请不要种下。”'],
+['星期天的早晨','小空一醒来，就马上跑了出去。','“对不起，我许下了做不到的约定。”','放风筝的朋友把头一扭，养小狗的朋友垂头丧气。小空的心像被针扎了一下。','小空先和最早约好的朋友一起放了风筝。第二天，她去看了小狗。第三天，她到地里拔了萝卜。'],
+['做得到的约定','“小空，明天也能一起玩吗？”','小空刚想说“嗯”，又停下来想了想。','“明天不行，不过后天可以。我们说定了。”','到了后天，小空真的来了。','口袋里，有什么东西轻轻地、暖暖地亮了起来。','完']
+],
+N=[
+['The Shining Bead and the Three Promises','A promise is a seed you plant in someone’s heart'],
+['Yes, I promise!','Sora was a girl who was always saying, “Yes, I promise!”','“Let’s fly a kite together on Sunday.” “Yes, I promise!”','“Come and see my puppy on Sunday.” “Yes, I promise!”','“Will you help me in the field on Sunday?” “Yes, I promise!”','But there was only one Sunday.'],
+['The Rolling Bead','On Saturday night, Sora didn’t know what to do. She hid under her blanket.','Then a white bead came rolling up to her. Inside it glowed the letter 信, which means “trust.”','Sora ran after the bead and, whoosh! She fell right into a dream.'],
+['The First Story: The Castle by the Spring','A princess was pouting at a frog.','“I did say I’d be your friend if you fetched my golden ball. But I never thought you would really come!”','The king spoke softly.','“A promise you make when you need help is still a promise after you’ve been helped.”'],
+['Dinner Side by Side','The princess didn’t want to, but she let the frog sit beside her.','They ate from the same plate and shared stories. Before she knew it, she was laughing.','At that very moment, the frog turned into a prince!','“Thank you for keeping your promise.”','And the white bead went rolling on.'],
+['The Second Story: The Palace of Goguryeo','“If you keep crying, I’ll marry you off to Ondal the Fool!”','The king laughed and said this every time little Princess Pyeonggang cried.','When she grew up, the king said, “You shall marry into a fine family.”','“But Father, you always said I would marry Ondal.”','“That was only a joke!”','“I have always believed your words, Father.”'],
+['Ondal in the Mountains','The princess left the palace and found Ondal in the mountains. He was poor, but he had a kind heart.','She taught him to read and to ride a horse, and Ondal practiced hard every day.','At last, he became a great general who protected the kingdom.'],
+['The King at the Window','But Sora saw something else, too.','At the palace window, the king was gazing sadly at the faraway mountains, missing his daughter.','Even when you say something just for a laugh, the person listening may believe it.'],
+['The Third Story: The Satomi Castle','Enemies were all around the castle, and everyone inside was hungry.','The lord spoke to his dog, Yatsufusa.','“If you defeat the enemy general, I will give you my daughter, Princess Fuse.”','It was only a joke. But Yatsufusa really did defeat the general, and he came back.'],
+['The Words He Could Not Keep','“I can’t give my daughter to a dog. Have some tasty food instead.”','Yatsufusa would not eat. He only looked quietly at the lord.','Princess Fuse stood up. “Father, Yatsufusa believed your words and risked his life.”','She walked with Yatsufusa into the deep, misty mountains. And she never came back to the castle.'],
+['The Eight Beads','The lord wept. “Why did I say something I could not do? And what I promised away was not even mine. It was my daughter’s life.”','Just then, eight beads flew up into the sky from Princess Fuse’s necklace. One of them was the 信 bead in Sora’s hand.','From beyond the mist came the voice of Princess Fuse.','“A promise is a seed you plant in someone’s heart. Please don’t plant a seed you cannot grow.”'],
+['Sunday Morning','As soon as Sora woke up, she ran outside.','“I’m sorry. I made promises I couldn’t keep.”','The friend with the kite turned away, and the friend with the puppy looked sad. Sora felt a little sting in her heart.','She flew the kite with the friend she had promised first. The next day she went to see the puppy, and the day after that she pulled up radishes in the field.'],
+['A Promise She Could Keep','“Sora, can you play tomorrow, too?”','Sora almost said “Yes,” but she stopped to think.','“I can’t tomorrow. But I can come the day after. I promise.”','And two days later, Sora really came.','In her pocket, something began to glow, soft and warm.','The End']
+];
+S.forEach((s,i)=>{s.z=Z[i];s.e=N[i]});
+S[12].zc=['策划·原案：“AI로 일본R기”博客博主','文·图：Claude Opus 5.6'];
+S[12].ec=['Concept and original idea: the owner of the blog “AI로 일본R기”','Words and pictures: Claude Opus 5.6'];
 const ruby=s=>s.replace(/\{(.+?)\|(.+?)\}/g,'<ruby>$1<rt>$2</rt></ruby>'),
 book=document.getElementById('book'),$=i=>document.getElementById(i),
 txt=(a,l,c,i,cr)=>`<div class="${c}" lang="${l}">${a.map((x,m)=>{const g=m?'p':i?'h2':'h1';return`<${g} lang="${l}"${i?'':' style="text-align:center"'}>${ruby(x)}</${g}>`}).join('')}${cr?`<p class="credit">${cr.map(ruby).join('<br>')}</p>`:''}</div>`;
-book.innerHTML=S.map((s,i)=>`<section style="background:${s.b}"${s.n?' class="night"':''}><svg viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${s.k[0]}">${s.a()}</svg><div class="t">${txt(s.k,'ko','k',i,s.kc)}${txt(s.j,'ja','j',i,s.jc)}</div></section>`).join('');
+book.innerHTML=S.map((s,i)=>`<section style="background:${s.b}"${s.n?' class="night"':''}><svg viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${s.k[0]}">${s.a()}</svg><div class="t">${txt(s.k,'ko','k',i,s.kc)}${txt(s.j,'ja','j',i,s.jc)}${txt(s.z,'zh-Hans','z',i,s.zc)}${txt(s.e,'en','e',i,s.ec)}</div></section>`).join('');
 const at=()=>Math.round(book.scrollLeft/book.clientWidth),
 show=()=>{const i=at();$('n').textContent=`${i+1} / ${S.length}`;$('prev').disabled=!i;$('next').disabled=i==S.length-1},
 go=d=>{const i=Math.max(0,Math.min(S.length-1,at()+d));book.children[i].scrollTop=0;book.scrollTo({left:i*book.clientWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
 $('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);
 addEventListener('keydown',e=>{if(e.key=='ArrowRight'){e.preventDefault();go(1)}if(e.key=='ArrowLeft'){e.preventDefault();go(-1)}});
 book.addEventListener('scroll',show,{passive:true});
-for(const l of['ko','ja','both'])$(l).onclick=()=>{document.body.className=l;for(const m of['ko','ja','both'])$(m).setAttribute('aria-pressed',m==l)};
+const LS=['ko','ja','zh','en','both'],NAV={ko:['이전','다음'],ja:['前','次'],zh:['上一页','下一页'],en:['Back','Next'],both:['이전・前','다음・次']};
+const nav=l=>{$('prev').textContent=NAV[l][0];$('next').textContent=NAV[l][1]};nav('ko');
+for(const l of LS)$(l).onclick=()=>{document.body.className=l;nav(l);for(const m of LS)$(m).setAttribute('aria-pressed',m==l)};
 show();
 }</script></body></html>
