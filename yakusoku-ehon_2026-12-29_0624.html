@@ -26,6 +26,7 @@ p{margin:0 0 .7em;word-break:keep-all;overflow-wrap:anywhere}p:lang(ja){word-bre
 rt{font-size:.5em}
 .ko .j,.ja .k{display:none}.both .j{margin-top:18px;padding-top:16px;border-top:2px dashed currentColor}
 .night{color:#fff}
+.credit{margin-top:24px;font-size:17px;text-align:center}
 @media(min-width:700px){body{font-size:22px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body class="ko">
@@ -106,13 +107,13 @@ const S=[
  a:()=>R(0,0,400,320,'#2f2358')+stars()+mts(300,'#4a3a7d',.6)+[...B].map((c,i)=>{if(c=='信')return'';const a=Math.PI*(1.08-i*.166);return bead(200+155*Math.cos(a),185-130*Math.sin(a),15,c)}).join('')+`<g opacity=".85">${fuse(200,235,1.15,{shut:1,l:[-34,-60],r:[34,-60]})}</g>`+R(0,190,400,80,'url(#mist)')+hill(300,16,'#1f1740')+sora(200,372,1.05,{l:[-24,-94],r:[24,-94]})+bead(200,258,14)},
 {b:'#fff0b8',k:['일요일 아침','잠에서 깬 소라는 곧장 달려갔어요.','“미안해. 지키지 못할 약속을 했어.”','연 친구는 고개를 홱 돌렸고, 강아지 친구는 시무룩해졌어요. 소라의 마음이 따끔했지요.','소라는 가장 먼저 약속한 친구와 연을 날렸어요. 다음 날은 강아지를 만나러 가고, 그다음 날은 밭에서 무를 뽑았답니다.'],j:['{日曜日|にちようび}の{朝|あさ}','{目|め}をさましたソラは、すぐに{走|はし}りだしました。','「ごめんなさい。できない{約束|やくそく}をしちゃった」','{凧|たこ}あげの{友|とも}だちは、ぷいと{横|よこ}をむき、{子犬|こいぬ}の{友|とも}だちは、しょんぼりしました。ソラの{胸|むね}は、ちくんと{痛|いた}みました。','ソラは、{最初|さいしょ}に{約束|やくそく}した{友|とも}だちと{凧|たこ}をあげました。{次|つぎ}の{日|ひ}は{子犬|こいぬ}に{会|あ}いに{行|い}き、その{次|つぎ}の{日|ひ}は{畑|はたけ}で{大根|だいこん}をぬきました。'],
  a:()=>sky('day')+C(60,60,30,'#ffd84d')+cloud(300,55,1)+hill(230,30,'#a6d977')+R(0,240,400,80,'#a8714a')+[258,282,308].map(y=>L(`M0 ${y} Q200 ${y-8} 400 ${y}`,'#8a5838',4)).join('')+[30,350,385].map(x=>G(x,275,1,P('M-9 0 Q0 24 9 0Z','#fff')+L('M0 0 Q-14 -12 -12 -22 M0 0 V-26 M0 0 Q14 -12 12 -22','#3f9d55',5))).join('')+man(85,300,1.05,{c:'#3f8fd0',sad:1})+sora(195,302,1.1,{shut:1,l:[-8,-42],r:[8,-42]})+man(300,300,1.05,{c:'#e8674f',sad:1,h:'#3a2b35'})+G(348,308,.45,dog(0,0,1,-1))},
-{b:'#ffd9a0',k:['지킬 수 있는 약속','“소라야, 내일도 놀 수 있어?”','소라는 “응” 하려다가 잠깐 생각했어요.','“내일은 안 돼. 하지만 모레는 갈 수 있어. 약속할게.”','그리고 모레. 소라는 정말로 왔어요.','주머니 속에서 무언가가 살며시, 따뜻하게 빛났답니다.','끝'],j:['{守|まも}れる{約束|やくそく}','「ソラ、あしたも{遊|あそ}べる？」','ソラは「うん」と{言|い}いかけて、{少|すこ}し{考|かんが}えました。','「あしたはできない。でも、あさってなら{行|い}ける。{約束|やくそく}する」','そして、あさって。ソラは、ちゃんと{来|き}ました。','ポケットの{中|なか}で、{何|なに}かがぽっと、あたたかく{光|ひか}りました。','おしまい'],
+{b:'#ffd9a0',k:['지킬 수 있는 약속','“소라야, 내일도 놀 수 있어?”','소라는 “응” 하려다가 잠깐 생각했어요.','“내일은 안 돼. 하지만 모레는 갈 수 있어. 약속할게.”','그리고 모레. 소라는 정말로 왔어요.','주머니 속에서 무언가가 살며시, 따뜻하게 빛났답니다.','끝'],kc:['기획·원안: AI로 일본R기 블로그 주인장','글·그림: 클로드 오퍼스 5.6'],j:['{守|まも}れる{約束|やくそく}','「ソラ、あしたも{遊|あそ}べる？」','ソラは「うん」と{言|い}いかけて、{少|すこ}し{考|かんが}えました。','「あしたはできない。でも、あさってなら{行|い}ける。{約束|やくそく}する」','そして、あさって。ソラは、ちゃんと{来|き}ました。','ポケットの{中|なか}で、{何|なに}かがぽっと、あたたかく{光|ひか}りました。','おしまい'],jc:['{企画|きかく}・{原案|げんあん}：「AI로 일본R기」ブログの{主|あるじ}','{文|ぶん}・{絵|え}：Claude Opus 5.6'],
  a:()=>sky('gold')+C(200,190,60,'#fff0c4')+cloud(75,60,.8)+cloud(325,85,.7)+hill(240,35,'#d98a5a')+hill(285,28,'#8a9a4f')+sora(150,302,1.35,{r:[37,-52],shut:1})+C(163,272,32,'url(#glow)')+C(163,272,6,'#fff')+man(250,302,1.35,{c:'#3f8fd0',l:[-37,-52],shut:1})}
 ];
 const ruby=s=>s.replace(/\{(.+?)\|(.+?)\}/g,'<ruby>$1<rt>$2</rt></ruby>'),
 book=document.getElementById('book'),$=i=>document.getElementById(i),
-txt=(a,l,c,i)=>`<div class="${c}" lang="${l}">${a.map((x,m)=>{const g=m?'p':i?'h2':'h1';return`<${g} lang="${l}"${i?'':' style="text-align:center"'}>${ruby(x)}</${g}>`}).join('')}</div>`;
-book.innerHTML=S.map((s,i)=>`<section style="background:${s.b}"${s.n?' class="night"':''}><svg viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${s.k[0]}">${s.a()}</svg><div class="t">${txt(s.k,'ko','k',i)}${txt(s.j,'ja','j',i)}</div></section>`).join('');
+txt=(a,l,c,i,cr)=>`<div class="${c}" lang="${l}">${a.map((x,m)=>{const g=m?'p':i?'h2':'h1';return`<${g} lang="${l}"${i?'':' style="text-align:center"'}>${ruby(x)}</${g}>`}).join('')}${cr?`<p class="credit">${cr.map(ruby).join('<br>')}</p>`:''}</div>`;
+book.innerHTML=S.map((s,i)=>`<section style="background:${s.b}"${s.n?' class="night"':''}><svg viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${s.k[0]}">${s.a()}</svg><div class="t">${txt(s.k,'ko','k',i,s.kc)}${txt(s.j,'ja','j',i,s.jc)}</div></section>`).join('');
 const at=()=>Math.round(book.scrollLeft/book.clientWidth),
 show=()=>{const i=at();$('n').textContent=`${i+1} / ${S.length}`;$('prev').disabled=!i;$('next').disabled=i==S.length-1},
 go=d=>{const i=Math.max(0,Math.min(S.length-1,at()+d));book.children[i].scrollTop=0;book.scrollTo({left:i*book.clientWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
