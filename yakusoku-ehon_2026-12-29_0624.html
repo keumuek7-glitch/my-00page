@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>빛나는 구슬과 세 가지 약속 2026-12-29 06:24</title>
+<meta name="claude:search" content="An illustrated children's picture book in Korean and Japanese about keeping promises, joining the Frog Prince, Princess Pyeonggang and Princess Fuse. The reader swipes through thirteen pictured scenes and switches between Korean, Japanese or both, with furigana. Also: bilingual fairy tale, storybook, 그림책, 絵本.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&family=Zen+Maru+Gothic:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light;--red:#d8432f;--ink:#2b2030}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#fff;color:var(--ink);font:20px/1.75 "Gowun Dodum","Zen Maru Gothic",sans-serif;display:flex;flex-direction:column;overflow:hidden}
+button{font:17px/1 "Jua","Zen Maru Gothic",sans-serif;min-height:44px;border:0;cursor:pointer;color:inherit;background:none;padding:0 14px;border-radius:22px}
+button:focus-visible{outline:3px solid #2b2030;outline-offset:-4px}
+header,footer{flex:none;display:flex;justify-content:center;align-items:center;gap:6px;background:var(--red);color:#fff;padding:5px 10px}
+header button[aria-pressed=true],footer button{background:#fff;color:#a52a1a}
+footer{justify-content:space-between}footer button:disabled{opacity:.35}
+#book{flex:1;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
+#book::-webkit-scrollbar{display:none}
+section{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;overflow-y:auto;height:100%}
+section svg{display:block;width:min(100%,70vh);min-width:min(100%,420px);margin:auto;aspect-ratio:5/4}
+.t{max-width:640px;margin:auto;padding:16px 22px 36px}
+h1,h2{font-family:"Jua","Zen Maru Gothic",sans-serif;font-weight:400;line-height:1.3;margin:0 0 10px;font-size:28px;text-wrap:balance;word-break:keep-all}
+h1{font-size:36px;text-align:center}
+:lang(ja){font-family:"Zen Maru Gothic",sans-serif;font-weight:500}
+h1:lang(ja),h2:lang(ja){font-weight:700}h1:lang(ja){font-size:30px}
+p{margin:0 0 .7em;word-break:keep-all;overflow-wrap:anywhere}p:lang(ja){word-break:normal;line-height:2.1}
+rt{font-size:.5em}
+.ko .j,.ja .k{display:none}.both .j{margin-top:18px;padding-top:16px;border-top:2px dashed currentColor}
+.night{color:#fff}
+@media(min-width:700px){body{font-size:22px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body class="ko">
+<header><button id="ko" aria-pressed="true">한국어</button><button id="ja" aria-pressed="false">日本語</button><button id="both" aria-pressed="false">둘 다・両方</button></header>
+<main id="book" tabindex="0" aria-label="그림책"></main>
+<footer><button id="prev">이전・前</button><span id="n" aria-live="polite"></span><button id="next">다음・次</button></footer>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<radialGradient id="glow"><stop offset="0" stop-color="#fffbe0"/><stop offset=".35" stop-color="#fff3a8" stop-opacity=".75"/><stop offset="1" stop-color="#fff3a8" stop-opacity="0"/></radialGradient>
+<linearGradient id="dusk" x2="0" y2="1"><stop offset="0" stop-color="#4b2f78"/><stop offset="1" stop-color="#c2659a"/></linearGradient>
+<linearGradient id="day" x2="0" y2="1"><stop offset="0" stop-color="#58bfe6"/><stop offset="1" stop-color="#c9effa"/></linearGradient>
+<linearGradient id="gold" x2="0" y2="1"><stop offset="0" stop-color="#f58a4b"/><stop offset="1" stop-color="#ffd9a0"/></linearGradient>
+<linearGradient id="mist" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".6" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+</defs></svg>
+<script>{
+const R=(x,y,w,h,f,r=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" rx="${r}"/>`,
+C=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`,
+E=(x,y,a,b,f)=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}"/>`,
+P=(d,f)=>`<path d="${d}" fill="${f}"/>`,
+L=(d,c='#2b2030',w=2.5)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`,
+G=(x,y,s,i,f=1)=>`<g transform="translate(${x} ${y}) scale(${s*f} ${s})">${i}</g>`;
+const sky=f=>R(0,0,400,320,`url(#${f})`),
+stars=()=>[[30,40],[80,90],[130,30],[190,70],[250,28],[300,85],[365,45],[340,130],[55,150]].map(([x,y],i)=>C(x,y,1.5+i%3*.7,'#fff')).join(''),
+hill=(y,h,f)=>P(`M0 ${y} Q90 ${y-h} 200 ${y-h*.3} T400 ${y-h*.4} V320 H0Z`,f),
+mts=(y,f,k=1)=>P(`M-20 ${y} Q50 ${y-150*k} 90 ${y-90*k} Q150 ${y-210*k} 220 ${y-80*k} Q290 ${y-180*k} 420 ${y} V320 H-20Z`,f),
+cloud=(x,y,s)=>G(x,y,s,E(0,0,34,12,'#fff')+C(-10,-8,14,'#fff')+C(12,-6,11,'#fff')),
+pine=(x,y,s,f='#23705a')=>G(x,y,s,R(-4,-14,8,14,'#6b4032')+P('M-26 -12 Q0 -26 26 -12 L12 -34 H20 L8 -56 H12 L0 -80 L-12 -56 H-8 L-20 -34 H-12Z',f)+P('M0 -80 L12 -56 H8 L20 -34 H12 L26 -12 Q14 -20 0 -20Z','#0002')),
+bead=(x,y,r,k='信')=>C(x,y,r*2.6,'url(#glow)')+C(x,y,r,'#fff')+L(`M${x-r*.6} ${y+r*.55} A${r*.85} ${r*.85} 0 0 0 ${x+r*.8} ${y+r*.2}`,'#e7cf74',r*.12)+`<text x="${x}" y="${y+r*.42}" font-size="${r*1.15}" text-anchor="middle" fill="#d8432f" font-family="Zen Maru Gothic" font-weight="700">${k}</text>`;
+// person: feet at 0,0
+const man=(x,y,s,o)=>{const l=o.l||[-24,-24],r=o.r||[24,-24],h=o.h||'#2b2030',sk='#ffdcc0';return G(x,y,s,
+E(0,1,28,5,'#0002')+
+(o.long?P('M-22 -78 Q-28 -30 -20 -22 H20 Q28 -30 22 -78Z',h):'')+
+P('M-24 0 Q-20 -48 -10 -60 H10 Q20 -48 24 0Z',o.c)+P('M4 -60 H10 Q20 -48 24 0 H9Z','#0002')+
+(o.sash?P('M-17 -38 H17 L18.500 -30 H-18.500Z',o.sash):'')+
+(o.kimono?L('M-8 -58 L3 -44 M8 -58 L-5 -40','#fff',3):'')+
+L(`M-11 -52 L${l}`,o.c,11)+L(`M11 -52 L${r}`,o.c,11)+C(l[0],l[1],5,sk)+C(r[0],r[1],5,sk)+
+C(0,-78,21,sk)+P('M-22 -74 A22 23 0 0 1 22 -74 Q14 -90 2 -89 Q-12 -90 -22 -74Z',h)+
+(o.bun?C(0,-104,8,h):'')+(o.tails?C(-24,-80,8,h)+C(24,-80,8,h):'')+
+(o.beard?P('M-15 -70 Q0 -62 15 -70 Q12 -46 0 -42 Q-12 -46 -15 -70Z',o.beard):'')+
+(o.crown?P('M-15 -94 L-18 -112 L-8 -103 L0 -116 L8 -103 L18 -112 L15 -94Z','#ffc933')+C(0,-101,3,'#d8432f'):'')+
+(o.hat?P('M-16 -93 L-13 -112 H13 L16 -93Z',o.hat)+R(-24,-96,48,5,o.hat,2):'')+
+(o.shut?L('M-11 -75 q3 3 6 0 M5 -75 q3 3 6 0'):C(-8,-76,2.6,'#2b2030')+C(8,-76,2.6,'#2b2030'))+
+C(-13,-69,3.5,'#f79a8c99')+C(13,-69,3.5,'#f79a8c99')+
+(o.beard?'':L(o.sad?'M-4 -65 q4 -4 8 0':'M-4 -67 q4 4 8 0','#a5402f',2))+
+(o.tear?P('M-9 -72 q-5 9 0 11 q5 -2 0 -11','#4fb3e8')+P('M9 -72 q-5 9 0 11 q5 -2 0 -11','#4fb3e8'):''),o.f||1)};
+const sora=(x,y,s,o={})=>man(x,y,s,{c:'#f2b822',h:'#5a3227',tails:1,...o}),
+fuse=(x,y,s,o={})=>man(x,y,s,{c:'#e889ad',sash:'#8f2f5f',long:1,kimono:1,...o}),
+pg=(x,y,s,o={})=>man(x,y,s,{c:'#e04f6e',sash:'#ffd35a',bun:1,...o}),
+ondal=(x,y,s,o={})=>man(x,y,s,{c:'#a9825a',sash:'#5b4030',bun:1,...o}),
+frog=(x,y,s)=>G(x,y,s,E(0,1,28,5,'#0002')+E(-20,-7,13,8,'#3b9a4a')+E(20,-7,13,8,'#3b9a4a')+E(0,-17,22,17,'#59b957')+E(0,-13,13,11,'#d9efa6')+E(0,-33,22,14,'#59b957')+C(-12,-46,8,'#59b957')+C(12,-46,8,'#59b957')+C(-12,-46,5.5,'#fff')+C(12,-46,5.5,'#fff')+C(-11,-46,3,'#2b2030')+C(13,-46,3,'#2b2030')+L('M-12 -31 Q0 -23 12 -31','#22602f')+L('M-9 -4 v3 M9 -4 v3','#3b9a4a',6)),
+dog=(x,y,s,f=1)=>G(x,y,s,E(0,1,44,6,'#0002')+L('M-36 -40 Q-60 -52 -48 -70','#fff',11)+L('M-28 -20 V-3 M-16 -20 V-3 M18 -20 V-3 M29 -20 V-3','#fff',11)+E(0,-34,40,20,'#fff')+E(-20,-42,9,7,'#c9713f')+E(2,-46,8,6,'#c9713f')+E(-6,-28,7,5,'#c9713f')+E(18,-32,6,5,'#c9713f')+C(38,-60,18,'#fff')+E(52,-54,11,8,'#fff')+C(61,-57,3.500,'#2b2030')+P('M24 -70 Q18 -92 32 -80Z','#c9713f')+P('M40 -78 Q48 -94 50 -74Z','#c9713f')+C(43,-63,2.6,'#2b2030')+L('M50 -48 q5 2 8 -1','#a5402f',2)+L('M26 -46 L42 -42','#d8432f',5),f),
+eu=(x,y,s,f='#f7e6ee')=>G(x,y,s,R(-60,-90,120,90,f)+R(-80,-130,32,130,f)+R(48,-130,32,130,f)+R(-16,-150,32,70,f)+P('M-86 -130 L-64 -176 L-42 -130Z','#d8432f')+P('M42 -130 L64 -176 L86 -130Z','#d8432f')+P('M-22 -150 L0 -200 L22 -150Z','#d8432f')+P('M-14 0 V-30 A14 14 0 0 1 14 -30 V0Z','#7a4a5e')+[-64,0,64].map(a=>R(a-5,-118,10,18,'#7a4a5e',5)).join('')+R(64,-130,16,130,'#0001')),
+roof=(x,y,w,f)=>P(`M${x-w} ${y} Q${x-w*.6} ${y-6} ${x-w*.5} ${y-30} H${x+w*.5} Q${x+w*.6} ${y-6} ${x+w} ${y} Q${x} ${y+7} ${x-w} ${y}Z`,f),
+kr=(x,y,s)=>G(x,y,s,R(-90,-14,180,14,'#c9c0b5')+R(-76,-70,152,56,'#f3e3c4')+[-72,-36,0,36,66].map(a=>R(a,-70,8,56,'#c0392b')).join('')+R(-80,-76,160,9,'#2f8f7a')+roof(0,-74,104,'#3d4a5c')+L('M-52 -104 H52','#27313f',6)),
+jp=(x,y,s,f='#fff')=>G(x,y,s,P('M-86 0 L-68 -40 H68 L86 0Z','#8b8894')+R(-58,-78,116,40,f)+roof(0,-72,76,'#39435c')+R(-40,-122,80,26,f)+roof(0,-118,56,'#39435c')+R(-22,-160,44,18,f)+roof(0,-156,36,'#39435c')+[-40,-12,16].map(a=>R(a,-62,20,9,'#39435c')).join('')+R(-22,-112,12,8,'#39435c')+R(8,-112,12,8,'#39435c'));
+const B='仁義礼智忠信孝悌';
+const S=[
+{b:'#d8432f',n:1,k:['빛나는 구슬과 세 가지 약속','약속은 마음에 심는 씨앗'],j:['{光|ひか}る{玉|たま}と{三|みっ}つの{約束|やくそく}','{約束|やくそく}は、{心|こころ}にまく{種|たね}'],
+ a:()=>sky('dusk')+stars()+mts(260,'#6b3d86',.8)+eu(70,262,.62)+kr(205,240,.6)+jp(335,262,.66)+hill(275,30,'#3c2458')+bead(200,148,30)+sora(200,312,.95,{l:[-28,-88],r:[28,-88]})},
+{b:'#c9effa',k:['응, 약속!','소라는 “응, 약속!”이 입버릇인 아이였어요.','“일요일에 같이 연 날리자.” “응, 약속!”','“일요일에 우리 강아지 보러 와.” “응, 약속!”','“일요일에 밭일 좀 도와주렴.” “응, 약속!”','일요일은 하루뿐인데 말이에요.'],j:['うん、{約束|やくそく}！','ソラは「うん、{約束|やくそく}！」が{口|くち}ぐせの{子|こ}でした。','「{日曜日|にちようび}、いっしょに{凧|たこ}あげしよう」「うん、{約束|やくそく}！」','「{日曜日|にちようび}、うちの{子犬|こいぬ}を{見|み}に{来|き}て」「うん、{約束|やくそく}！」','「{日曜日|にちようび}、{畑|はたけ}を{手伝|てつだ}っておくれ」「うん、{約束|やくそく}！」','{日曜日|にちようび}は、{一|ひと}つしかないのに。'],
+ a:()=>sky('day')+cloud(70,50,.9)+cloud(230,85,.7)+L('M95 215 Q150 130 300 62','#fff',2)+P('M300 28 L326 60 L300 100 L276 60Z','#d8432f')+P('M300 28 L326 60 H276Z','#ffc933')+L('M300 100 q12 10 0 20 q-12 10 0 20','#d8432f',3)+hill(262,44,'#8fce6a')+hill(300,20,'#6bb552')+man(75,285,.9,{c:'#3f8fd0',r:[24,-72]})+sora(190,298,1.05,{r:[28,-82]})+man(310,290,.9,{c:'#8c6bb1',h:'#d9d5da',bun:1})+G(255,300,.4,dog(0,0,1))},
+{b:'#4b2f78',n:1,k:['굴러온 구슬','토요일 밤, 난처해진 소라는 이불 속으로 쏙 숨었어요.','그때 하얀 구슬이 또르르 굴러왔어요. 구슬 속에서 ‘믿을 신(信)’ 자가 반짝반짝 빛났지요.','구슬을 따라간 소라는, 쏘옥! 꿈속으로 떨어졌어요.'],j:['ころがってきた{玉|たま}','{土曜日|どようび}の{夜|よる}、こまったソラは、ふとんにもぐりました。','すると、{白|しろ}い{玉|たま}がころころ。{中|なか}で「{信|しん}」という{字|じ}が{光|ひか}っています。','{玉|たま}を{追|お}いかけたソラは、すとん！ {夢|ゆめ}の{中|なか}へ{落|お}ちました。'],
+ a:()=>R(0,0,400,320,'#38255f')+R(230,35,120,110,'#8d6cc0',8)+R(238,43,104,94,'#1f1b4d',4)+C(312,72,17,'#fff3b8')+C(258,65,2,'#fff')+C(275,105,2,'#fff')+L('M290 43 V137 M238 90 H342','#8d6cc0',5)+R(0,240,400,80,'#7a4a6e')+R(30,205,70,34,'#fff',14)+G(98,262,1.25,C(-24,-52,8,'#5a3227')+C(24,-52,8,'#5a3227')+C(0,-50,21,'#ffdcc0')+P('M-22 -46 A22 23 0 0 1 22 -46 Q14 -62 2 -61 Q-12 -62 -22 -46Z','#5a3227')+C(-8,-46,2.6,'#2b2030')+C(8,-46,2.6,'#2b2030'))+P('M40 292 Q36 226 100 222 Q190 212 238 260 Q250 292 238 296 H46Z','#e8674f')+P('M40 292 Q36 226 100 222 L112 238 Q66 244 62 296Z','#ffd9c9')+C(165,250,7,'#ffc933')+C(200,272,7,'#ffc933')+C(130,276,7,'#ffc933')+L('M385 225 Q350 235 325 262','#fff8',3)+bead(300,272,20)},
+{b:'#cfeedd',k:['첫 번째, 샘물의 성','공주님이 개구리 앞에서 입을 삐죽거리고 있었어요.','“금공을 건져 주면 친구가 되겠다고 했지만, 정말로 찾아올 줄은 몰랐단 말이야!”','임금님이 조용히 말했어요.','“어려울 때 한 약속은, 도움을 받은 뒤에도 약속이란다.”'],j:['{一|ひと}つめ、{泉|いずみ}のお{城|しろ}','お{姫|ひめ}さまが、カエルの{前|まえ}で{口|くち}をとがらせていました。','「{金|きん}のまりを{拾|ひろ}ってくれたら{友|とも}だちになる、とは{言|い}ったわ。でも、{本当|ほんとう}に{来|く}るなんて！」','{王|おう}さまが{静|しず}かに{言|い}いました。','「こまった{時|とき}にした{約束|やくそく}は、{助|たす}かった{後|あと}も{約束|やくそく}だよ」'],
+ a:()=>sky('day')+cloud(50,50,.8)+eu(295,215,.95)+hill(235,30,'#8fce6a')+R(0,250,400,70,'#74bd62')+E(95,268,82,28,'#b7a9b5')+E(95,262,70,21,'#2f9cc9')+E(80,258,30,6,'#8fd8ee')+frog(95,262,1.05)+C(158,284,13,'#ffc933')+C(154,279,4,'#fff6c9')+man(225,302,1.1,{c:'#f08fb3',h:'#c9873f',long:1,crown:1,sad:1,l:[-10,-34],r:[10,-34]})+man(325,300,1.15,{c:'#7a3f8f',h:'#b9a8a0',beard:'#cbbab2',crown:1,sash:'#ffc933',l:[-34,-46]})},
+{b:'#ffe0b5',k:['나란히 앉은 저녁','공주님은 마지못해 개구리를 옆에 앉혔어요.','같은 접시의 음식을 나누어 먹고 이야기를 듣다 보니, 어느새 웃고 있었지요.','그 순간, 개구리가 왕자님으로 변했어요!','“약속을 지켜 줘서 고마워요.”','하얀 구슬은 또르르, 앞으로 굴러갔어요.'],j:['となりどうしの{夕|ゆう}ごはん','お{姫|ひめ}さまは、しぶしぶカエルをとなりにすわらせました。','{同|おな}じお{皿|さら}で{食|た}べて、{話|はなし}を{聞|き}くうちに、いつのまにか{笑|わら}っていました。','そのとたん、カエルは{王子|おうじ}さまの{姿|すがた}にもどりました！','「{約束|やくそく}を{守|まも}ってくれて、ありがとう」','{白|しろ}い{玉|たま}は、ころんと{先|さき}へころがりました。'],
+ a:()=>R(0,0,400,320,'#b5476a')+[30,150,270].map(x=>P(`M${x} 170 V80 A50 50 0 0 1 ${x+100} 80 V170Z`,'#ffcf7d')).join('')+C(265,150,120,'url(#glow)')+man(140,280,1.25,{c:'#f08fb3',h:'#c9873f',long:1,crown:1,shut:1})+man(265,280,1.25,{c:'#3f9d55',h:'#6b4032',crown:1,shut:1,l:[-30,-60]})+R(0,238,400,82,'#fff6ea')+R(0,238,400,8,'#e8cdb8')+E(200,268,46,12,'#7fb7d6')+E(200,265,34,8,'#fff')+C(188,260,8,'#d8432f')+C(203,258,9,'#f2b822')+C(216,261,7,'#8fce6a')+[[205,60],[330,75],[325,180],[215,175]].map(([x,y])=>P(`M${x} ${y-10} l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3Z`,'#fff')).join('')+bead(350,288,13)},
+{b:'#ffe2d0',k:['두 번째, 고구려의 궁궐','“자꾸 울면 바보 온달한테 시집보낸다!”','임금님은 어린 평강공주가 울 때마다 그렇게 말하며 웃었어요.','공주가 자라자 임금님이 말했어요. “훌륭한 집안으로 시집가거라.”','“아버님은 온달에게 보낸다고 늘 말씀하셨습니다.”','“그건 농담이었느니라!”','“저는 임금님의 말씀을 줄곧 믿어 왔습니다.”'],j:['{二|ふた}つめ、{高句麗|こうくり}のお{城|しろ}','「{泣|な}いてばかりだと、バカのオンダルのお{嫁|よめ}にするぞ！」','{王|おう}さまは、{小|ちい}さな{平岡|ピョンガン}{姫|ひめ}が{泣|な}くたびに、そう{言|い}って{笑|わら}いました。','{姫|ひめ}が{大|おお}きくなると、{王|おう}さまは{言|い}いました。「りっぱな{家|いえ}へお{嫁|よめ}に{行|い}きなさい」','「お{父|とう}さまは、いつもオンダルのお{嫁|よめ}にするとおっしゃいました」','「あれは{冗談|じょうだん}だ！」','「わたしは、{王|おう}さまの{言葉|ことば}をずっと{信|しん}じていました」'],
+ a:()=>sky('gold')+mts(215,'#e58a6a',.7)+kr(200,235,1.45)+R(0,232,400,88,'#e3c79a')+man(130,300,1.3,{c:'#b8322a',sash:'#ffc933',hat:'#2b2030',beard:'#3a2b35',r:[32,-50]})+pg(265,300,.95,{tear:1,sad:1,l:[-12,-60],r:[12,-60]})},
+{b:'#d6efc0',k:['산속의 온달','공주는 궁궐을 나와 산속의 온달을 찾아갔어요. 온달은 가난해도 마음이 따뜻한 사람이었지요.','공주는 글과 말타기를 가르쳤고, 온달은 날마다 열심히 연습했어요.','그리고 마침내, 나라를 지키는 훌륭한 장군이 되었답니다.'],j:['{山|やま}のオンダル','{姫|ひめ}はお{城|しろ}を{出|で}て、{山|やま}のオンダルをたずねました。まずしくても、{心|こころ}のやさしい{人|ひと}でした。','{姫|ひめ}は{字|じ}と{馬|うま}の{乗|の}り{方|かた}を{教|おし}え、オンダルは{毎日|まいにち}けいこをしました。','そしてとうとう、{国|くに}を{守|まも}るりっぱな{将軍|しょうぐん}になりました。'],
+ a:()=>sky('day')+cloud(320,45,.8)+mts(230,'#7fc0a4',.9)+hill(255,35,'#8fce6a')+pine(35,262,1.2)+pine(372,258,1.1)+R(0,275,400,45,'#74b25a')+G(250,296,1.05,E(0,1,60,6,'#0002')+L('M-34 -40 V-4 M-20 -40 V-4 M22 -40 V-4 M36 -40 V-4','#8a4f34',10)+L('M-46 -56 Q-66 -44 -58 -22','#4a2a22',8)+E(-4,-54,46,21,'#a8623f')+P('M22 -60 L48 -104 L66 -94 L44 -44Z','#a8623f')+E(66,-98,19,10,'#a8623f')+P('M46 -106 L50 -120 L57 -106Z','#a8623f')+L('M42 -104 Q28 -88 26 -68','#4a2a22',8)+C(64,-101,2.500,'#2b2030')+E(-4,-72,20,6,'#d8432f'))+ondal(246,252,.95,{r:[34,-36],l:[20,-30],shut:1})+pg(110,302,1.15,{r:[32,-66]})},
+{b:'#f6cfa6',k:['창가의 임금님','하지만 소라는 또 보았어요.','궁궐 창가에서, 멀리 떠난 딸을 그리며 쓸쓸히 먼 산을 바라보는 임금님을요.','웃자고 한 말도, 듣는 사람은 믿을 수 있답니다.'],j:['{窓辺|まどべ}の{王|おう}さま','でもソラは、こんな{姿|すがた}も{見|み}ました。','お{城|しろ}の{窓辺|まどべ}で、{遠|とお}くへ{行|い}った{娘|むすめ}を{思|おも}い、さびしそうに{山|やま}を{見|み}つめる{王|おう}さまです。','{笑|わら}わせるつもりの{言葉|ことば}でも、{聞|き}いた{人|ひと}は{信|しん}じるのです。'],
+ a:()=>R(0,0,400,320,'#7a3034')+`<svg x="70" y="30" width="260" height="205" viewBox="70 30 260 205">${sky('gold')}${C(245,120,28,'#fff0c4')}${mts(230,'#c2659a',.55)}${hill(230,25,'#8b4a7c')}</svg>`+L('M70 30 H330 V235 H70Z','#2f8f7a',10)+L('M72 132 H120 M280 132 H328 M120 32 V233 M280 32 V233','#2f8f7a',5)+R(50,235,300,14,'#c0392b')+man(200,322,1.35,{c:'#b8322a',sash:'#ffc933',hat:'#2b2030',beard:'#7d737c',shut:1,l:[-20,-28],r:[20,-28]})+sora(50,318,.75,{sad:1})+bead(92,298,11)},
+{b:'#d9d6f2',k:['세 번째, 사토미의 성','성은 적에게 둘러싸였고, 모두 배를 곯고 있었어요.','성주님이 개 야쓰후사에게 말했어요.','“적의 대장을 물리치면, 딸 후세히메를 너에게 주마.”','그냥 농담이었어요. 그런데 야쓰후사는 정말로 대장을 물리치고 돌아왔지요.'],j:['{三|みっ}つめ、{里見|さとみ}のお{城|しろ}','お{城|しろ}は{敵|てき}にかこまれ、みんなおなかをすかせていました。','{殿|との}さまは、{犬|いぬ}の{八房|やつふさ}に{言|い}いました。','「{敵|てき}の{大将|たいしょう}をたおしたら、{伏姫|ふせひめ}をおまえにやろう」','ほんの{冗談|じょうだん}でした。ところが{八房|やつふさ}は、{本当|ほんとう}に{大将|たいしょう}をたおして{帰|かえ}ってきたのです。'],
+ a:()=>sky('dusk')+mts(225,'#7b4a94',.7)+jp(270,235,1.2)+hill(262,20,'#4d3a63')+[15,45,75].map((x,i)=>L(`M${x} 262 V${150+i*12}`,'#2b2030',3)+P(`M${x+1} ${150+i*12} h24 v44 h-24Z`,'#2b2030')).join('')+R(0,262,400,58,'#5a4470')+man(290,308,1.2,{c:'#35588f',kimono:1,sash:'#e8d9b0',bun:1,l:[-34,-46]})+dog(130,308,1.15)},
+{b:'#e4e0ee',k:['지키지 못한 말','“개에게 딸을 줄 수는 없다. 맛있는 음식으로 참아라.”','야쓰후사는 먹지 않았어요. 그저 성주님을 가만히 바라볼 뿐이었지요.','후세히메가 일어섰어요. “아버님, 야쓰후사는 그 말씀을 믿고 목숨을 걸었습니다.”','후세히메는 야쓰후사와 함께 안개 낀 깊은 산으로 들어갔어요. 그리고 다시는 성으로 돌아오지 않았답니다.'],j:['{守|まも}れない{言葉|ことば}','「{犬|いぬ}に{姫|ひめ}はやれぬ。ごちそうで、がまんせよ」','{八房|やつふさ}は{食|た}べません。ただ、じっと{殿|との}さまを{見|み}つめました。','{伏姫|ふせひめ}が{立|た}ち{上|あ}がりました。「お{父|とう}さま。{八房|やつふさ}は、お{言葉|ことば}を{信|しん}じて{命|いのち}をかけたのです」','{姫|ひめ}は{八房|やつふさ}と{霧|きり}の{深|ふか}い{山|やま}へ{入|はい}っていきました。そして、{二度|にど}とお{城|しろ}へは{帰|かえ}りませんでした。'],
+ a:()=>R(0,0,400,320,'#b9b4d6')+mts(230,'#938dbd',1)+R(0,90,400,90,'url(#mist)')+mts(290,'#6f6a9e',.65)+pine(50,268,1.5,'#4b5f7e')+pine(355,262,1.7,'#4b5f7e')+pine(310,250,1,'#5d7090')+R(0,170,400,100,'url(#mist)')+hill(290,20,'#5b6b80')+fuse(165,304,1.15,{r:[34,-34]})+dog(250,304,1)+R(0,270,400,50,'url(#mist)')},
+{b:'#2f2358',n:1,k:['여덟 개의 구슬','성주님은 눈물을 흘렸어요. “지키지 못할 말을 왜 했을까. 게다가 내 것도 아닌, 딸의 인생을 걸고서.”','그때 후세히메의 목걸이에서 여덟 개의 구슬이 하늘로 날아올랐어요. 그중 하나가 소라의 손에 있는 ‘신(信)’ 구슬이었지요.','안개 너머로 후세히메의 목소리가 들렸어요.','“약속은 상대의 마음에 씨앗을 심는 일이란다. 키우지 못할 씨앗은 심지 말아 주렴.”'],j:['{八|やっ}つの{玉|たま}','{殿|との}さまは{泣|な}きました。「{守|まも}れないことを、なぜ{言|い}ったのだ。しかも、わたしのものではない、{姫|ひめ}の{人生|じんせい}を」','その{時|とき}、{姫|ひめ}の{首|くび}かざりから{八|やっ}つの{玉|たま}が{空|そら}へ{飛|と}びました。その{一|ひと}つが、ソラの{手|て}の「{信|しん}」の{玉|たま}でした。','{霧|きり}のむこうから、{伏姫|ふせひめ}の{声|こえ}がしました。','「{約束|やくそく}は、{相手|あいて}の{心|こころ}に{種|たね}をまくこと。{育|そだ}てられない{種|たね}は、まかないでね」'],
+ a:()=>R(0,0,400,320,'#2f2358')+stars()+mts(300,'#4a3a7d',.6)+[...B].map((c,i)=>{if(c=='信')return'';const a=Math.PI*(1.08-i*.166);return bead(200+155*Math.cos(a),185-130*Math.sin(a),15,c)}).join('')+`<g opacity=".85">${fuse(200,235,1.15,{shut:1,l:[-34,-60],r:[34,-60]})}</g>`+R(0,190,400,80,'url(#mist)')+hill(300,16,'#1f1740')+sora(200,372,1.05,{l:[-24,-94],r:[24,-94]})+bead(200,258,14)},
+{b:'#fff0b8',k:['일요일 아침','잠에서 깬 소라는 곧장 달려갔어요.','“미안해. 지키지 못할 약속을 했어.”','연 친구는 고개를 홱 돌렸고, 강아지 친구는 시무룩해졌어요. 소라의 마음이 따끔했지요.','소라는 가장 먼저 약속한 친구와 연을 날렸어요. 다음 날은 강아지를 만나러 가고, 그다음 날은 밭에서 무를 뽑았답니다.'],j:['{日曜日|にちようび}の{朝|あさ}','{目|め}をさましたソラは、すぐに{走|はし}りだしました。','「ごめんなさい。できない{約束|やくそく}をしちゃった」','{凧|たこ}あげの{友|とも}だちは、ぷいと{横|よこ}をむき、{子犬|こいぬ}の{友|とも}だちは、しょんぼりしました。ソラの{胸|むね}は、ちくんと{痛|いた}みました。','ソラは、{最初|さいしょ}に{約束|やくそく}した{友|とも}だちと{凧|たこ}をあげました。{次|つぎ}の{日|ひ}は{子犬|こいぬ}に{会|あ}いに{行|い}き、その{次|つぎ}の{日|ひ}は{畑|はたけ}で{大根|だいこん}をぬきました。'],
+ a:()=>sky('day')+C(60,60,30,'#ffd84d')+cloud(300,55,1)+hill(230,30,'#a6d977')+R(0,240,400,80,'#a8714a')+[258,282,308].map(y=>L(`M0 ${y} Q200 ${y-8} 400 ${y}`,'#8a5838',4)).join('')+[30,350,385].map(x=>G(x,275,1,P('M-9 0 Q0 24 9 0Z','#fff')+L('M0 0 Q-14 -12 -12 -22 M0 0 V-26 M0 0 Q14 -12 12 -22','#3f9d55',5))).join('')+man(85,300,1.05,{c:'#3f8fd0',sad:1})+sora(195,302,1.1,{shut:1,l:[-8,-42],r:[8,-42]})+man(300,300,1.05,{c:'#e8674f',sad:1,h:'#3a2b35'})+G(348,308,.45,dog(0,0,1,-1))},
+{b:'#ffd9a0',k:['지킬 수 있는 약속','“소라야, 내일도 놀 수 있어?”','소라는 “응” 하려다가 잠깐 생각했어요.','“내일은 안 돼. 하지만 모레는 갈 수 있어. 약속할게.”','그리고 모레. 소라는 정말로 왔어요.','주머니 속에서 무언가가 살며시, 따뜻하게 빛났답니다.','끝'],j:['{守|まも}れる{約束|やくそく}','「ソラ、あしたも{遊|あそ}べる？」','ソラは「うん」と{言|い}いかけて、{少|すこ}し{考|かんが}えました。','「あしたはできない。でも、あさってなら{行|い}ける。{約束|やくそく}する」','そして、あさって。ソラは、ちゃんと{来|き}ました。','ポケットの{中|なか}で、{何|なに}かがぽっと、あたたかく{光|ひか}りました。','おしまい'],
+ a:()=>sky('gold')+C(200,190,60,'#fff0c4')+cloud(75,60,.8)+cloud(325,85,.7)+hill(240,35,'#d98a5a')+hill(285,28,'#8a9a4f')+sora(150,302,1.35,{r:[37,-52],shut:1})+C(163,272,32,'url(#glow)')+C(163,272,6,'#fff')+man(250,302,1.35,{c:'#3f8fd0',l:[-37,-52],shut:1})}
+];
+const ruby=s=>s.replace(/\{(.+?)\|(.+?)\}/g,'<ruby>$1<rt>$2</rt></ruby>'),
+book=document.getElementById('book'),$=i=>document.getElementById(i),
+txt=(a,l,c,i)=>`<div class="${c}" lang="${l}">${a.map((x,m)=>{const g=m?'p':i?'h2':'h1';return`<${g} lang="${l}"${i?'':' style="text-align:center"'}>${ruby(x)}</${g}>`}).join('')}</div>`;
+book.innerHTML=S.map((s,i)=>`<section style="background:${s.b}"${s.n?' class="night"':''}><svg viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${s.k[0]}">${s.a()}</svg><div class="t">${txt(s.k,'ko','k',i)}${txt(s.j,'ja','j',i)}</div></section>`).join('');
+const at=()=>Math.round(book.scrollLeft/book.clientWidth),
+show=()=>{const i=at();$('n').textContent=`${i+1} / ${S.length}`;$('prev').disabled=!i;$('next').disabled=i==S.length-1},
+go=d=>{const i=Math.max(0,Math.min(S.length-1,at()+d));book.children[i].scrollTop=0;book.scrollTo({left:i*book.clientWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+$('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);
+addEventListener('keydown',e=>{if(e.key=='ArrowRight'){e.preventDefault();go(1)}if(e.key=='ArrowLeft'){e.preventDefault();go(-1)}});
+book.addEventListener('scroll',show,{passive:true});
+for(const l of['ko','ja','both'])$(l).onclick=()=>{document.body.className=l;for(const m of['ko','ja','both'])$(m).setAttribute('aria-pressed',m==l)};
+show();
+}</script></body></html>
