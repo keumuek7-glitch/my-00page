@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>빛나는 구슬과 세 가지 약속 2026-12-29 06:24</title>
-<meta name="claude:search" content="An illustrated children's picture book in Korean, Japanese, Chinese and English about keeping promises, joining the Frog Prince, Princess Pyeonggang and Princess Fuse. The reader swipes through thirteen pictured scenes and switches between the four languages, or reads Korean and Japanese together, with furigana. Also: multilingual fairy tale, storybook, 그림책, 絵本, 绘本.">
+<meta name="claude:search" content="An illustrated children's picture book in Korean, Japanese, Chinese and English about keeping promises, joining the Frog Prince, Princess Pyeonggang and Princess Fuse. The reader swipes through thirteen pictured scenes and switches between the four languages, or reads Korean and Japanese together, with furigana. A Listen button reads the story aloud and turns the pages. Also: multilingual fairy tale, audio storybook, 그림책, 絵本, 绘本.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&family=Zen+Maru+Gothic:wght@500;700&family=Noto+Sans+SC:wght@400;700&display=swap">
 <style>
 :root{color-scheme:light;--red:#d8432f;--ink:#2b2030}
@@ -28,13 +28,17 @@ rt{font-size:.5em}
 :lang(en) p,p:lang(en){word-break:normal;line-height:1.6}h1:lang(en){font-size:32px}
 .k,.j,.z,.e{display:none}.ko .k,.ja .j,.zh .z,.en .e,.both .k,.both .j{display:block}.both .j{margin-top:18px;padding-top:16px;border-top:2px dashed currentColor}
 .night{color:#fff}
+#say{display:flex;align-items:center;gap:6px;background:#ffd84d;color:#2b2030}
+#msg{flex:none;margin:0;padding:10px 16px;background:#ffd84d;color:#2b2030;font-size:16px;line-height:1.5;text-align:center}
+.on{background:#ffe88a;color:#2b2030;border-radius:8px;box-shadow:0 0 0 6px #ffe88a}
 .credit{margin-top:24px;font-size:17px;text-align:center}
 @media(min-width:700px){body{font-size:22px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body class="ko">
 <header><button id="ko" aria-pressed="true">한국어</button><button id="ja" aria-pressed="false">日本語</button><button id="zh" lang="zh-Hans" aria-pressed="false">中文</button><button id="en" lang="en" aria-pressed="false">English</button><button id="both" aria-pressed="false" aria-label="한국어와 일본어 함께 보기">한+日</button></header>
 <main id="book" tabindex="0" aria-label="그림책"></main>
-<footer><button id="prev">이전・前</button><span id="n" aria-live="polite"></span><button id="next">다음・次</button></footer>
+<p id="msg" role="status" hidden></p>
+<footer><button id="prev">이전・前</button><button id="say" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor"/></svg><span></span></button><span id="n" aria-live="polite"></span><button id="next">다음・次</button></footer>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <radialGradient id="glow"><stop offset="0" stop-color="#fffbe0"/><stop offset=".35" stop-color="#fff3a8" stop-opacity=".75"/><stop offset="1" stop-color="#fff3a8" stop-opacity="0"/></radialGradient>
 <linearGradient id="dusk" x2="0" y2="1"><stop offset="0" stop-color="#4b2f78"/><stop offset="1" stop-color="#c2659a"/></linearGradient>
@@ -156,7 +160,40 @@ $('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);
 addEventListener('keydown',e=>{if(e.key=='ArrowRight'){e.preventDefault();go(1)}if(e.key=='ArrowLeft'){e.preventDefault();go(-1)}});
 book.addEventListener('scroll',show,{passive:true});
 const LS=['ko','ja','zh','en','both'],NAV={ko:['이전','다음'],ja:['前','次'],zh:['上一页','下一页'],en:['Back','Next'],both:['이전・前','다음・次']};
-const nav=l=>{$('prev').textContent=NAV[l][0];$('next').textContent=NAV[l][1]};nav('ko');
-for(const l of LS)$(l).onclick=()=>{document.body.className=l;nav(l);for(const m of LS)$(m).setAttribute('aria-pressed',m==l)};
+// Read aloud with the device's own voices: paragraph by paragraph, then on to the next page
+const SAY={ko:['듣기','멈춤','이 기기에서는 소리 내어 읽기를 쓸 수 없어요. 크롬이나 사파리에서 열어 보세요.','이 기기에 한국어 목소리가 없어요. 기기 설정의 음성(TTS)에서 추가할 수 있어요.'],
+ja:['聞く','止める','ここでは読み上げが使えません。ChromeやSafariで開いてみてください。','日本語の声が見つかりません。機器の設定の「音声（TTS）」から追加できます。'],
+zh:['朗读','停止','这里不能朗读。请用 Chrome 或 Safari 打开。','没有找到中文语音。可以在设备的语音（TTS）设置里添加。'],
+en:['Listen','Stop','Reading aloud doesn’t work here. Try opening this page in Chrome or Safari.','No English voice was found. You can add one in your device’s speech (TTS) settings.']},
+YOMI=[['平岡姫','ピョンガンひめ'],['伏姫','ふせひめ'],['八房','やつふさ'],['里見','さとみ'],['高句麗','こうくり'],['後も','あとも'],['大将','たいしょう'],['「信」','「しん」']],
+TAG={k:'ko-KR',j:'ja-JP',z:'zh-CN',e:'en-US'},tts=self.speechSynthesis&&self.SpeechSynthesisUtterance?speechSynthesis:null;
+let on=false,cur=0,run=0,lit=null,keep=null,wait=0,turn=0;
+const ui=()=>document.body.className=='both'?'ko':document.body.className,
+face=()=>{$('say').lastElementChild.textContent=SAY[ui()][on?1:0];$('say').setAttribute('aria-pressed',on);$('say').querySelector('path').setAttribute('d',on?'M5 4h10v12H5z':'M5 3l12 7-12 7z')},
+note=t=>{$('msg').textContent=t||'';$('msg').hidden=!t},
+unlit=()=>{lit?.classList.remove('on');lit=null},
+stop=()=>{on=false;run++;clearTimeout(wait);clearTimeout(turn);unlit();tts?.cancel();face()},
+voice=c=>{const g=TAG[c],n=v=>v.lang.replace('_','-').toLowerCase(),a=tts.getVoices();return a.find(v=>n(v)==g.toLowerCase())||a.find(v=>n(v).startsWith(g.slice(0,2))&&!/hk|yue/.test(n(v)))},
+words=(e,c)=>{const q=e.cloneNode(true);q.querySelectorAll('rt').forEach(x=>x.remove());let t=q.textContent;
+ if(c=='j')for(const[a,b]of YOMI)t=t.split(a).join(b);if(c=='k')t=t.replace(/\(信\)/g,'');if(c=='e')t=t.replace(/信/g,'shin');return t},
+read=i=>{run++;const me=run;cur=i;unlit();clearTimeout(wait);tts.cancel();
+ const b=document.body.className,cs={ko:'k',ja:'j',zh:'z',en:'e',both:'kj'}[b],
+ list=[...cs].flatMap(c=>[...book.children[i].querySelectorAll('.'+c+'>:not(.credit)')].map(e=>[e,c]));
+ const next=()=>{if(me!=run)return;unlit();const x=list.shift();
+  if(!x){if(i==S.length-1)return stop();wait=setTimeout(()=>{if(me!=run)return;book.children[i+1].scrollTop=0;book.scrollTo({left:(i+1)*book.clientWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});read(i+1)},900);return}
+  const[e,c]=x,v=voice(c);if(!v&&tts.getVoices().length){stop();return note(SAY[{k:'ko',j:'ja',z:'zh',e:'en'}[c]][3])}
+  const u=keep=new SpeechSynthesisUtterance(words(e,c));u.lang=TAG[c];if(v)u.voice=v;u.rate=.9;
+  u.onstart=()=>{if(me==run)clearTimeout(wait)};
+  u.onend=()=>{clearTimeout(wait);next()};
+  u.onerror=()=>{if(me==run){stop();note(SAY[ui()][2])}};
+  lit=e;e.classList.add('on');const sec=book.children[i],a=e.getBoundingClientRect(),z=sec.getBoundingClientRect();
+  if(a.bottom>z.bottom-12||a.top<z.top+12)sec.scrollTop+=a.top-z.top-z.height*.35;
+  wait=setTimeout(()=>{if(me==run){stop();note(SAY[ui()][2])}},6000);tts.speak(u)};
+ wait=setTimeout(next,120)};
+$('say').onclick=()=>{note();if(on)return stop();if(!tts)return note(SAY[ui()][2]);on=true;face();read(at())};
+tts?.getVoices();addEventListener('pagehide',stop);document.addEventListener('visibilitychange',()=>{if(document.hidden&&on)stop()});
+book.addEventListener('scroll',()=>{if(!on)return;clearTimeout(turn);turn=setTimeout(()=>{if(on&&at()!=cur)read(at())},500)},{passive:true});
+const nav=l=>{$('prev').textContent=NAV[l][0];$('next').textContent=NAV[l][1];note();if(on)stop();face()};nav('ko');
+for(const l of LS)$(l).onclick=()=>{if(on)stop();document.body.className=l;nav(l);for(const m of LS)$(m).setAttribute('aria-pressed',m==l)};
 show();
 }</script></body></html>
