@@ -160,39 +160,32 @@ $('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);
 addEventListener('keydown',e=>{if(e.key=='ArrowRight'){e.preventDefault();go(1)}if(e.key=='ArrowLeft'){e.preventDefault();go(-1)}});
 book.addEventListener('scroll',show,{passive:true});
 const LS=['ko','ja','zh','en','both'],NAV={ko:['이전','다음'],ja:['前','次'],zh:['上一页','下一页'],en:['Back','Next'],both:['이전・前','다음・次']};
-// Read aloud with the device's own voices: paragraph by paragraph, then on to the next page
-const SAY={ko:['듣기','멈춤','이 기기에서는 소리 내어 읽기를 쓸 수 없어요. 크롬이나 사파리에서 열어 보세요.','이 기기에 한국어 목소리가 없어요. 기기 설정의 음성(TTS)에서 추가할 수 있어요.'],
-ja:['聞く','止める','ここでは読み上げが使えません。ChromeやSafariで開いてみてください。','日本語の声が見つかりません。機器の設定の「音声（TTS）」から追加できます。'],
-zh:['朗读','停止','这里不能朗读。请用 Chrome 或 Safari 打开。','没有找到中文语音。可以在设备的语音（TTS）设置里添加。'],
-en:['Listen','Stop','Reading aloud doesn’t work here. Try opening this page in Chrome or Safari.','No English voice was found. You can add one in your device’s speech (TTS) settings.']},
-YOMI=[['平岡姫','ピョンガンひめ'],['伏姫','ふせひめ'],['八房','やつふさ'],['里見','さとみ'],['高句麗','こうくり'],['後も','あとも'],['大将','たいしょう'],['「信」','「しん」']],
-TAG={k:'ko-KR',j:'ja-JP',z:'zh-CN',e:'en-US'},tts=self.speechSynthesis&&self.SpeechSynthesisUtterance?speechSynthesis:null;
-let on=false,cur=0,run=0,lit=null,keep=null,wait=0,turn=0;
+// Read aloud: one recorded mp3 per page and language; TM holds the second at which each paragraph starts
+const DIR='yakusoku-ehon-audio_2026-12-29_1355/',TM={ko:[[0.0,2.57],[0.0,1.52,5.54,9.53,13.99,18.21],[0.0,1.68,6.24,13.1],[0.0,2.13,6.22,13.82,15.94],[0.0,1.92,5.63,11.83,15.23,17.54],[0.0,2.27,6.07,11.59,17.84,22.15,24.13],[0.0,1.75,9.91,15.67],[0.0,1.9,3.99,10.79],[0.0,2.3,6.67,9.52,14.39],[0.0,1.82,6.77,12.7,20.18],[0.0,1.75,11.61,20.96,24.35],[0.0,1.66,4.57,8.1,15.89],[0.0,1.82,4.02,7.12,12.47,15.75,20.5]],ja:[[0.0,2.85],[0.0,1.71,6.33,11.83,17.53,23.31],[0.0,1.98,6.65,12.81],[0.0,2.45,7.33,14.99,17.31],[0.0,2.23,7.27,13.78,18.34,21.41],[0.0,2.43,7.36,13.84,21.3,26.67,28.63],[0.0,1.69,10.71,17.38],[0.0,1.87,4.88,13.64],[0.0,2.59,7.5,10.77,15.93],[0.0,1.87,5.97,11.22,20.6],[0.0,1.7,12.5,23.36,27.13],[0.0,1.94,5.74,9.29,20.05],[0.0,1.77,3.94,8.1,12.85,16.22,20.99]],zh:[[0.0,3.53],[0.0,2.17,6.91,11.75,17.05,22.02],[0.0,2.5,10.27,18.23],[0.0,3.37,7.39,16.11,18.59],[0.0,2.93,7.92,16.46,20.12,23.11],[0.0,3.16,6.94,12.79,18.48,23.08,25.72],[0.0,2.34,11.78,17.87],[0.0,2.61,6.22,14.1],[0.0,3.13,8.23,12.2,18.75],[0.0,2.68,9.78,15.34,23.33],[0.0,2.32,15.07,23.75,28.59],[0.0,2.83,7.58,11.47,21.44],[0.0,2.63,5.9,11.05,16.22,19.64,25.33]],en:[[0.0,2.93],[0.0,1.78,6.45,10.81,15.26,20.07],[0.0,1.66,6.9,13.52],[0.0,3.32,5.78,13.75,15.44],[0.0,1.83,5.82,11.82,15.3,17.75],[0.0,3.12,7.56,12.67,17.72,21.47,23.41],[0.0,1.89,8.91,14.7],[0.0,1.86,4.14,10.67],[0.0,2.87,7.57,10.33,15.99],[0.0,2.31,7.26,11.52,18.39],[0.0,1.7,11.54,19.4,22.95],[0.0,1.63,4.66,8.18,16.37],[0.0,2.16,4.73,8.16,13.1,15.86,19.52]]},
+SAY={ko:['듣기','멈춤','소리를 불러오지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.'],
+ja:['聞く','止める','音を読みこめませんでした。インターネットを確かめて、もう一度押してください。'],
+zh:['朗读','停止','声音没有加载成功。请检查网络，再按一次。'],
+en:['Listen','Stop','The sound didn’t load. Check your connection and tap again.']},
+CL={ko:'k',ja:'j',zh:'z',en:'e'},au=new Audio();au.preload='none';
+let on=false,cur=0,part=0,lit=null,turn=0;
 const ui=()=>document.body.className=='both'?'ko':document.body.className,
+langs=()=>document.body.className=='both'?['ko','ja']:[document.body.className],
 face=()=>{$('say').lastElementChild.textContent=SAY[ui()][on?1:0];$('say').setAttribute('aria-pressed',on);$('say').querySelector('path').setAttribute('d',on?'M5 4h10v12H5z':'M5 3l12 7-12 7z')},
 note=t=>{$('msg').textContent=t||'';$('msg').hidden=!t},
 unlit=()=>{lit?.classList.remove('on');lit=null},
-stop=()=>{on=false;run++;clearTimeout(wait);clearTimeout(turn);unlit();tts?.cancel();face()},
-voice=c=>{const g=TAG[c],n=v=>v.lang.replace('_','-').toLowerCase(),a=tts.getVoices();return a.find(v=>n(v)==g.toLowerCase())||a.find(v=>n(v).startsWith(g.slice(0,2))&&!/hk|yue/.test(n(v)))},
-words=(e,c)=>{const q=e.cloneNode(true);q.querySelectorAll('rt').forEach(x=>x.remove());let t=q.textContent;
- if(c=='j')for(const[a,b]of YOMI)t=t.split(a).join(b);if(c=='k')t=t.replace(/\(信\)/g,'');if(c=='e')t=t.replace(/信/g,'shin');return t},
-read=i=>{run++;const me=run;cur=i;unlit();clearTimeout(wait);tts.cancel();
- const b=document.body.className,cs={ko:'k',ja:'j',zh:'z',en:'e',both:'kj'}[b],
- list=[...cs].flatMap(c=>[...book.children[i].querySelectorAll('.'+c+'>:not(.credit)')].map(e=>[e,c]));
- const next=()=>{if(me!=run)return;unlit();const x=list.shift();
-  if(!x){if(i==S.length-1)return stop();wait=setTimeout(()=>{if(me!=run)return;book.children[i+1].scrollTop=0;book.scrollTo({left:(i+1)*book.clientWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});read(i+1)},900);return}
-  const[e,c]=x,v=voice(c);if(!v&&tts.getVoices().length){stop();return note(SAY[{k:'ko',j:'ja',z:'zh',e:'en'}[c]][3])}
-  const u=keep=new SpeechSynthesisUtterance(words(e,c));u.lang=TAG[c];if(v)u.voice=v;u.rate=.9;
-  u.onstart=()=>{if(me==run)clearTimeout(wait)};
-  u.onend=()=>{clearTimeout(wait);next()};
-  u.onerror=()=>{if(me==run){stop();note(SAY[ui()][2])}};
-  lit=e;e.classList.add('on');const sec=book.children[i],a=e.getBoundingClientRect(),z=sec.getBoundingClientRect();
-  if(a.bottom>z.bottom-12||a.top<z.top+12)sec.scrollTop+=a.top-z.top-z.height*.35;
-  wait=setTimeout(()=>{if(me==run){stop();note(SAY[ui()][2])}},6000);tts.speak(u)};
- wait=setTimeout(next,120)};
-$('say').onclick=()=>{note();if(on)return stop();if(!tts)return note(SAY[ui()][2]);on=true;face();read(at())};
-tts?.getVoices();addEventListener('pagehide',stop);document.addEventListener('visibilitychange',()=>{if(document.hidden&&on)stop()});
-book.addEventListener('scroll',()=>{if(!on)return;clearTimeout(turn);turn=setTimeout(()=>{if(on&&at()!=cur)read(at())},500)},{passive:true});
+stop=()=>{on=false;clearTimeout(turn);unlit();au.pause();face()},
+fail=()=>{if(on){stop();note(SAY[ui()][2])}},
+play=(i,p)=>{cur=i;part=p;unlit();au.src=DIR+langs()[p]+String(i+1).padStart(2,'0')+'.mp3';au.play().catch(e=>{if(e.name!='AbortError')fail()})},
+mark=()=>{if(!on)return;const l=langs()[part],t=TM[l][cur],m=t.findLastIndex?t.findLastIndex(x=>x<=au.currentTime+.05):t.filter(x=>x<=au.currentTime+.05).length-1,
+ sec=book.children[cur],e=sec.querySelectorAll('.'+CL[l]+'>:not(.credit)')[Math.max(0,m)];
+ if(!e||e==lit)return;unlit();lit=e;e.classList.add('on');
+ const a=e.getBoundingClientRect(),z=sec.getBoundingClientRect();if(a.bottom>z.bottom-12||a.top<z.top+12)sec.scrollTop+=a.top-z.top-z.height*.35};
+au.ontimeupdate=mark;au.onplaying=mark;au.onerror=fail;
+au.onended=()=>{if(!on)return;if(part+1<langs().length)return play(cur,part+1);if(cur==S.length-1)return stop();
+ const i=cur+1;book.children[i].scrollTop=0;book.scrollTo({left:i*book.clientWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});play(i,0)};
+$('say').onclick=()=>{note();if(on)return stop();on=true;face();play(at(),0)};
+addEventListener('pagehide',stop);
+book.addEventListener('scroll',()=>{if(!on)return;clearTimeout(turn);turn=setTimeout(()=>{if(on&&at()!=cur)play(at(),0)},500)},{passive:true});
 const nav=l=>{$('prev').textContent=NAV[l][0];$('next').textContent=NAV[l][1];note();if(on)stop();face()};nav('ko');
 for(const l of LS)$(l).onclick=()=>{if(on)stop();document.body.className=l;nav(l);for(const m of LS)$(m).setAttribute('aria-pressed',m==l)};
 show();
